@@ -1,5 +1,7 @@
 # pack-componentes
 
+Componentes mais utilizados nos meus projetos.
+
 A pack of React + Tailwind components with a glass-effect look, meant to be
 **copied and pasted** into your project (shadcn style): every folder has the
 code, a README with usage and props, and screenshots. No npm package to install.
