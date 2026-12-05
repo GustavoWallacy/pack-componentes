@@ -1,0 +1,49 @@
+import { useState } from "react";
+import { BarChart3, LineChart, PieChart, Table2 } from "lucide-react";
+import { TypePicker } from "@/components/type-picker/TypePicker";
+import { inScreenOrder } from "@/components/type-picker/typeOrder";
+
+type Kind = "donut" | "bar" | "table" | "line";
+type Mode = "total" | "percent";
+
+const ICONS = { donut: PieChart, line: LineChart, bar: BarChart3, table: Table2 } as const;
+const LABELS: Record<Kind, string> = { donut: "Donut", line: "Lines", bar: "Bars", table: "Table" };
+
+export default function TypePickerDemo() {
+  const [kind, setKind] = useState<Kind>("donut");
+  const [kind2, setKind2] = useState<"donut" | "bar">("bar");
+  const [mode, setMode] = useState<Mode>("total");
+
+  return (
+    <div className="flex max-w-md flex-col gap-6">
+      <TypePicker
+        title="Chart type (3 options)"
+        value={kind}
+        onChange={setKind}
+        options={inScreenOrder<Kind>(["table", "bar", "donut", "line"]).slice(0, 3).map((id) => ({
+          id,
+          label: LABELS[id],
+          icon: ICONS[id],
+        }))}
+      />
+      <TypePicker
+        title="Two options split the row"
+        value={kind2}
+        onChange={setKind2}
+        options={[
+          { id: "donut", label: "Donut", icon: PieChart },
+          { id: "bar", label: "Bars", icon: BarChart3 },
+        ]}
+      />
+      <TypePicker
+        title="With number preview"
+        value={mode}
+        onChange={setMode}
+        options={[
+          { id: "total", label: "Total", preview: "1,284" },
+          { id: "percent", label: "As %", preview: "68%" },
+        ]}
+      />
+    </div>
+  );
+}

@@ -1,0 +1,81 @@
+/* Glass tokens: liquid-glass material variables + optional tint themes.
+ * Needs src/tokens/base.css (surface-*, glass-*, accent-color variables).
+ * The distortion (url() inside backdrop-filter) only renders in Chromium
+ * browsers; elsewhere you get the translucent veil plus the light edges.
+ *
+ * Optional tint themes: add `glass-theme-slate` or `glass-theme-indigo` to
+ * <html> (or any element, for a local theme). Combine with `.dark` for dark.
+ */
+
+/* ---------- liquid glass: light ---------- */
+:root {
+  --liquid-glass-bg: color-mix(in srgb, var(--surface-2) 45%, transparent);
+  --liquid-glass-filter: url(#liquid-glass) saturate(160%);
+  --liquid-glass-shadow:
+    0 0 6px rgba(0, 0, 0, 0.03), 0 2px 6px rgba(0, 0, 0, 0.08),
+    inset 3px 3px 0.5px -3px rgba(0, 0, 0, 0.9),
+    inset -3px -3px 0.5px -3px rgba(0, 0, 0, 0.85),
+    inset 1px 1px 1px -0.5px rgba(0, 0, 0, 0.6),
+    inset -1px -1px 1px -0.5px rgba(0, 0, 0, 0.6),
+    inset 0 0 6px 6px rgba(0, 0, 0, 0.12),
+    inset 0 0 2px 2px rgba(0, 0, 0, 0.06),
+    0 0 12px rgba(255, 255, 255, 0.15);
+}
+
+/* ---------- liquid glass: dark ---------- */
+.dark {
+  --liquid-glass-bg: color-mix(in srgb, var(--surface-2) 38%, transparent);
+  --liquid-glass-shadow:
+    0 0 8px rgba(0, 0, 0, 0.03), 0 2px 6px rgba(0, 0, 0, 0.08),
+    inset 3px 3px 0.5px -3.5px rgba(255, 255, 255, 0.09),
+    inset -3px -3px 0.5px -3.5px rgba(255, 255, 255, 0.85),
+    inset 1px 1px 1px -0.5px rgba(255, 255, 255, 0.6),
+    inset -1px -1px 1px -0.5px rgba(255, 255, 255, 0.6),
+    inset 0 0 6px 6px rgba(255, 255, 255, 0.12),
+    inset 0 0 2px 2px rgba(255, 255, 255, 0.06),
+    0 0 12px rgba(0, 0, 0, 0.15);
+}
+
+/* ---------- tint theme: slate (cool grey) ---------- */
+.glass-theme-slate {
+  --surface-0: #eef0f3;
+  --accent-color: #475569;
+  --accent-color-soft: rgba(71, 85, 105, 0.12);
+  --acento-texto: #334155;
+  --glass-border: rgba(51, 65, 85, 0.14);
+}
+.dark.glass-theme-slate, .dark .glass-theme-slate {
+  --surface-0: #0b0e13;
+  --surface-1: #10141b;
+  --surface-2: #151a23;
+  --surface-3: #1c2330;
+  --surface-4: #252e3d;
+  --accent-color: #94a3b8;
+  --accent-color-soft: rgba(148, 163, 184, 0.16);
+  --acento-texto: #cbd5e1;
+  --acento-sobre: #0b0e13;
+  --glass-fill: linear-gradient(165deg, rgba(148, 163, 184, 0.14) 0%, rgba(71, 85, 105, 0.06) 45%, rgba(15, 23, 42, 0.05) 100%);
+  --glass-border: rgba(148, 163, 184, 0.18);
+}
+
+/* ---------- tint theme: indigo (muted) ---------- */
+.glass-theme-indigo {
+  --surface-0: #eef0fb;
+  --accent-color: #4f5bd5;
+  --accent-color-soft: rgba(79, 91, 213, 0.12);
+  --acento-texto: #3730a3;
+  --glass-border: rgba(55, 48, 163, 0.14);
+}
+.dark.glass-theme-indigo, .dark .glass-theme-indigo {
+  --surface-0: #07081a;
+  --surface-1: #0c0e24;
+  --surface-2: #121533;
+  --surface-3: #1a1e47;
+  --surface-4: #232859;
+  --accent-color: #818cf8;
+  --accent-color-soft: rgba(129, 140, 248, 0.16);
+  --acento-texto: #a5b4fc;
+  --acento-sobre: #07081a;
+  --glass-fill: linear-gradient(165deg, rgba(99, 102, 241, 0.16) 0%, rgba(55, 48, 163, 0.07) 45%, rgba(10, 12, 40, 0.05) 100%);
+  --glass-border: rgba(129, 140, 248, 0.20);
+}

@@ -1,0 +1,375 @@
+/* Base design tokens — neutral palette (zinc greys + a muted indigo accent).
+ * Light by default, dark with the `.dark` class on <html> (or any ancestor).
+ * Variable names are the contract used by the components and the Tailwind
+ * preset (src/theme/tailwind-preset.ts); change values freely, keep names.
+ *
+ * Fonts: "Geomatrix" is NOT bundled (license). Install it yourself or the
+ * stack falls back to Inter. Load Inter/JetBrains Mono from your own <link>.
+ *
+ * Custom properties whose names are not English (kept for copy-paste
+ * compatibility): --acento-* = accent-*, --canvas-ponto = canvas dot,
+ * --sidebar-brilho = sidebar glow, --dica-* = tooltip, --texto-sobre-dado =
+ * text over a data color, --respiro-base-coluna-fixa = bottom gap of a sticky column.
+ */
+
+:root {
+  /* ============ TYPOGRAPHY ============ */
+  --font-display: "Geomatrix", "Inter", system-ui, sans-serif;
+  --font-sans:    "Geomatrix", "Inter", system-ui, sans-serif;
+  --font-serif:   Georgia, "Times New Roman", serif;
+  --font-hero:    "Geomatrix", "Inter", system-ui, sans-serif;
+  --font-mono:    "JetBrains Mono", "SF Mono", ui-monospace, monospace;
+
+  /* Scale (compact) */
+  --text-2xs:     10px;
+  --text-xs:      11px;
+  --text-sm:      12px;
+  --text-base:    13px;
+  --text-md:      14px;
+  --text-lg:      16px;
+  --text-xl:      18px;
+  --text-2xl:     22px;
+  --text-kpi:     28px;
+  --text-display: 44px;
+  --text-hero:    64px;
+
+  --weight-regular:  400;
+  --weight-medium:   500;
+  --weight-semibold: 600;
+  --weight-bold:     700;
+
+  --leading-none:   1;
+  --leading-tight:  1.15;
+  --leading-snug:   1.35;
+  --leading-normal: 1.5;
+
+  --tracking-tightest: -0.03em;
+  --tracking-tight:    -0.015em;
+  --tracking-normal:    0;
+  --tracking-wide:      0.04em;
+  --tracking-widest:    0.12em;
+
+  /* ============ COLOR — LIGHT ============ */
+  /* "brand" slots hold the neutral palette: slate/indigo, no real brand. */
+  --brand-navy:        #27272a;
+  --brand-navy-deep:   #18181b;
+  --brand-blue:        #4f5bd5;
+  --brand-blue-bright: #6366f1;
+  --brand-red:         #b91c1c;
+  --brand-red-bright:  #dc2626;
+
+  --surface-0: #f4f4f5;
+  --surface-1: #ffffff;
+  --surface-2: #ffffff;
+  --surface-3: #f4f4f5;
+  --surface-4: #e4e4e7;
+
+  --fg-1: #18181b;
+  --fg-2: #3f3f46;
+  --fg-3: #52525b;
+  --fg-4: #a1a1aa;
+
+  --line-0: rgba(24, 24, 27, 0.05);
+  --line-1: rgba(24, 24, 27, 0.10);
+  --line-2: rgba(24, 24, 27, 0.20);
+
+  /* Semantic (state keeps its meaning in every theme) */
+  --semantic-up:   #16a34a;
+  --semantic-up-glow: #22c55e;
+  --semantic-down: #dc2626;
+  --semantic-down-glow: #ef4444;
+  --semantic-warn: #d97706;
+  --semantic-info: #6366f1;
+  --semantic-up-texto:   #166534;
+  --semantic-warn-texto: #92400e;
+  --semantic-down-texto: #b91c1c;
+  --semantic-warn-sobre: var(--fg-1);
+
+  --up-soft:   rgba(22, 163, 74, 0.12);
+  --down-soft: rgba(220, 38, 38, 0.10);
+  --blue-soft: rgba(99, 102, 241, 0.10);
+
+  /* Data-viz series: muted, distinguishable */
+  --series-1: #6366f1;
+  --series-2: #16a34a;
+  --series-3: #dc2626;
+  --series-4: #d97706;
+  --series-5: #4f5bd5;
+  --series-6: #71717a;
+  --series-5-texto: var(--series-5);
+
+  /* Accent */
+  --accent-color:      #6366f1;
+  --accent-color-soft: rgba(99, 102, 241, 0.12);
+  --acento-texto:      #4338ca;
+  --acento-sobre:      #ffffff;
+  --acento-lavagem:    linear-gradient(118deg, rgba(99, 102, 241, 0.24) 0%, rgba(99, 102, 241, 0.08) 55%, rgba(255, 255, 255, 0) 100%);
+
+  /* shadcn-compatible HSL tokens */
+  --background:             240 5% 96%;
+  --foreground:             240 6% 10%;
+  --card:                   0 0% 100%;
+  --card-foreground:        240 6% 10%;
+  --popover:                0 0% 100%;
+  --popover-foreground:     240 6% 10%;
+  --primary:                239 84% 67%;
+  --primary-foreground:     0 0% 100%;
+  --secondary:              240 5% 96%;
+  --secondary-foreground:   240 6% 10%;
+  --muted:                  240 5% 96%;
+  --muted-foreground:       240 4% 34%;
+  --accent:                 240 5% 90%;
+  --accent-foreground:      240 6% 10%;
+  --destructive:            0 72% 51%;
+  --destructive-foreground: 0 0% 100%;
+  --success:                142 71% 36%;
+  --warning:                32 95% 44%;
+  --border:                 240 6% 10%;
+  --input:                  240 6% 90%;
+  --ring:                   239 84% 67%;
+
+  /* ============ RADII ============ */
+  --radius-0: 0px;
+  --radius-1: 4px;
+  --radius-2: 8px;
+  --radius-3: 14px;
+  --radius-4: 18px;
+  --radius-full: 9999px;
+  --radius: 8px;
+
+  /* ============ SHADOWS ============ */
+  --shadow-xs: 0 1px 0 rgba(24, 24, 27, 0.04);
+  --shadow-sm: 0 1px 2px rgba(24, 24, 27, 0.06), 0 0 0 1px rgba(24, 24, 27, 0.04);
+  --shadow-md: 0 4px 12px rgba(24, 24, 27, 0.08), 0 0 0 1px rgba(24, 24, 27, 0.04);
+  --shadow-lg: 0 16px 40px rgba(24, 24, 27, 0.12), 0 0 0 1px rgba(24, 24, 27, 0.05);
+  --shadow-focus: 0 0 0 2px var(--surface-0), 0 0 0 4px var(--accent-color);
+
+  --glow-blue:  0 0 6px rgba(99, 102, 241, 0.45);
+  --glow-up:    0 0 6px rgba(34, 197, 94, 0.45);
+  --glow-down:  0 0 6px rgba(239, 68, 68, 0.45);
+  --glow-amber: 0 0 6px rgba(217, 119, 6, 0.45);
+  --glow-frame: inset 1px 1px 80px -24px rgba(99, 102, 241, 0.25);
+
+  /* ============ GRADIENTS ============ */
+  --gradient-brand: linear-gradient(135deg, #6366f1 0%, #4f5bd5 100%);
+  --gradient-up:    linear-gradient(180deg, rgba(34, 197, 94, 0.25) 0%, rgba(34, 197, 94, 0) 100%);
+  --gradient-down:  linear-gradient(180deg, rgba(239, 68, 68, 0.25) 0%, rgba(239, 68, 68, 0) 100%);
+  --gradient-amber: linear-gradient(180deg, rgba(217, 119, 6, 0.30) 0%, rgba(217, 119, 6, 0) 100%);
+  --gradient-blue:  linear-gradient(180deg, rgba(99, 102, 241, 0.30) 0%, rgba(99, 102, 241, 0) 100%);
+
+  /* ============ GLASS / DEPTH ============ */
+  --bg-glow-size: 125%;
+  --bg-glow-white: radial-gradient(var(--bg-glow-size) var(--bg-glow-size) at 50% -50%, rgba(255, 255, 255, 0.9) 40%, transparent 100%);
+  --bg-glow-blue:  radial-gradient(var(--bg-glow-size) var(--bg-glow-size) at 50% -50%, rgba(99, 102, 241, 0.18) 40%, transparent 100%);
+  --bg-glow: radial-gradient(90% 70% at 85% -25%, rgba(99, 102, 241, 0.16) 0%, rgba(99, 102, 241, 0.04) 45%, transparent 75%);
+
+  --sidebar-tint:  #ffffff;
+  --sidebar-tone:  100;
+  --sidebar-color: #ffffff;
+  --sidebar-brilho: radial-gradient(140% 55% at 50% 112%, rgba(99, 102, 241, 0.12) 0%, transparent 70%);
+  --canvas-ponto: rgba(24, 24, 27, 0.07);
+
+  --glass-fill:        linear-gradient(165deg, rgba(255, 255, 255, 0.82) 0%, rgba(255, 255, 255, 0.62) 100%);
+  --glass-fill-strong: linear-gradient(168deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.80) 100%);
+  --glass-border:       rgba(24, 24, 27, 0.10);
+  --glass-border-hover: rgba(24, 24, 27, 0.20);
+  --glass-blur:   blur(18px) saturate(140%);
+  --glass-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 18px 40px -26px rgba(24, 24, 27, 0.25);
+
+  /* ============ SPACING / GRID / DENSITY ============ */
+  --space-1: 2px;
+  --space-2: 4px;
+  --space-3: 6px;
+  --space-4: 8px;
+  --space-5: 12px;
+  --space-6: 16px;
+  --space-7: 20px;
+  --space-8: 24px;
+  --space-9: 32px;
+  --space-10: 48px;
+
+  --grid-gap-tight: 6px;
+  --grid-gap:       10px;
+  --grid-gap-wide:  16px;
+
+  --row-h: 28px;
+  --card-pad: 10px;
+  --respiro-base-coluna-fixa: 16px;
+
+  /* ============ TOOLTIP ============ */
+  --dica-raio: 15px;
+  --dica-fundo: var(--surface-2);
+  --dica-borda: var(--line-2);
+  --dica-sombra: var(--shadow-lg);
+  --dica-filtro: none;
+  --dica-seta-recorte: none;
+
+  /* Label drawn ON a data color (e.g. % inside a donut slice) */
+  --texto-sobre-dado: #ffffff;
+  --texto-sobre-dado-sombra: rgba(0, 0, 0, 0.6);
+}
+
+/* ============ COLOR — DARK ============ */
+.dark {
+  --brand-navy:        #3f3f46;
+  --brand-navy-deep:   #27272a;
+  --brand-blue:        #4f5bd5;
+  --brand-blue-bright: #818cf8;
+
+  --surface-0: #09090b;
+  --surface-1: #0f0f12;
+  --surface-2: #141418;
+  --surface-3: #1c1c21;
+  --surface-4: #26262c;
+
+  --fg-1: #f4f4f5;
+  --fg-2: #b4b4bc;
+  --fg-3: #8e8e98;
+  --fg-4: #46464e;
+
+  --line-0: rgba(255, 255, 255, 0.04);
+  --line-1: rgba(255, 255, 255, 0.08);
+  --line-2: rgba(255, 255, 255, 0.16);
+
+  --semantic-up:   #22c55e;
+  --semantic-down: #dc2626;
+  --semantic-warn: #f59e0b;
+  --semantic-info: #818cf8;
+  --semantic-up-texto:   #22c55e;
+  --semantic-warn-texto: #f59e0b;
+  --semantic-down-texto: #f87171;
+  --semantic-warn-sobre: var(--surface-0);
+
+  --up-soft:   rgba(34, 197, 94, 0.12);
+  --down-soft: rgba(220, 38, 38, 0.12);
+  --blue-soft: rgba(129, 140, 248, 0.12);
+
+  --series-1: #818cf8;
+  --series-2: #22c55e;
+  --series-3: #ef4444;
+  --series-4: #f59e0b;
+  --series-5: #a5b4fc;
+  --series-6: #a1a1aa;
+  --series-5-texto: #a5b4fc;
+
+  --accent-color:      #818cf8;
+  --accent-color-soft: rgba(129, 140, 248, 0.16);
+  --acento-texto:      #a5b4fc;
+  --acento-sobre:      #09090b;
+  --acento-lavagem:    linear-gradient(118deg, rgba(129, 140, 248, 0.45) 0%, rgba(99, 102, 241, 0.18) 55%, rgba(9, 9, 11, 0.05) 100%);
+
+  --background:             240 10% 4%;
+  --foreground:             240 5% 96%;
+  --card:                   240 8% 8%;
+  --card-foreground:        240 5% 96%;
+  --popover:                240 8% 8%;
+  --popover-foreground:     240 5% 96%;
+  --primary:                234 89% 74%;
+  --primary-foreground:     240 10% 4%;
+  --secondary:              240 6% 12%;
+  --secondary-foreground:   240 5% 96%;
+  --muted:                  240 6% 12%;
+  --muted-foreground:       240 4% 58%;
+  --accent:                 240 6% 16%;
+  --accent-foreground:      240 5% 96%;
+  --border:                 0 0% 100%;
+  --input:                  240 6% 16%;
+  --ring:                   234 89% 74%;
+
+  --shadow-xs: 0 1px 0 rgba(0, 0, 0, 0.3);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.04);
+  --shadow-md: 0 8px 28px -8px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.05);
+  --shadow-lg: 0 24px 60px -16px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.06);
+
+  --glow-frame: inset 1px 1px 80px -24px rgba(129, 140, 248, 0.35);
+  --gradient-brand: linear-gradient(135deg, #818cf8 0%, #6366f1 100%);
+
+  --bg-glow-white: radial-gradient(var(--bg-glow-size) var(--bg-glow-size) at 50% -50%, rgba(255, 255, 255, 0.14) 40%, transparent 100%);
+  --bg-glow-blue:  radial-gradient(var(--bg-glow-size) var(--bg-glow-size) at 50% -50%, rgba(129, 140, 248, 0.26) 40%, transparent 100%);
+  --bg-glow: radial-gradient(90% 70% at 85% -25%, rgba(129, 140, 248, 0.22) 0%, rgba(129, 140, 248, 0.06) 45%, transparent 75%);
+
+  --sidebar-tint:  #2a2a30;
+  --sidebar-tone:  50;
+  --sidebar-color: #121216;
+  --sidebar-brilho: radial-gradient(140% 55% at 50% 112%, rgba(129, 140, 248, 0.22) 0%, transparent 70%);
+  --canvas-ponto: rgba(255, 255, 255, 0.035);
+
+  --glass-fill:        linear-gradient(165deg, rgba(255, 255, 255, 0.075) 0%, rgba(255, 255, 255, 0.028) 42%, rgba(255, 255, 255, 0.015) 100%);
+  --glass-fill-strong: linear-gradient(168deg, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0.035) 45%, rgba(255, 255, 255, 0.015) 100%);
+  --glass-border:       rgba(255, 255, 255, 0.10);
+  --glass-border-hover: rgba(255, 255, 255, 0.18);
+  --glass-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 22px 48px -28px rgba(0, 0, 0, 0.85);
+}
+
+/* ============ DENSITY (class on <html>) ============ */
+:root.dens-compact  { --row-h: 28px; --card-pad: 10px; }
+:root.dens-balanced { --row-h: 36px; --card-pad: 14px; }
+:root.dens-airy     { --row-h: 44px; --card-pad: 20px; }
+
+/* ============ BASE ============ */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-normal);
+  color: var(--fg-1);
+  background: var(--surface-0);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ============ TYPE CLASSES ============ */
+.h-display {
+  font-family: var(--font-hero);
+  font-size: var(--text-display);
+  font-weight: 400;
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tightest);
+}
+.h1 { font-size: var(--text-2xl); font-weight: var(--weight-semibold); line-height: var(--leading-tight); letter-spacing: var(--tracking-tight); }
+.h2 { font-size: var(--text-xl);  font-weight: var(--weight-semibold); line-height: var(--leading-snug);  letter-spacing: var(--tracking-tight); }
+.h3 { font-size: var(--text-md);  font-weight: var(--weight-semibold); line-height: var(--leading-snug); }
+
+.kpi-num {
+  font-family: var(--font-mono);
+  font-size: var(--text-kpi);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-none);
+  letter-spacing: var(--tracking-tight);
+  font-variant-numeric: tabular-nums;
+}
+.label-micro {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  font-weight: var(--weight-medium);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-widest);
+  color: var(--fg-3);
+}
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.helper { font-size: var(--text-xs); color: var(--fg-3); }
+
+::selection { background: var(--accent-color); color: var(--acento-sobre); }
+
+*::-webkit-scrollbar { width: 8px; height: 8px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb { background: var(--line-2); border-radius: 0; }
+*::-webkit-scrollbar-thumb:hover { background: var(--fg-4); }
+
+/* ============ KEYFRAMES ============ */
+/* Tooltip entrance: fade + slight zoom + 4px from the trigger side. */
+@keyframes dica-entra {
+  from { opacity: 0; transform: translate(var(--dica-dx, 0), var(--dica-dy, 0)) scale(0.96); }
+  to   { opacity: 1; transform: none; }
+}
+/* "Jiggle" for editable cards (edit mode). */
+@keyframes treme {
+  0%, 100% { transform: rotate(-0.8deg); }
+  50%      { transform: rotate(0.8deg); }
+}
+@keyframes treme-leve {
+  0%, 100% { transform: rotate(-0.25deg); }
+  50%      { transform: rotate(0.25deg); }
+}
