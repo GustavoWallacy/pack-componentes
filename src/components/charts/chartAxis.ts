@@ -30,13 +30,52 @@ export function abbreviateAxis(v: number): string {
 }
 
 /**
- * Previous-period line on the vertical BarChart: ONE path connecting the
- * value of each day, at the center of that day's bar (instead of a loose dash
- * per bar). Coordinates with 2 decimals (the SVG needs no more).
+ * Previous-period line on the vertical BarChart: ONE smooth path through the
+ * value of each day, at the center of that day's bar. Same curve as Recharts'
+ * `type="monotone"` (AreaChart): monotone cubic interpolation along X
+ * (Fritsch–Carlson), so it never overshoots between two points.
+ * Coordinates with 2 decimals (the SVG needs no more).
  */
 export function comparisonPath(points: { x: number; y: number }[]): string {
   const r2 = (v: number) => Math.round(v * 100) / 100;
-  return points.map((p, i) => `${i === 0 ? "M" : "L"}${r2(p.x)} ${r2(p.y)}`).join(" ");
+  const n = points.length;
+  if (n === 0) return "";
+  if (n < 3) return points.map((p, i) => `${i === 0 ? "M" : "L"}${r2(p.x)} ${r2(p.y)}`).join(" ");
+
+  // Slope of each segment, then the tangent at each point.
+  const d: number[] = [];
+  for (let i = 0; i < n - 1; i++) {
+    const dx = points[i + 1].x - points[i].x;
+    d.push(dx === 0 ? 0 : (points[i + 1].y - points[i].y) / dx);
+  }
+  const m: number[] = [d[0]];
+  for (let i = 1; i < n - 1; i++) m.push(d[i - 1] * d[i] <= 0 ? 0 : (d[i - 1] + d[i]) / 2);
+  m.push(d[n - 2]);
+  // Fritsch–Carlson: limit the tangents so the curve stays monotone per segment.
+  for (let i = 0; i < n - 1; i++) {
+    if (d[i] === 0) {
+      m[i] = 0;
+      m[i + 1] = 0;
+      continue;
+    }
+    const a = m[i] / d[i];
+    const b = m[i + 1] / d[i];
+    const s = a * a + b * b;
+    if (s > 9) {
+      const t = 3 / Math.sqrt(s);
+      m[i] = t * a * d[i];
+      m[i + 1] = t * b * d[i];
+    }
+  }
+
+  let path = `M${r2(points[0].x)} ${r2(points[0].y)}`;
+  for (let i = 0; i < n - 1; i++) {
+    const p0 = points[i];
+    const p1 = points[i + 1];
+    const h = (p1.x - p0.x) / 3;
+    path += ` C${r2(p0.x + h)} ${r2(p0.y + m[i] * h)} ${r2(p1.x - h)} ${r2(p1.y - m[i + 1] * h)} ${r2(p1.x)} ${r2(p1.y)}`;
+  }
+  return path;
 }
 
 /** One X axis label of the vertical bars: the lines to write, or `null` when skipped. */

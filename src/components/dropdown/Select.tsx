@@ -51,6 +51,7 @@ export function Select({ label, value, empty, icon, options, onSelect, noOptions
       open={open}
       onClose={() => setOpen(false)}
       align="left"
+      fullWidth
       trigger={
         <button
           type="button"

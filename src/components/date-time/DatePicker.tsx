@@ -31,6 +31,7 @@ export function DatePicker({ label, value, today, onChange, empty = "Pick a date
       open={open}
       onClose={() => setOpen(false)}
       align="left"
+      fullWidth
       trigger={
         <button
           type="button"

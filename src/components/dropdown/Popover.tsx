@@ -15,6 +15,12 @@ export type PopoverProps = {
   trigger: ReactNode;
   /** Side of the trigger the box aligns to. */
   align?: "left" | "right";
+  /**
+   * The wrapper takes the full width of its parent (form fields). By default it
+   * hugs the trigger, so `align="right"` lines the box up with the trigger's
+   * right edge instead of the far side of the row.
+   */
+  fullWidth?: boolean;
   children: ReactNode;
 };
 
@@ -25,7 +31,7 @@ export type PopoverProps = {
  * trigger corner. Desktop-oriented; on mobile, render the same content inside
  * a drawer instead.
  */
-export function Popover({ open, onClose, trigger, align = "right", children }: PopoverProps) {
+export function Popover({ open, onClose, trigger, align = "right", fullWidth = false, children }: PopoverProps) {
   const root = useRef<HTMLDivElement>(null);
   const content = useRef<HTMLDivElement>(null);
   const { box } = useDropdownAnimation();
@@ -59,7 +65,7 @@ export function Popover({ open, onClose, trigger, align = "right", children }: P
   }, [open, onClose]);
 
   return (
-    <div ref={root} className="relative">
+    <div ref={root} className={fullWidth ? "relative w-full" : "relative w-fit max-w-full"}>
       {trigger}
       <AnimatePresence>
         {open && (

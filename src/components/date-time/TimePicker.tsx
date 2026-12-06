@@ -56,6 +56,7 @@ export function TimePicker({ label, value, onChange, grid, empty = "--:--" }: Ti
       open={open}
       onClose={() => setOpen(false)}
       align="left"
+      fullWidth
       trigger={
         // The whole field is the trigger: a click anywhere opens the wheel and a
         // click inside does not count as "outside" (the box stays open).

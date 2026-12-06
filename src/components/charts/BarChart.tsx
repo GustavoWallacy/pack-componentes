@@ -57,6 +57,8 @@ const HEIGHT = 200;
 const ROW = 32;
 const VALUE_ROOM = { vertical: 20, horizontal: 40 };
 const SLIDE = "cubic-bezier(0.22, 0.9, 0.3, 1)";
+/** Gap between the cursor and the tooltip (px). */
+const CURSOR_GAP = 14;
 const GROW = "cubic-bezier(0.22, 1, 0.36, 1)";
 const integer = new Intl.NumberFormat("en-US");
 
@@ -139,6 +141,9 @@ export function BarChart({
   const [size, setSize] = useState<{ width: number; height: number } | null>(null);
   const [active, setActive] = useState(initialIndex);
   const [engaged, setEngaged] = useState(false);
+  // Mouse/touch position inside the plot (px): the tooltip follows it. `null`
+  // = keyboard navigation, where the tooltip anchors to the active bar.
+  const [pointer, setPointer] = useState<{ x: number; y: number; w: number } | null>(null);
   const phase = useEntry(plot);
 
   useEffect(() => {
@@ -228,6 +233,7 @@ export function BarChart({
     const across = vertical ? box.width : box.height;
     if (across === 0) return;
     const offset = vertical ? e.clientX - box.left : e.clientY - box.top;
+    setPointer({ x: e.clientX - box.left, y: e.clientY - box.top, w: box.width });
     setEngaged(true);
     select(Math.floor((offset / across) * geometry.length));
   };
@@ -251,15 +257,21 @@ export function BarChart({
             : undefined;
     if (next === undefined) return;
     e.preventDefault();
+    setPointer(null);
     setEngaged(true);
     select(next);
   };
 
+  // Tooltip position. With the mouse it follows the cursor (a small gap to the
+  // side, flipping on the right half so it never leaves the chart). With the
+  // keyboard it anchors to the tip of the active bar and slides between bars.
   const tipX = vertical ? current.center : current.tip;
   const tipY = vertical ? current.tip : current.center;
-  const flips = tipX > width / 2;
+  const flips = pointer ? pointer.x > pointer.w / 2 : tipX > width / 2;
   const anchorX = vertical ? tipX + (flips ? -1 : 1) * (current.thickness / 2) : tipX;
-  const anchor = `${r2((anchorX / width) * 100)}cqw, ${vertical ? `${r2((tipY / width) * 100)}cqw` : `${r2(tipY)}px`}`;
+  const anchor = pointer
+    ? `${r2(pointer.x + (flips ? -CURSOR_GAP : CURSOR_GAP))}px, ${r2(pointer.y)}px`
+    : `${r2((anchorX / width) * 100)}cqw, ${vertical ? `${r2((tipY / width) * 100)}cqw` : `${r2(tipY)}px`}`;
   const stagger = Math.min(60, 480 / geometry.length);
 
   return (
@@ -329,7 +341,10 @@ export function BarChart({
         data-filter-cross={onBarClick ? "" : undefined}
         onPointerMove={onPoint}
         onPointerDown={onPoint}
-        onPointerLeave={() => setEngaged(false)}
+        onPointerLeave={() => {
+          setEngaged(false);
+          setPointer(null);
+        }}
         onFocus={() => setEngaged(true)}
         onBlur={() => setEngaged(false)}
         onKeyDown={onKey}
@@ -386,16 +401,8 @@ export function BarChart({
               <path
                 d={previousLine}
                 fill="none"
-                stroke="var(--surface-2)"
-                strokeWidth="4"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                vectorEffect="non-scaling-stroke"
-              />
-              <path
-                d={previousLine}
-                fill="none"
-                stroke="var(--fg-2)"
+                stroke="var(--fg-1)"
+                strokeOpacity="0.85"
                 strokeWidth="2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -439,13 +446,14 @@ export function BarChart({
         <div
           aria-hidden
           className="pointer-events-none absolute left-0 top-0 z-10 h-0 w-0 motion-reduce:!transition-none"
-          style={{ transform: `translate3d(${anchor}, 0)`, transition: `transform 220ms ${SLIDE}` }}
+          // Following the mouse: a very short glide (no lag). Keyboard: slide between bars.
+          style={{ transform: `translate3d(${anchor}, 0)`, transition: `transform ${pointer ? 60 : 220}ms ${SLIDE}` }}
         >
           {/* Content = the pack's chart tooltip; the position (sliding between bars) belongs to this chart. */}
           <div
             className={`absolute top-0 w-max max-w-64 -translate-y-1/2 transition-opacity motion-reduce:transition-none ${
               engaged ? "opacity-100" : "opacity-0"
-            } ${flips ? "right-2" : "left-2"}`}
+            } ${pointer ? (flips ? "right-0" : "left-0") : flips ? "right-2" : "left-2"}`}
           >
             <ChartTooltipBox
               title={current.label}
