@@ -9,10 +9,10 @@ export default function ToggleButtonDemo() {
   const [watching, setWatching] = useState(false);
   return (
     <div className="flex flex-wrap items-center gap-3">
-      <ToggleButton icon={Eye} label="Focus mode" pressed={focus} onToggle={setFocus} />
-      <ToggleButton label="Starred only" pressed={starred} onToggle={setStarred} />
-      <Tooltip text="Watch this project">
-        <ToggleButton icon={Star} label="Watch" iconOnly pressed={watching} onToggle={setWatching} />
+      <ToggleButton icon={Eye} label="Modo foco" pressed={focus} onToggle={setFocus} />
+      <ToggleButton label="Só favoritos" pressed={starred} onToggle={setStarred} />
+      <Tooltip text="Acompanhar este projeto">
+        <ToggleButton icon={Star} label="Acompanhar" iconOnly pressed={watching} onToggle={setWatching} />
       </Tooltip>
     </div>
   );

@@ -8,11 +8,11 @@ export default function TopbarDemo() {
     <div className="flex flex-col gap-4">
       {[false, true].map((scrolled) => (
         <div key={String(scrolled)} className="flex flex-col gap-1">
-          <span className="helper">{scrolled ? "scrolled = true (glass)" : "scrolled = false (transparent)"}</span>
-          <div className="overflow-hidden rounded-lg border border-[color:var(--line-1)] bg-canvas bg-tam-canvas">
-            <Topbar path={["Reports", "Monthly"]} scrolled={scrolled} onOpenDrawer={() => {}}>
-              <IconButton icon={Bell} label="Notifications" count={3} />
-              <UserMenu name="Alex Kim" role="Admin" onSignOut={() => {}} />
+          <span className="helper">{scrolled ? "scrolled = true (vidro)" : "scrolled = false (transparente)"}</span>
+          <div className="min-h-[11rem] overflow-hidden rounded-lg border border-[color:var(--line-1)] bg-canvas bg-tam-canvas">
+            <Topbar path={["Relatórios", "Mensal"]} scrolled={scrolled} onOpenDrawer={() => {}}>
+              <IconButton icon={Bell} label="Notificações" count={3} />
+              <UserMenu name="Ana Souza" role="Admin" onSignOut={() => {}} />
             </Topbar>
           </div>
         </div>

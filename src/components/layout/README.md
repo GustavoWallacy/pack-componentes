@@ -1,34 +1,29 @@
 # Layout
 
-The application shell: **AppShell** composes a **Background**, a **Sidebar**
-(made of **SidebarItem**s), a **Topbar** and a scrolling content area, with an
-optional **UserMenu** in the Topbar. `navigation.ts` holds the menu data types
-and two helpers.
+A casca da aplicação: **AppShell** compõe um **Background**, uma **Sidebar** (feita de **SidebarItem**s), uma
+**Topbar** e uma área de conteúdo com rolagem, com um **UserMenu** opcional na Topbar. `navigation.ts` guarda
+os tipos de dados do menu e dois auxiliares.
 
-Behavior:
+Comportamento:
 
-- Desktop: the sidebar is a 56px icon rail that opens to 220px on hover or
-  keyboard focus, floating OVER the content (nothing reflows); names fade in place.
-- Phones (< 950px): the Topbar shows a menu button that opens the sidebar as a drawer.
-- The active item is drawn as a cutout of the page background with concave
-  corners joining the sidebar's right border.
-- The Topbar sits inside the scrolling area: transparent at rest, glass once the
-  content scrolls. Sticky content in your pages should use `top-16`.
+- Desktop: a sidebar é um trilho de ícones de 56px que abre para 220px ao passar o mouse ou ao receber foco pelo teclado, flutuando SOBRE o conteúdo (nada se reorganiza); os nomes aparecem no lugar com fade.
+- Celular (< 950px): a Topbar mostra um botão de menu que abre a sidebar como uma gaveta. A gaveta é um diálogo (`role="dialog"`): o foco fica preso dentro dela e volta ao botão ao fechar.
+- O item ativo é desenhado como um recorte do fundo da página, com cantos côncavos encaixados na borda direita da sidebar.
+- A Topbar fica dentro da área com rolagem: transparente em repouso, de vidro quando o conteúdo rola. Conteúdo fixo nas suas páginas deve usar `top-16`.
 
-## Files to copy
+## Arquivos a copiar
 
 - `AppShell.tsx`, `Sidebar.tsx`, `SidebarItem.tsx`, `Topbar.tsx`, `Background.tsx`, `navigation.ts`
-- `UserMenu.tsx` (optional)
-- From other folders: `buttons/IconButton.tsx` (Topbar), `glass/LiquidGlassFilter.tsx` (AppShell),
-  `dropdown/dropdownAnimation.ts` (UserMenu)
+- `UserMenu.tsx` (opcional)
+- De outras pastas: `buttons/IconButton.tsx` (Topbar), `glass/LiquidGlassFilter.tsx` (AppShell), `dropdown/dropdownAnimation.ts` (UserMenu)
 - `@/lib/utils` (`cn`)
-- Base tokens (`--sidebar-*`, `--line-*`, `bg-canvas`, `bg-tam-canvas`, `rounded-nav`, `rounded-recorte`, `w-sidebar`) + Tailwind preset
+- Tokens base (`--sidebar-*`, `--line-*`, `bg-canvas`, `bg-tam-canvas`, `rounded-nav`, `rounded-recorte`, `w-sidebar`) + preset do Tailwind
 
-## Dependencies
+## Dependências
 
 `react`, `react-dom`, `framer-motion`, `lucide-react`, `clsx`, `tailwind-merge`.
 
-## Usage
+## Uso
 
 ```tsx
 import { LayoutDashboard, FolderKanban, BarChart3, Settings } from "lucide-react";
@@ -38,12 +33,12 @@ import type { NavSection, NavItem } from "@/components/layout/navigation";
 
 const sections: NavSection[] = [
   { items: [
-    { id: "dashboard", title: "Dashboard", icon: LayoutDashboard },
-    { id: "projects", title: "Projects", icon: FolderKanban, count: 3 },
-    { id: "reports", title: "Reports", icon: BarChart3, dot: true },
+    { id: "dashboard", title: "Painel", icon: LayoutDashboard },
+    { id: "projects", title: "Projetos", icon: FolderKanban, count: 3 },
+    { id: "reports", title: "Relatórios", icon: BarChart3, dot: true },
   ] },
 ];
-const footerItems: NavItem[] = [{ id: "settings", title: "Settings", icon: Settings }];
+const footerItems: NavItem[] = [{ id: "settings", title: "Configurações", icon: Settings }];
 
 <AppShell
   sections={sections}
@@ -52,80 +47,80 @@ const footerItems: NavItem[] = [{ id: "settings", title: "Settings", icon: Setti
   onNavigate={navigate}
   brandTitle="Acme"
   logo={<img src="/logo.svg" alt="" className="h-7 w-7" />}
-  topbarRight={<UserMenu name="Alex Kim" role="Admin" onSignOut={signOut} />}
+  topbarRight={<UserMenu name="Ana Souza" role="Administradora" onSignOut={signOut} />}
 >
   {page}
 </AppShell>
 ```
 
-Filter `sections` by your own permissions before passing them; the components only draw the list.
+Filtre `sections` pelas suas próprias permissões antes de passar: os componentes só desenham a lista.
 
 ## navigation.ts
 
-| Export | Notes |
+| Export | Observação |
 |---|---|
-| `NavItem` | `{ id, title, icon, count?, dot?, warning?, subitems? }`. `count` = counter badge, `dot` = "new" dot, `warning` = amber triangle, `subitems` = one-level group. |
-| `NavSection` | `{ title?, items }`. No title = a divider between sections. |
-| `hasSignal(item)` | True if the item has a count, dot or warning. |
-| `pathOfItem(sections, id)` | `["Group", "Item"]` breadcrumb for the active id. |
+| `NavItem` | `{ id, title, icon, count?, dot?, warning?, subitems? }`. `count` = badge de contador, `dot` = ponto de "novo", `warning` = triângulo âmbar, `subitems` = grupo de um nível. |
+| `NavSection` | `{ title?, items }`. Sem título = um divisor entre seções. |
+| `hasSignal(item)` | Verdadeiro se o item tem contador, ponto ou aviso. |
+| `pathOfItem(sections, id)` | `["Grupo", "Item"]` de breadcrumb para o id ativo. |
 
 ## Props
 
 **AppShell**
 
-| Prop | Type | Notes |
+| Prop | Tipo | Observação |
 |---|---|---|
 | `sections` | `NavSection[]` | |
-| `footerItems` | `NavItem[]` | Fixed items at the sidebar foot. |
-| `active` | `string` | Active item id. |
+| `footerItems` | `NavItem[]` | Itens fixos no pé da sidebar. |
+| `active` | `string` | Id do item ativo. |
 | `onNavigate` | `(id: string) => void` | |
-| `version` | `string` | Shown under the footer items. |
-| `path` | `string[]` | Overrides the breadcrumb (default: derived from `active`). |
-| `topbarRight` | `ReactNode` | Bell, `UserMenu`... |
-| `logo` / `brandTitle` / `brandSubtitle` | `ReactNode` / `string` / `string` | Brand header of the sidebar (no brand is bundled; a neutral "A" placeholder renders without `logo`). |
-| `contained` | `boolean` | Fill the parent (`h-full`) instead of the viewport (`h-dvh`). |
+| `version` | `string` | Exibida abaixo dos itens do rodapé. |
+| `path` | `string[]` | Substitui o breadcrumb (padrão: derivado de `active`). |
+| `topbarRight` | `ReactNode` | Sino, `UserMenu`... |
+| `logo` / `brandTitle` / `brandSubtitle` | `ReactNode` / `string` / `string` | Cabeçalho da marca na sidebar (nenhuma marca vem embutida; sem `logo`, aparece um espaço reservado neutro com a letra "A"). |
+| `contained` | `boolean` | Ocupa o pai (`h-full`) em vez da janela (`h-dvh`). |
 | `className` | `string` | |
 
-**Sidebar**: `sections`, `footerItems`, `active`, `onSelect`, `version`, `onClose` (present = drawer mode), `logo`, `brandTitle`, `brandSubtitle`, `navLabel` ("Main navigation"), `closeLabel` ("Close menu"), `className`.
+**Sidebar**: `sections`, `footerItems`, `active`, `onSelect`, `version`, `onClose` (presente = modo gaveta), `logo`, `brandTitle` (padrão `"Nome do app"`), `brandSubtitle`, `navLabel` (padrão `"Navegação principal"`), `closeLabel` (padrão `"Fechar menu"`), `className`.
 
 **SidebarItem**: `item`, `active`, `onSelect`, `collapsed`, `touch`, `level`.
 
-**Topbar**: `path`, `scrolled`, `onOpenDrawer`, `children` (right side), `menuLabel` ("Open menu"), `breadcrumbLabel` ("You are here").
+**Topbar**: `path`, `scrolled`, `onOpenDrawer`, `children` (lado direito), `menuLabel` (padrão `"Abrir menu"`), `breadcrumbLabel` (padrão `"Você está aqui"`).
 
-**UserMenu**: `name`, `role`, `email?`, `onSignOut`, `signOutLabel` ("Sign out"), `accountLabel`.
+**UserMenu**: `name`, `role`, `email?`, `onSignOut`, `signOutLabel` (padrão `"Sair"`), `accountLabel` (padrão `"Menu da conta de <nome>"`).
 
-**Background**: no props.
+**Background**: sem props.
 
-## Keyboard and accessibility
+## Teclado e acessibilidade
 
-- Sidebar opens on focus-within and closes when focus leaves; items are buttons (`aria-current="page"` on the active one, `aria-expanded` on groups, `aria-label` on the rail).
-- `<nav aria-label>` for the menu and for the breadcrumb (`aria-current="page"` on the last part).
-- `Esc` closes the phone drawer and the user menu (`role="menu"`, `aria-haspopup`, `aria-expanded`).
-- Width animation respects `prefers-reduced-motion`.
+- A sidebar abre com o foco dentro dela e fecha quando o foco sai; os itens são botões (`aria-current="page"` no ativo, `aria-expanded` nos grupos, `aria-label` no trilho).
+- `<nav aria-label>` para o menu e para o breadcrumb (`aria-current="page"` na última parte).
+- `Esc` fecha a gaveta do celular e o menu do usuário (`role="menu"`, `aria-haspopup`, `aria-expanded`).
+- A animação de largura respeita `prefers-reduced-motion`.
 
-## Preview
+## Prévia
 
 ### AppShell
 ![desktop](./media/app-shell-desktop.png)
-![mobile](./media/app-shell-mobile.png)
+![celular](./media/app-shell-mobile.png)
 
 ### Sidebar
 ![desktop](./media/sidebar-desktop.png)
-![mobile](./media/sidebar-mobile.png)
+![celular](./media/sidebar-mobile.png)
 
 ### SidebarItem
 ![desktop](./media/sidebar-item-desktop.png)
-![mobile](./media/sidebar-item-mobile.png)
+![celular](./media/sidebar-item-mobile.png)
 
 ### Topbar
 ![desktop](./media/topbar-desktop.png)
-![mobile](./media/topbar-mobile.png)
+![celular](./media/topbar-mobile.png)
 
 ### UserMenu
 ![desktop](./media/user-menu-desktop.png)
-![mobile](./media/user-menu-mobile.png)
-![animation](./media/user-menu.gif)
+![celular](./media/user-menu-mobile.png)
+![animação](./media/user-menu.gif)
 
 ### Background
 ![desktop](./media/background-desktop.png)
-![mobile](./media/background-mobile.png)
+![celular](./media/background-mobile.png)

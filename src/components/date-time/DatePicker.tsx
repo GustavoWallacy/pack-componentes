@@ -23,7 +23,7 @@ export type DatePickerProps = {
  * above the value). Never the browser's native date input: it follows the
  * browser language.
  */
-export function DatePicker({ label, value, today, onChange, empty = "Pick a date" }: DatePickerProps) {
+export function DatePicker({ label, value, today, onChange, empty = "Escolher data" }: DatePickerProps) {
   const [open, setOpen] = useState(false);
   const base = value ?? today;
   return (
@@ -54,6 +54,7 @@ export function DatePicker({ label, value, today, onChange, empty = "Pick a date
         <Calendar
           key={base}
           single
+          unset={!value}
           value={{ from: base, to: base }}
           today={today}
           onApply={(r) => {

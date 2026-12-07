@@ -14,20 +14,20 @@ export default function EditableCardDemo() {
           onClick={() => setEditing((e) => !e)}
           className="rounded border border-[color:var(--line-2)] px-3 py-1.5 text-fg-1 hover:bg-[color:var(--line-1)]"
         >
-          {editing ? "Leave edit mode" : "Enter edit mode"}
+          {editing ? "Sair do modo de edição" : "Entrar no modo de edição"}
         </button>
-        {last && <span>Edit requested for: {last}</span>}
+        {last && <span>Edição solicitada para: {last}</span>}
       </div>
       <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
-        <EditableCard editing={editing} label="Revenue" index={0} onEdit={() => setLast("Revenue")}>
-          <KpiCard label="Revenue" value="$18,420" change={{ value: 8.4, unit: "%" }} />
+        <EditableCard editing={editing} label="Receita" index={0} onEdit={() => setLast("Receita")}>
+          <KpiCard label="Receita" value="R$ 18.420" change={{ value: 8.4, unit: "%" }} />
         </EditableCard>
-        <EditableCard editing={editing} label="Orders" index={1} onEdit={() => setLast("Orders")}>
-          <KpiCard label="Orders" value="312" change={{ value: -1.2, unit: "%" }} tone="green" />
+        <EditableCard editing={editing} label="Pedidos" index={1} onEdit={() => setLast("Pedidos")}>
+          <KpiCard label="Pedidos" value="312" change={{ value: -1.2, unit: "%" }} tone="green" />
         </EditableCard>
-        <EditableCard editing={editing} label="Weekly notes" index={2} wide onEdit={() => setLast("Weekly notes")}>
-          <Card title="Weekly notes">
-            <p className="text-sm text-fg-2">Wide cards shake less.</p>
+        <EditableCard editing={editing} label="Notas da semana" index={2} wide onEdit={() => setLast("Notas da semana")}>
+          <Card title="Notas da semana">
+            <p className="text-sm text-fg-2">Cards largos tremem menos.</p>
           </Card>
         </EditableCard>
       </div>

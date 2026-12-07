@@ -1,44 +1,43 @@
 # Modal
 
-Centered dialog with a glass surface. Title, optional icon / badge / header
-actions, content and an optional footer live in one box that scrolls as a whole.
-On phones (< 950px) it becomes a full-width bottom sheet. Also ships
-`modalScroll.ts`, the shared "scroll inside the box" class constants that
-`Drawer` reuses.
+Caixa de diálogo centralizada com superfície de vidro. Título, ícone, badge e ações do cabeçalho opcionais,
+conteúdo e um rodapé opcional ficam em uma caixa que rola como um todo. Em celulares (< 950px) vira uma
+folha de largura total, subindo de baixo. Também traz `modalScroll.ts`, as constantes compartilhadas de
+classe "rolar dentro da caixa" que o `Drawer` reaproveita.
 
-**When to use:** forms, details, confirmations. For a panel that sits beside the
-page content use [`Drawer`](../drawer/README.md).
+**Quando usar:** formulários, detalhes, confirmações. Para um painel ao lado do conteúdo da página, use
+[`Drawer`](../drawer/README.md).
 
-## Files to copy
+## Arquivos a copiar
 
 - `Modal.tsx`
-- `modalScroll.ts` (also required by `drawer/Drawer.tsx`)
+- `modalScroll.ts` (também exigido por `drawer/Drawer.tsx`)
 - `@/lib/utils` (`cn`) - `src/lib/utils.ts`
-- Base tokens: `src/tokens/base.css` + the Tailwind preset (`--glass-*`, `--line-*`, `bg-glass`, `shadow-glass`)
+- Tokens base: `src/tokens/base.css` + o preset do Tailwind (`--glass-*`, `--line-*`, `bg-glass`, `shadow-glass`)
 
-## Dependencies
+## Dependências
 
 `react`, `react-dom`, `framer-motion`, `lucide-react`, `clsx`, `tailwind-merge`.
 
-## Usage
+## Uso
 
 ```tsx
 import { useState } from "react";
 import { Modal } from "@/components/modal/Modal";
 
-export function Example() {
+export function Exemplo() {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <button onClick={() => setOpen(true)}>Open</button>
+      <button onClick={() => setOpen(true)}>Abrir</button>
       {open && (
         <Modal
-          title="Rename project"
-          description="Owner: Alex Kim"
+          title="Renomear projeto"
+          description="Responsável: Ana Souza"
           onClose={() => setOpen(false)}
-          footer={<button onClick={() => setOpen(false)}>Save</button>}
+          footer={<button onClick={() => setOpen(false)}>Salvar</button>}
         >
-          <input defaultValue="Website redesign" />
+          <input defaultValue="Redesenho do site" />
         </Modal>
       )}
     </>
@@ -46,40 +45,40 @@ export function Example() {
 }
 ```
 
-Mount it only while open (`{open && <Modal />}`): focus, scroll lock and
-listeners are set up on mount and released on unmount.
+Monte só enquanto estiver aberto (`{open && <Modal />}`): foco, trava de rolagem e listeners são
+configurados na montagem e liberados na desmontagem.
 
 ## Props
 
-| Prop | Type | Default | Notes |
+| Prop | Tipo | Padrão | Observação |
 |---|---|---|---|
-| `title` | `string` | - | Also labels the dialog (`aria-labelledby`). |
-| `description` | `ReactNode` | - | Line under the title. |
-| `icon` | `ReactNode` | - | Left of the title (wrap it in your own tinted square). |
-| `titleAction` | `ReactNode` | - | Next to the title (badge, counter). |
-| `actions` | `ReactNode` | - | Header buttons, left of the close button. |
-| `onClose` | `() => void` | - | Esc, backdrop click and the close button. |
-| `footer` | `ReactNode` | - | Below a divider line. |
-| `closeLabel` | `string` | `"Close"` | `aria-label` of the close button. |
-| `children` | `ReactNode` | - | Body content. |
+| `title` | `string` | - | Também nomeia o diálogo (`aria-labelledby`). |
+| `description` | `ReactNode` | - | Linha abaixo do título. |
+| `icon` | `ReactNode` | - | À esquerda do título (envolva em um quadrado tingido seu). |
+| `titleAction` | `ReactNode` | - | Ao lado do título (badge, contador). |
+| `actions` | `ReactNode` | - | Botões do cabeçalho, à esquerda do botão fechar. |
+| `onClose` | `() => void` | - | Esc, clique no fundo e botão fechar. |
+| `footer` | `ReactNode` | - | Abaixo de uma linha divisória. |
+| `closeLabel` | `string` | `"Fechar"` | `aria-label` do botão fechar. |
+| `children` | `ReactNode` | - | Conteúdo do corpo. |
 
 ### modalScroll.ts
 
-| Export | Use |
+| Export | Uso |
 |---|---|
-| `MODAL_FRAME_SCROLL` | On the rounded box: clips overflow, keeps the scrollbar off the corners. |
-| `SCROLL_AREA` | On the inner child that actually scrolls. |
-| `THIN_SCROLLBAR` | Thin scrollbar in the line color, for any scrolling region. |
+| `MODAL_FRAME_SCROLL` | Na caixa arredondada: recorta o overflow e tira a barra de rolagem dos cantos. |
+| `SCROLL_AREA` | No filho interno que de fato rola. |
+| `THIN_SCROLLBAR` | Barra de rolagem fina na cor da linha, para qualquer região com rolagem. |
 
-## Keyboard and accessibility
+## Teclado e acessibilidade
 
-- `role="dialog"`, `aria-modal="true"`, labelled by the title.
-- Focus moves into the dialog on open, is trapped with `Tab` / `Shift+Tab`, and returns to the opener on close.
-- `Esc` closes; if a popover inside is open (`aria-expanded="true"`), `Esc` closes only that popover.
-- Page scroll is locked while open. Backdrop click closes.
+- `role="dialog"`, `aria-modal="true"`, rotulado pelo título.
+- O foco entra no diálogo ao abrir, fica preso com `Tab` / `Shift+Tab` e volta ao elemento que abriu o modal ao fechar (inclusive quando há `autoFocus`).
+- `Esc` fecha; se um popover interno estiver aberto (`aria-expanded="true"`), `Esc` fecha só esse popover.
+- A rolagem da página fica travada enquanto aberto. Clique no fundo fecha.
 
-## Preview
+## Prévia
 
 ![desktop](./media/modal-desktop.png)
-![mobile](./media/modal-mobile.png)
-![animation](./media/modal.gif)
+![celular](./media/modal-mobile.png)
+![animação](./media/modal.gif)

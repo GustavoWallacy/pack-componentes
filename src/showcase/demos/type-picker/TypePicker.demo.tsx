@@ -7,7 +7,7 @@ type Kind = "donut" | "bar" | "table" | "line";
 type Mode = "total" | "percent";
 
 const ICONS = { donut: PieChart, line: LineChart, bar: BarChart3, table: Table2 } as const;
-const LABELS: Record<Kind, string> = { donut: "Donut", line: "Lines", bar: "Bars", table: "Table" };
+const LABELS: Record<Kind, string> = { donut: "Rosca", line: "Linhas", bar: "Barras", table: "Tabela" };
 
 export default function TypePickerDemo() {
   const [kind, setKind] = useState<Kind>("donut");
@@ -17,7 +17,7 @@ export default function TypePickerDemo() {
   return (
     <div className="flex max-w-md flex-col gap-6">
       <TypePicker
-        title="Chart type (3 options)"
+        title="Tipo de gráfico (3 opções)"
         value={kind}
         onChange={setKind}
         options={inScreenOrder<Kind>(["table", "bar", "donut", "line"]).slice(0, 3).map((id) => ({
@@ -27,21 +27,21 @@ export default function TypePickerDemo() {
         }))}
       />
       <TypePicker
-        title="Two options split the row"
+        title="Duas opções dividem a linha"
         value={kind2}
         onChange={setKind2}
         options={[
-          { id: "donut", label: "Donut", icon: PieChart },
-          { id: "bar", label: "Bars", icon: BarChart3 },
+          { id: "donut", label: "Rosca", icon: PieChart },
+          { id: "bar", label: "Barras", icon: BarChart3 },
         ]}
       />
       <TypePicker
-        title="With number preview"
+        title="Com prévia do número"
         value={mode}
         onChange={setMode}
         options={[
-          { id: "total", label: "Total", preview: "1,284" },
-          { id: "percent", label: "As %", preview: "68%" },
+          { id: "total", label: "Total", preview: "1.284" },
+          { id: "percent", label: "Em %", preview: "68%" },
         ]}
       />
     </div>

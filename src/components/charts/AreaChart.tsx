@@ -2,7 +2,7 @@ import { useId } from "react";
 import type { ChartTooltipLine } from "./ChartTooltipBox";
 import { CHART_ANIMATION } from "@/components/animations/enterAnimation";
 import { ChartTooltip } from "./ChartTooltip";
-import { abbreviateAxis } from "./chartAxis";
+import { abbreviateAxis, yAxisTicks } from "./chartAxis";
 import {
   Area, AreaChart as RechartsAreaChart, CartesianGrid, ReferenceLine, ResponsiveContainer, Tooltip as RechartsTooltip, XAxis, YAxis, type TooltipProps,
 } from "recharts";
@@ -59,12 +59,14 @@ export type AreaChartProps = {
   averageLabel?: string;
   /** Suffix of the delta in the tooltip ("+120 vs avg"). */
   vsAverageLabel?: string;
+  /** Message when there are no points. */
+  empty?: string;
 };
 
 const AXIS = { fill: "var(--fg-3)", fontSize: 10, fontFamily: "var(--font-mono)" };
 const keyOf = (p: AreaChartPoint) => p.key ?? p.label;
 
-const integer = (v: number) => Math.round(v).toLocaleString("en-US");
+const integer = (v: number) => Math.round(v).toLocaleString("pt-BR");
 
 // "+120 vs avg" / "-$300 vs avg": distance from the point to the average line.
 function deltaVsAverage(value: number, average: number, fmt: (v: number) => string, suffix: string) {
@@ -79,7 +81,7 @@ type TipProps = TooltipProps<number, string> &
 // and the total with the delta vs the average.
 function Tip({ active, payload, seriesName, formatValue, layers, average, comparison, vsAverageLabel }: TipProps) {
   const p = payload?.[0]?.payload as (AreaChartPoint & { previous?: number }) | undefined;
-  const fmt = formatValue ?? ((v: number) => v.toLocaleString("en-US"));
+  const fmt = formatValue ?? ((v: number) => v.toLocaleString("pt-BR"));
   const delta = p && average > 0 ? deltaVsAverage(p.value, average, formatValue ?? integer, vsAverageLabel) : undefined;
   const lines: ChartTooltipLine[] = !p
     ? []
@@ -103,7 +105,7 @@ function Tip({ active, payload, seriesName, formatValue, layers, average, compar
 // the average line and the selection follow the total.
 export function AreaChart({
   points, seriesName, formatValue, formatAxis, onPointClick, selected = [], showAverage, animate = true, layers, comparison,
-  averageLabel = "Avg", vsAverageLabel = "vs avg",
+  averageLabel = "Média", vsAverageLabel = "vs média", empty = "Sem dados para este período.",
 }: AreaChartProps) {
   const stacked = !!layers?.length;
   const withComparison = !!comparison && !stacked;
@@ -111,9 +113,11 @@ export function AreaChart({
   const gradientId = `area-${useId().replace(/:/g, "")}`;
   const average = showAverage && points.length > 0 ? points.reduce((s, p) => s + p.value, 0) / points.length : 0;
   const hasSelection = selected.length > 0;
-  // An abbreviated axis with thousands ("25.5k") needs 36px; a small count fits in 28.
+  // An abbreviated axis with thousands ("25,5 mil") needs 48px; a small count fits in 28. The top tick counts: 910 rounds up to "1 mil".
   const largest = Math.max(0, ...points.map((p) => p.value), ...(withComparison ? comparison.values : []));
-  const axisWidth = formatAxis || largest >= 1000 ? 36 : 28;
+  const axisWidth = formatAxis || (yAxisTicks(largest).at(-1) ?? 0) >= 1000 ? 48 : 28;
+
+  if (points.length === 0) return <p className="helper py-4 text-center">{empty}</p>;
 
   return (
     // min-h + flex-1: alone it is 224px; inside a Card stretched by the grid, it fills the card.

@@ -122,7 +122,7 @@ function Group({ group, open, onToggle }: { group: PendingGroup; open: boolean; 
           {group.items.length > 0 ? (
             group.items.map((item) => <Item key={item.id} item={item} />)
           ) : (
-            <span className="helper px-2 py-1.5">{group.empty ?? "Nothing pending."}</span>
+            <span className="helper px-2 py-1.5">{group.empty ?? "Nada pendente."}</span>
           )}
           {group.footer && (
             <button
@@ -143,7 +143,7 @@ function Group({ group, open, onToggle }: { group: PendingGroup; open: boolean; 
 // status icon per item. On mobile (<950px) the column becomes a collapsed card
 // ("Pending 8 >") that opens with a tap. Groups start collapsed and the device
 // remembers the last state (open groups and the mobile card) in localStorage.
-export function PendingList({ total, groups, title = "Pending", storageKey = "pending-list:state", className = "" }: PendingListProps) {
+export function PendingList({ total, groups, title = "Pendências", storageKey = "pending-list:state", className = "" }: PendingListProps) {
   const [state, setState] = useState<PendingState>(() => readState(storageKey));
   const change = (next: PendingState) => {
     setState(next);

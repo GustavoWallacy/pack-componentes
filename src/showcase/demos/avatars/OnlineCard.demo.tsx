@@ -3,18 +3,18 @@ import { OnlineCard, type OnlineGroup } from "@/components/avatars/OnlineCard";
 import type { PresencePerson } from "@/components/avatars/TeamPresence";
 
 const supportOnly: OnlineGroup[] = [
-  { id: "support", label: "Support", longLabel: "Support team", color: "green", onText: "Receiving requests", offText: "Not receiving requests" },
+  { id: "support", label: "Suporte", longLabel: "Equipe de suporte", color: "green", onText: "Recebendo solicitações", offText: "Sem receber solicitações" },
 ];
 const twoGroups: OnlineGroup[] = [
-  { id: "support", label: "Support", color: "green" },
-  { id: "sales", label: "Sales", color: "blue" },
+  { id: "support", label: "Suporte", color: "green" },
+  { id: "sales", label: "Vendas", color: "blue" },
 ];
 
 const base: PresencePerson[] = [
-  { id: 1, name: "Alex Kim", groups: { support: true }, online: true, isYou: true, role: "Manager" },
-  { id: 2, name: "Sam Rivera", groups: { sales: true }, online: true, busy: true, role: "Agent" },
-  { id: 3, name: "Jordan Lee", groups: { support: true, sales: true }, online: true, busy: false, role: "Agent" },
-  { id: 4, name: "Taylor Brooks", groups: {}, online: false, busy: false, role: "Agent" },
+  { id: 1, name: "Ana Souza", groups: { support: true }, online: true, isYou: true, role: "Gestora" },
+  { id: 2, name: "Bruno Lima", groups: { sales: true }, online: true, busy: true, role: "Atendente" },
+  { id: 3, name: "Camila Ferreira", groups: { support: true, sales: true }, online: true, busy: false, role: "Atendente" },
+  { id: 4, name: "Diego Martins", groups: {}, online: false, busy: false, role: "Atendente" },
 ];
 
 export default function OnlineCardDemo() {
@@ -34,31 +34,31 @@ export default function OnlineCardDemo() {
         groups={supportOnly}
         self={self}
         onChangeSelf={(g, on) => setSelf({ groups: { ...self.groups, [g]: on }, online: on })}
-        footer={{ label: "Open schedule", onClick: () => {} }}
+        footer={{ label: "Abrir escala", onClick: () => {} }}
       />
       <OnlineCard groups={twoGroups} team={team} onChangeMember={change} />
       <OnlineCard
         sections={[
-          { id: "a", title: "Region A", groups: twoGroups, team: team.slice(0, 2) },
-          { id: "b", title: "Region B", groups: twoGroups, team: team.slice(2) },
+          { id: "a", title: "Região A", groups: twoGroups, team: team.slice(0, 2) },
+          { id: "b", title: "Região B", groups: twoGroups, team: team.slice(2) },
         ]}
       />
       <OnlineCard
         readOnlyGroups={[
-          { id: "support", label: "Support", on: true },
-          { id: "sales", label: "Sales", on: false },
+          { id: "support", label: "Suporte", on: true },
+          { id: "sales", label: "Vendas", on: false },
         ]}
       />
       <OnlineCard
         counts={{
           total: 9,
           groups: [
-            { id: "support", label: "Support", value: 6, color: "green", section: "Region A" },
-            { id: "sales", label: "Sales", value: 3, color: "blue", section: "Region A" },
-            { id: "support2", label: "Support", value: 4, color: "green", section: "Region B" },
+            { id: "support", label: "Suporte", value: 6, color: "green", section: "Região A" },
+            { id: "sales", label: "Vendas", value: 3, color: "blue", section: "Região A" },
+            { id: "support2", label: "Suporte", value: 4, color: "green", section: "Região B" },
           ],
         }}
-        extraControl={<span className="text-sm text-fg-2">Auto-assign: on</span>}
+        extraControl={<span className="text-sm text-fg-2">Distribuição automática: ligada</span>}
       />
     </div>
   );

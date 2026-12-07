@@ -2,9 +2,9 @@ import { useState } from "react";
 import { FilterChip } from "@/components/badges/FilterChip";
 
 const initial = [
-  { label: "Category", value: "Books" },
-  { label: "Period", value: "10/01 - 10/16" },
-  { label: "Owner", value: "Alex Kim" },
+  { label: "Categoria", value: "Livros" },
+  { label: "Período", value: "01/10 - 16/10" },
+  { label: "Responsável", value: "Ana Souza" },
 ];
 
 export default function FilterChipDemo() {
@@ -16,7 +16,7 @@ export default function FilterChipDemo() {
       ))}
       {chips.length === 0 && (
         <button className="text-xs text-acento-texto underline" onClick={() => setChips(initial)}>
-          Restore filters
+          Restaurar filtros
         </button>
       )}
     </div>

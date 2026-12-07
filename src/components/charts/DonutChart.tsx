@@ -44,7 +44,7 @@ export type DonutChartProps = {
   empty?: string;
   /** Value in the legend and tooltip (e.g. currency); default = the number. */
   formatValue?: (v: number) => string;
-  /** Name of the value line in the tooltip (default "Value"; e.g. "Visits"). */
+  /** Name of the value line in the tooltip (default "Valor"; e.g. "Visitas"). */
   valueLabel?: string;
   /** Name of the share line in the tooltip. */
   shareLabel?: string;
@@ -58,7 +58,7 @@ export type DonutChartProps = {
   showPercent?: boolean;
   /**
    * % of each slice written on the ring, which becomes thick like a pie
-   * (no center value). A slice under 4% gets none: it does not fit. Direction
+   * (no center value). A slice under 5% gets none: it does not fit. Direction
    * is also pie-like: starts at 3 o'clock and turns counterclockwise (the
    * Recharts default, 0 -> 360deg); the thin ring starts at the top and turns
    * clockwise.
@@ -80,7 +80,7 @@ type SliceLabel = { cx?: number; cy?: number; midAngle?: number; innerRadius?: n
 // --texto-sobre-dado with the shadow --texto-sobre-dado-sombra reads over any
 // slice color in every theme. At 60% of the ring thickness.
 function RingLabel({ cx = 0, cy = 0, midAngle = 0, innerRadius = 0, outerRadius = 0, percent = 0 }: SliceLabel) {
-  if (percent < 0.04) return null;
+  if (percent < 0.05) return null;
   const angle = (-midAngle * Math.PI) / 180;
   const r = innerRadius + (outerRadius - innerRadius) * 0.6;
   return (
@@ -99,8 +99,8 @@ function RingLabel({ cx = 0, cy = 0, midAngle = 0, innerRadius = 0, outerRadius 
   );
 }
 
-const pct = new Intl.NumberFormat("en-US", { style: "percent", maximumFractionDigits: 0 });
-const pct1 = new Intl.NumberFormat("en-US", { style: "percent", minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const pct = new Intl.NumberFormat("pt-BR", { style: "percent", maximumFractionDigits: 0 });
+const pct1 = new Intl.NumberFormat("pt-BR", { style: "percent", minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const colorOf = (s: DonutSlice) => s.fill ?? FILL[s.tone ?? "neutral"];
 
 // Color swatch: palette class for a state color; a data color goes in the
@@ -117,7 +117,7 @@ function Swatch({ slice }: { slice: DonutSlice }) {
 type TipProps = TooltipProps<number, string> & Pick<DonutChartProps, "formatValue" | "valueLabel" | "shareLabel"> & { total: number };
 
 // Chart tooltip (ChartTooltip): dot + slice name, value, details and share.
-function Tip({ active, payload, total, formatValue, valueLabel = "Value", shareLabel = "Share" }: TipProps) {
+function Tip({ active, payload, total, formatValue, valueLabel = "Valor", shareLabel = "Participação" }: TipProps) {
   const s = payload?.[0]?.payload as DonutSlice | undefined;
   return (
     <ChartTooltip
@@ -127,7 +127,7 @@ function Tip({ active, payload, total, formatValue, valueLabel = "Value", shareL
       lines={
         s
           ? [
-              { label: valueLabel, value: formatValue ? formatValue(s.value) : s.value.toLocaleString("en-US") },
+              { label: valueLabel, value: formatValue ? formatValue(s.value) : s.value.toLocaleString("pt-BR") },
               ...(s.details ?? []),
               { label: shareLabel, value: pct1.format(total ? s.value / total : 0) },
             ]
@@ -142,7 +142,7 @@ function Tip({ active, payload, total, formatValue, valueLabel = "Value", shareL
 // (state colors alone do not pass a color-blindness test: identity comes from
 // the label, not only the color). Per-category data color, click and fade.
 export function DonutChart({
-  slices, center, footer, empty = "No data for this period.", formatValue, valueLabel, shareLabel, othersLabel = "Others", onSliceClick,
+  slices, center, footer, empty = "Sem dados para este período.", formatValue, valueLabel, shareLabel, othersLabel = "Outros", onSliceClick,
   selected = [], showPercent = true, percentOnRing = false, animate = true, maxParts = MAX_DONUT_PARTS,
 }: DonutChartProps) {
   // At most 6 parts: the 5 largest + "Others" (groupOthers.ts), unless `maxParts`.
@@ -152,10 +152,10 @@ export function DonutChart({
   const total = visible.reduce((sum, s) => sum + s.value, 0);
   const hasSelection = selected.length > 0;
   const faded = (s: DonutSlice) => hasSelection && !selected.includes(s.key);
-  const fmt = (v: number) => (formatValue ? formatValue(v) : v);
+  const fmt = (v: number) => (formatValue ? formatValue(v) : v.toLocaleString("pt-BR"));
 
   return (
-    <div className="flex min-w-0 flex-col gap-3" data-filter-source={onSliceClick ? "" : undefined}>
+    <div className="flex min-w-0 flex-col gap-3 [&_.recharts-sector]:outline-none" data-filter-source={onSliceClick ? "" : undefined}>
       <div className={`relative ${smallLegend ? "h-44 max-[949px]:h-52" : "h-52"}`}>
         {total > 0 ? (
           <ResponsiveContainer>

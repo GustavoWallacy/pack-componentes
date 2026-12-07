@@ -40,10 +40,10 @@ export default function EnterAnimationDemo() {
         onClick={() => setRun((r) => r + 1)}
         className="rounded border border-[color:var(--line-2)] bg-surface-2 px-3 py-1.5 text-sm text-fg-1 hover:bg-surface-3"
       >
-        Replay entry
+        Repetir entrada
       </button>
       <p className="helper max-w-md">
-        The hook returns <code>true</code> for ~1.1 s after mount and then <code>false</code>, so later data changes do not re-run the animation.
+        O hook retorna <code>true</code> por ~1,1 s após a montagem e depois <code>false</code>, então mudanças de dados posteriores não repetem a animação.
       </p>
     </div>
   );

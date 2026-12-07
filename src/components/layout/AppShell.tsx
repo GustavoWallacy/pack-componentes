@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { cn } from "@/lib/utils";
 import { LiquidGlassFilter } from "@/components/glass/LiquidGlassFilter";
@@ -6,6 +6,9 @@ import { Background } from "./Background";
 import { Sidebar } from "./Sidebar";
 import { Topbar } from "./Topbar";
 import { pathOfItem, type NavItem, type NavSection } from "./navigation";
+
+const FOCUSABLE =
+  'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 export interface AppShellProps {
   sections: NavSection[];
@@ -56,11 +59,34 @@ export function AppShell({
   const [scrolled, setScrolled] = useState(false);
   const finalPath = path ?? pathOfItem([...sections, { items: footerItems ?? [] }], active);
 
+  const drawerBox = useRef<HTMLDivElement>(null);
+
+  // Phone drawer: Esc closes, focus moves into it and is trapped there with
+  // Tab, and returns to the menu button on close.
   useEffect(() => {
     if (!drawer) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setDrawer(false);
+    const opener = document.activeElement as HTMLElement | null;
+    drawerBox.current?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") return setDrawer(false);
+      if (e.key !== "Tab" || !drawerBox.current) return;
+      const items = [...drawerBox.current.querySelectorAll<HTMLElement>(FOCUSABLE)];
+      if (items.length === 0) return e.preventDefault();
+      const [first, last] = [items[0], items[items.length - 1]];
+      const active = document.activeElement;
+      if (e.shiftKey && (active === first || active === drawerBox.current)) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && active === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      opener?.focus?.();
+    };
   }, [drawer]);
 
   const brand = { logo, brandTitle, brandSubtitle };
@@ -99,7 +125,7 @@ export function AppShell({
       {/* Drawer in a portal on <body>, so it is never clipped by an ancestor. */}
       {drawer &&
         createPortal(
-          <div className="fixed inset-0 z-50 flex min-[950px]:hidden">
+          <div ref={drawerBox} role="dialog" aria-modal="true" aria-label={brandTitle} tabIndex={-1} className="fixed inset-0 z-50 flex outline-none min-[950px]:hidden">
             <div aria-hidden className="absolute inset-0 bg-black/60" onClick={() => setDrawer(false)} />
             <Sidebar
               sections={sections}

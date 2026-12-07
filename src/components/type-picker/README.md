@@ -1,74 +1,75 @@
 # TypePicker
 
-Choice by tiles (radio group): each option is a tile with a big icon and the name
-below, or - in the preview variant - the name on top and a number below (to pick
-how a card shows a value: "Total" vs "As %"). The selected tile gets the accent
-border and background and a check in the corner. Tiles fill the full width: one
-column per option, up to 3 (up to 2 with previews).
+Escolha por blocos (grupo de rádio): cada opção é um bloco com um ícone grande e o nome embaixo, ou - na
+variante com prévia - o nome em cima e um número embaixo (para escolher como um cartão mostra um valor:
+"Total" x "%"). O bloco selecionado ganha a borda e o fundo de destaque e um check no canto. Os blocos
+ocupam a largura toda: uma coluna por opção, até 3 (até 2 com prévias).
 
-Also ships two logic files: `typePickerColumns.ts` (grid sizing) and
-`typeOrder.ts` (canonical order of chart types).
+No teclado, as setas movem e já escolhem a opção; Tab entra pelo item escolhido.
 
-## Files to copy
+Também traz dois arquivos de lógica: `typePickerColumns.ts` (dimensionamento da grade) e `typeOrder.ts`
+(ordem canônica dos tipos de gráfico).
+
+## Arquivos a copiar
 
 - `TypePicker.tsx`
-- `typePickerColumns.ts` (required by `TypePicker`)
-- `typeOrder.ts` (optional: sorts a list of chart types into the canonical screen order)
+- `typePickerColumns.ts` (exigido pelo `TypePicker`)
+- `typeOrder.ts` (opcional: ordena uma lista de tipos de gráfico na ordem canônica tela)
 - `@/lib/utils` (`cn`)
-- Base tokens + Tailwind preset
+- Tokens base + preset do Tailwind
 
-## Dependencies
+## Dependências
 
 `react`, `lucide-react`, `clsx`, `tailwind-merge`.
 
-## Usage
+## Uso
 
 ```tsx
 import { PieChart, BarChart3 } from "lucide-react";
 import { TypePicker } from "@/components/type-picker/TypePicker";
 
 <TypePicker
-  title="Chart type"
+  title="Tipo de gráfico"
   value={kind}
   onChange={setKind}
   options={[
-    { id: "donut", label: "Donut", icon: PieChart },
-    { id: "bar", label: "Bars", icon: BarChart3 },
+    { id: "donut", label: "Rosca", icon: PieChart },
+    { id: "bar", label: "Barras", icon: BarChart3 },
   ]}
 />
 
-// Preview variant
-<TypePicker title="Display" value={mode} onChange={setMode}
-  options={[{ id: "total", label: "Total", preview: "1,284" }, { id: "percent", label: "As %", preview: "68%" }]} />
+// Variante com prévia
+<TypePicker title="Exibição" value={mode} onChange={setMode}
+  options={[{ id: "total", label: "Total", preview: "1.284" }, { id: "percent", label: "%", preview: "68%" }]} />
 ```
 
 ## Props
 
 `TypePickerProps<T extends string>`:
 
-| Prop | Type | Notes |
+| Prop | Tipo | Observação |
 |---|---|---|
-| `title` | `string` | Small label above the tiles; also the `aria-label` of the group. |
-| `options` | `TypeOption<T>[]` | `{ id: T; label: string; icon?: LucideIcon; preview?: string }`. If any option has `preview`, the grid is capped at 2 columns. |
-| `value` | `T` | Selected id. |
+| `title` | `string` | Rótulo pequeno acima dos blocos; também é o `aria-label` do grupo. |
+| `options` | `TypeOption<T>[]` | `{ id: T; label: string; icon?: LucideIcon; preview?: string }`. Se alguma opção tiver `preview`, a grade fica limitada a 2 colunas. |
+| `value` | `T` | Id selecionado. |
 | `onChange` | `(value: T) => void` | |
 
-### Logic files
+### Arquivos de lógica
 
-| Export | File | Notes |
+| Export | Arquivo | Observação |
 |---|---|---|
-| `typePickerColumns(count, withPreview)` | `typePickerColumns.ts` | Returns 1, 2 or 3. |
-| `COLUMN_CLASS` | `typePickerColumns.ts` | Literal Tailwind class per column count (do not interpolate). |
-| `TYPE_ORDER`, `ChartType` | `typeOrder.ts` | `["donut", "line", "bar", "heatmap", "table"]`. Edit to match your own types. |
-| `inScreenOrder(types)` | `typeOrder.ts` | Filters/sorts accepted types into `TYPE_ORDER`. |
+| `typePickerColumns(count, withPreview)` | `typePickerColumns.ts` | Retorna 1, 2 ou 3. |
+| `COLUMN_CLASS` | `typePickerColumns.ts` | Classe literal do Tailwind por número de colunas (não interpole). |
+| `TYPE_ORDER`, `ChartType` | `typeOrder.ts` | `["donut", "line", "bar", "heatmap", "table"]`. Edite para os seus próprios tipos. |
+| `inScreenOrder(types)` | `typeOrder.ts` | Filtra/ordena os tipos aceitos conforme `TYPE_ORDER`. |
 
-## Keyboard and accessibility
+## Teclado e acessibilidade
 
-- `role="radiogroup"` with `role="radio"` + `aria-checked` on each tile.
-- Each tile is a `<button>`: `Tab` moves between tiles, `Space`/`Enter` selects.
-- Visible focus ring; the check mark is decorative (`aria-hidden`).
+- `role="radiogroup"` com `role="radio"` + `aria-checked` em cada bloco.
+- Cada bloco é um `<button>`: `Tab` move entre os blocos, `Espaço`/`Enter` selecionam; as setas movem e escolhem.
+- Anel de foco visível; o check é decorativo (`aria-hidden`).
 
-## Preview
+## Prévia
 
 ![desktop](./media/type-picker-desktop.png)
-![mobile](./media/type-picker-mobile.png)
+![celular](./media/type-picker-mobile.png)

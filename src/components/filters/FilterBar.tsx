@@ -1,4 +1,5 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { createPortal } from "react-dom";
 import { ChevronDown, RotateCcw, SlidersHorizontal, X, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -60,15 +61,15 @@ export type FilterBarLabels = {
 };
 
 const DEFAULT_LABELS: FilterBarLabels = {
-  filters: "Filters",
-  dateRange: "Date range",
-  reset: "Reset",
-  resetTooltip: "Puts the date range and the filters back to the page default",
-  close: "Close",
-  closeFilters: "Close filters",
-  showResults: "Show results",
-  all: "All",
-  chosen: (n) => `${n} selected`,
+  filters: "Filtros",
+  dateRange: "Período",
+  reset: "Limpar",
+  resetTooltip: "Volta o período e os filtros ao padrão da página",
+  close: "Fechar",
+  closeFilters: "Fechar filtros",
+  showResults: "Mostrar resultados",
+  all: "Todos",
+  chosen: (n) => (n === 1 ? "1 selecionado" : `${n} selecionados`),
 };
 
 /** How many filters are away from their default (badge of the "Filters" button on phones). */
@@ -146,7 +147,12 @@ function SheetSection({
 }
 
 // Bottom sheet for phones: slides up from the bottom, in a portal on <body>;
-// Esc and the backdrop close it.
+// Esc and the backdrop close it. Like Modal: the page behind does not scroll,
+// focus moves into the sheet, is trapped there with Tab and returns to the
+// button that opened it.
+const FOCUSABLE =
+  'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
 function Sheet({
   open,
   onClose,
@@ -160,24 +166,62 @@ function Sheet({
   title: string;
   children: ReactNode;
 }) {
+  const box = useRef<HTMLDivElement>(null);
+  const reduceMotion = useReducedMotion();
+  // Read by the key handler without re-running the effect (and re-focusing) on every parent render.
+  const close = useRef(onClose);
+  close.current = onClose;
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    const opener = document.activeElement as HTMLElement | null;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    box.current?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") return close.current();
+      if (e.key !== "Tab" || !box.current) return;
+      const items = [...box.current.querySelectorAll<HTMLElement>(FOCUSABLE)];
+      if (items.length === 0) return e.preventDefault();
+      const [first, last] = [items[0], items[items.length - 1]];
+      const active = document.activeElement;
+      if (e.shiftKey && (active === first || active === box.current)) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && active === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
     document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
-  }, [open, onClose]);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = previousOverflow;
+      opener?.focus?.();
+    };
+  }, [open]);
   if (!open) return null;
   return createPortal(
     <div className="fixed inset-0 z-50 min-[950px]:hidden">
-      <button type="button" aria-label={closeLabel} onClick={onClose} className="absolute inset-0 bg-[rgba(0,0,0,0.55)]" />
-      <div
+      <button
+        type="button"
+        tabIndex={-1}
+        aria-label={closeLabel}
+        onClick={onClose}
+        className="absolute inset-0 bg-[rgba(0,0,0,0.55)]"
+      />
+      <motion.div
+        ref={box}
         role="dialog"
         aria-modal="true"
         aria-label={title}
-        className="absolute inset-x-0 bottom-0 flex max-h-[88dvh] flex-col rounded-t-lg border-t border-[color:var(--line-1)] bg-surface-2 shadow-lg"
+        tabIndex={-1}
+        initial={reduceMotion ? false : { y: "100%" }}
+        animate={{ y: 0 }}
+        transition={{ duration: 0.28, ease: [0.32, 0.72, 0, 1] }}
+        className="absolute inset-x-0 bottom-0 flex max-h-[88dvh] flex-col rounded-t-lg border-t border-[color:var(--line-1)] bg-surface-2 shadow-lg outline-none"
       >
         {children}
-      </div>
+      </motion.div>
     </div>,
     document.body,
   );

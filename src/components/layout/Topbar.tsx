@@ -29,8 +29,8 @@ export function Topbar({
   scrolled,
   onOpenDrawer,
   children,
-  menuLabel = "Open menu",
-  breadcrumbLabel = "You are here",
+  menuLabel = "Abrir menu",
+  breadcrumbLabel = "Você está aqui",
 }: TopbarProps) {
   return (
     <header

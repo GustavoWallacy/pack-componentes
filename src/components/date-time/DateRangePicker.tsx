@@ -13,8 +13,8 @@ export type { DateRange, DateRangePreset };
 // ISO -> LOCAL Date (never new Date('yyyy-MM-dd'), which lands on the previous day west of UTC).
 const toDate = (iso: string) => parse(iso, "yyyy-MM-dd", new Date());
 const toIso = (d: Date) => format(d, "yyyy-MM-dd");
-const WEEKDAYS = ["M", "T", "W", "T", "F", "S", "S"];
-const LONG_MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const WEEKDAYS = ["S", "T", "Q", "Q", "S", "S", "D"];
+const LONG_MONTHS = ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"];
 
 type View = "days" | "months" | "years";
 
@@ -25,6 +25,8 @@ export type CalendarProps = {
   onApply: (r: DateRange) => void;
   /** Single-day mode: one click picks ONE day and applies it ({ from: day, to: day }), with no range footer. */
   single?: boolean;
+  /** Single-day mode with nothing chosen yet: `value` only sets the month shown, no day is highlighted as picked. */
+  unset?: boolean;
 };
 
 /**
@@ -32,8 +34,8 @@ export type CalendarProps = {
  * months, years), so the cursor does not lose the arrows when switching.
  * Two clicks mark the range; "Apply" confirms.
  */
-export function Calendar({ value, today, onApply, single = false }: CalendarProps) {
-  const [draft, setDraft] = useState<{ from: string; to: string | null }>(value);
+export function Calendar({ value, today, onApply, single = false, unset = false }: CalendarProps) {
+  const [draft, setDraft] = useState<{ from: string; to: string | null }>(unset ? { from: "", to: null } : value);
   const [month, setMonth] = useState(() => startOfMonth(toDate(value.to)));
   const [view, setView] = useState<View>("days");
   const [yearPage, setYearPage] = useState(() => month.getFullYear());
@@ -80,19 +82,19 @@ export function Calendar({ value, today, onApply, single = false }: CalendarProp
           {title}
         </button>
         <div className="flex gap-0.5">
-          <button type="button" onClick={back} aria-label="Previous" className="grid h-7 w-7 place-items-center rounded text-fg-2 hover:bg-surface-3 hover:text-fg-1 max-[949px]:h-10 max-[949px]:w-10">
+          <button type="button" onClick={back} aria-label="Anterior" className="grid h-7 w-7 place-items-center rounded text-fg-2 hover:bg-surface-3 hover:text-fg-1 max-[949px]:h-10 max-[949px]:w-10">
             <ChevronLeft className="h-4 w-4" strokeWidth={1.5} />
           </button>
-          <button type="button" onClick={forward} aria-label="Next" className="grid h-7 w-7 place-items-center rounded text-fg-2 hover:bg-surface-3 hover:text-fg-1 max-[949px]:h-10 max-[949px]:w-10">
+          <button type="button" onClick={forward} aria-label="Próximo" className="grid h-7 w-7 place-items-center rounded text-fg-2 hover:bg-surface-3 hover:text-fg-1 max-[949px]:h-10 max-[949px]:w-10">
             <ChevronRight className="h-4 w-4" strokeWidth={1.5} />
           </button>
         </div>
       </div>
 
-      {/* Fixed-height box: 6 weeks (days) = month grid = year grid. */}
-      <div className="h-[15.5rem]">
-        {view === "days" && (
-          <>
+      {/* The 6-week day grid sets the height (always 42 days, so it never jumps);
+          the month and year grids are laid over it at the same size. */}
+      <div className="relative">
+        <div aria-hidden={view !== "days" || undefined} className={view === "days" ? "" : "invisible"}>
             <div className="mb-1.5 grid grid-cols-7">
               {WEEKDAYS.map((d, i) => (
                 <span key={i} className="mono text-center text-2xs uppercase text-fg-3">{d}</span>
@@ -133,10 +135,9 @@ export function Calendar({ value, today, onApply, single = false }: CalendarProp
                 );
               })}
             </div>
-          </>
-        )}
+        </div>
         {view === "months" && (
-          <div className="grid h-full grid-cols-3 grid-rows-4 gap-1">
+          <div className="absolute inset-0 grid grid-cols-3 grid-rows-4 gap-1">
             {SHORT_MONTHS.map((m, i) => (
               <button
                 key={m}
@@ -153,7 +154,7 @@ export function Calendar({ value, today, onApply, single = false }: CalendarProp
           </div>
         )}
         {view === "years" && (
-          <div className="grid h-full grid-cols-3 grid-rows-4 gap-1">
+          <div className="absolute inset-0 grid grid-cols-3 grid-rows-4 gap-1">
             {yearsOfPage(yearPage).map((y) => (
               <button
                 key={y}
@@ -174,15 +175,15 @@ export function Calendar({ value, today, onApply, single = false }: CalendarProp
       {!single && (
         <div className="-mx-3 mt-3 flex items-center gap-2 border-t border-[color:var(--line-1)] px-3 pt-3">
           <span className="mono flex-1 text-xs text-fg-2">
-            {fullDate(draft.from)} – {draft.to ? fullDate(draft.to) : <span className="text-fg-3">end?</span>}
+            {fullDate(draft.from)} – {draft.to ? fullDate(draft.to) : <span className="text-fg-3">fim?</span>}
           </span>
           <button
             type="button"
             disabled={!draft.to}
             onClick={() => draft.to && onApply({ from: draft.from, to: draft.to })}
-            className="h-8 rounded border border-[color:var(--line-2)] bg-surface-3 px-3 text-xs font-medium text-fg-1 hover:bg-surface-4 disabled:cursor-not-allowed disabled:opacity-40 max-[949px]:h-10"
+            className="h-8 rounded border border-transparent bg-acento px-3 text-xs font-medium text-acento-sobre transition-colors duration-120 hover:opacity-90 focus-visible:shadow-focus focus-visible:outline-none disabled:cursor-not-allowed disabled:border-[color:var(--line-2)] disabled:bg-surface-3 disabled:text-fg-3 disabled:opacity-60 disabled:hover:opacity-60 max-[949px]:h-10"
           >
-            Apply
+            Aplicar
           </button>
         </div>
       )}
@@ -211,7 +212,7 @@ export function DateRangePanel({ value, onChange, presets, today, onApplied }: D
   };
   return (
     <div className="flex max-[949px]:flex-col">
-      <div className="flex w-40 flex-col gap-0.5 border-r border-[color:var(--line-1)] p-2 max-[949px]:w-full max-[949px]:flex-row max-[949px]:flex-wrap max-[949px]:gap-1.5 max-[949px]:border-b max-[949px]:border-r-0 max-[949px]:px-0">
+      <div className="flex w-40 flex-col gap-0.5 border-r border-[color:var(--line-1)] p-2 max-[949px]:w-full max-[949px]:flex-row max-[949px]:flex-wrap max-[949px]:gap-1.5 max-[949px]:border-b max-[949px]:border-r-0 max-[949px]:px-3">
         {presets.map((s) => {
           const active = s.range.from === value.from && s.range.to === value.to;
           return (
@@ -285,7 +286,7 @@ export function DateRangePicker({ defaultValue, align = "left", value, onChange,
             onClick={() => toggle("ranges")}
             aria-expanded={mode === "ranges"}
             aria-haspopup="menu"
-            aria-label="Select range"
+            aria-label="Selecionar período"
             className={`${half} pl-1.5 pr-2.5`}
           >
             <ChevronDown className={`h-3.5 w-3.5 opacity-60 transition-transform duration-200 ease-ds ${mode === "ranges" ? "rotate-180" : ""}`} strokeWidth={1.5} />
@@ -294,8 +295,8 @@ export function DateRangePicker({ defaultValue, align = "left", value, onChange,
       }
     >
       {mode === "ranges" ? (
-        <div role="menu" aria-label="Select range" className="flex w-44 flex-col p-1">
-          <span className="label-micro px-2.5 pb-1 pt-1.5">Select range</span>
+        <div role="menu" aria-label="Selecionar período" className="flex w-44 flex-col p-1">
+          <span className="label-micro px-2.5 pb-1 pt-1.5">Selecionar período</span>
           {presets.map((s, i) => (
             <motion.button
               key={s.id}
@@ -318,13 +319,16 @@ export function DateRangePicker({ defaultValue, align = "left", value, onChange,
             onClick={() => setMode("calendar")}
             className={menuRow(!currentPreset)}
           >
-            Custom
+            Personalizado
             {!currentPreset && <Check className="h-3.5 w-3.5 text-acento-texto" strokeWidth={2} />}
           </motion.button>
         </div>
       ) : (
         // key: reopens on the current range when it changes from outside (shortcut, reset).
-        <Calendar key={`${value.from}|${value.to}`} value={value} today={today} onApply={apply} />
+        // The wrapper fixes the width: on mobile the calendar is `w-full` (made for a drawer) and would collapse inside a shrink-to-fit popover.
+        <div className="w-[18.5rem]">
+          <Calendar key={`${value.from}|${value.to}`} value={value} today={today} onApply={apply} />
+        </div>
       )}
     </Popover>
   );

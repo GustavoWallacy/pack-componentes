@@ -2,16 +2,16 @@ import { useState } from "react";
 import { TeamPresence, type PresenceGroup, type PresencePerson } from "@/components/avatars/TeamPresence";
 
 const groups: PresenceGroup[] = [
-  { id: "support", label: "Support", color: "var(--series-2)" },
-  { id: "sales", label: "Sales", color: "var(--series-1)" },
+  { id: "support", label: "Suporte", color: "var(--series-2)" },
+  { id: "sales", label: "Vendas", color: "var(--series-1)" },
 ];
 
 const initial: PresencePerson[] = [
-  { id: 1, name: "Alex Kim", groups: { support: true }, online: true, role: "Manager", isYou: true },
-  { id: 2, name: "Sam Rivera", groups: { sales: true }, online: true, busy: true, role: "Agent - Senior" },
-  { id: 3, name: "Jordan Lee", groups: { support: true, sales: true }, online: true, role: "Agent" },
-  { id: 4, name: "Taylor Brooks", groups: {}, online: false, role: "Agent" },
-  { id: 5, name: "Morgan Diaz", groups: {}, online: false, role: "Agent - Junior" },
+  { id: 1, name: "Ana Souza", groups: { support: true }, online: true, role: "Gestora", isYou: true },
+  { id: 2, name: "Bruno Lima", groups: { sales: true }, online: true, busy: true, role: "Atendente - Sênior" },
+  { id: 3, name: "Camila Ferreira", groups: { support: true, sales: true }, online: true, role: "Atendente" },
+  { id: 4, name: "Diego Martins", groups: {}, online: false, role: "Atendente" },
+  { id: 5, name: "Elisa Rocha", groups: {}, online: false, role: "Atendente - Júnior" },
 ];
 
 export default function TeamPresenceDemo() {
@@ -26,16 +26,18 @@ export default function TeamPresenceDemo() {
   return (
     <div className="flex flex-col gap-8">
       <section className="flex flex-col gap-2">
-        <h3 className="label-micro">Clickable (click a photo to flip its status)</h3>
+        <h3 className="label-micro">Clicável (clique numa foto para alternar o status)</h3>
         <TeamPresence people={people} groups={groups} selected={selected} onSelect={flip} />
       </section>
       <section className="flex flex-col gap-2">
-        <h3 className="label-micro">Display only, no label</h3>
+        <h3 className="label-micro">Somente exibição, sem rótulo</h3>
         <TeamPresence people={people} groups={groups} hideLabel />
       </section>
       <section className="flex flex-col gap-2">
         <h3 className="label-micro">Vertical</h3>
-        <TeamPresence people={people} groups={groups} vertical />
+        <div className="w-fit">
+          <TeamPresence people={people} groups={groups} vertical />
+        </div>
       </section>
     </div>
   );

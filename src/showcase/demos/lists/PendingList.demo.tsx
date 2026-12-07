@@ -4,28 +4,28 @@ import { PendingList, type PendingGroup } from "@/components/lists/PendingList";
 const groups: PendingGroup[] = [
   {
     id: "approvals",
-    title: "Approvals",
+    title: "Aprovações",
     icon: CheckSquare,
     count: "2",
     attention: true,
     items: [
-      { id: "a1", title: "Refund request #4821", detail: "Alex Kim", meta: "2 days", status: "attention", onClick: () => {} },
-      { id: "a2", title: "Discount over 20%", detail: "Sam Rivera", meta: "5 h", status: "pending", onClick: () => {} },
+      { id: "a1", title: "Pedido de reembolso #4821", detail: "Ana Souza", meta: "2 dias", status: "attention", onClick: () => {} },
+      { id: "a2", title: "Desconto acima de 20%", detail: "Bruno Lima", meta: "5 h", status: "pending", onClick: () => {} },
     ],
-    footer: { label: "Open approvals", onClick: () => {} },
+    footer: { label: "Abrir aprovações", onClick: () => {} },
   },
   {
     id: "shipments",
-    title: "Shipments",
+    title: "Envios",
     icon: Truck,
     count: "1/3",
     items: [
-      { id: "s1", title: "Pallet 12 to Osaka", meta: "2:00 PM", status: "pending" },
-      { id: "s2", title: "Parcel to Lisbon", meta: "done", status: "done" },
-      { id: "s3", title: "Parcel to Austin", meta: "done", status: "done" },
+      { id: "s1", title: "Palete 12 para Manaus", meta: "14:00", status: "pending" },
+      { id: "s2", title: "Encomenda para Recife", meta: "feito", status: "done" },
+      { id: "s3", title: "Encomenda para Goiânia", meta: "feito", status: "done" },
     ],
   },
-  { id: "reminders", title: "Reminders", icon: Bell, count: "0", items: [], empty: "Nothing pending." },
+  { id: "reminders", title: "Lembretes", icon: Bell, count: "0", items: [], empty: "Nada pendente." },
 ];
 
 export default function PendingListDemo() {

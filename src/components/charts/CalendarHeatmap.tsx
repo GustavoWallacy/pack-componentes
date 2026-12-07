@@ -46,16 +46,16 @@ export type CalendarHeatmapProps = {
 type Cell = { date: string; value: number; detail?: string; weekday: number; week: number };
 
 const DEFAULT_LABELS: CalendarHeatmapLabels = {
-  activeDays: "Active days",
-  longestStreak: "Longest streak",
-  currentStreak: "Current streak",
-  bestDay: "Best day",
-  averagePerActiveDay: "Average per active day",
-  less: "Less",
-  more: "More",
-  day: "day",
-  days: "days",
-  cutNotice: (weeks, shown, total) => `Showing the last ${weeks} weeks (${shown} of ${total} days); the numbers above apply to them.`,
+  activeDays: "Dias ativos",
+  longestStreak: "Maior sequência",
+  currentStreak: "Sequência atual",
+  bestDay: "Melhor dia",
+  averagePerActiveDay: "Média por dia ativo",
+  less: "Menos",
+  more: "Mais",
+  day: "dia",
+  days: "dias",
+  cutNotice: (weeks, shown, total) => `Mostrando as últimas ${weeks} semanas (${shown} de ${total} dias); os números acima valem para elas.`,
 };
 
 // Steps of the theme accent color (literal classes: the build cannot see assembled classes).
@@ -79,7 +79,7 @@ const toDate = (iso: string) => {
 };
 const toIso = (d: Date) =>
   `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-const oneDecimal = new Intl.NumberFormat("en-US", { maximumFractionDigits: 1 });
+const oneDecimal = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 1 });
 
 function build(days: HeatmapDay[], until: string, count: number): Cell[] {
   const end = toDate(until);
@@ -108,7 +108,7 @@ function build(days: HeatmapDay[], until: string, count: number): Cell[] {
 // arrows) shows on a line below, since touch has no hover. Color = steps of
 // the theme accent; the intensity also goes in the day text and the
 // aria-label (not only the color).
-export function CalendarHeatmap({ days, until, count = 182, unit, label, extras = [], locale = "en-US", labels: labelOverrides }: CalendarHeatmapProps) {
+export function CalendarHeatmap({ days, until, count = 182, unit, label, extras = [], locale = "pt-BR", labels: labelOverrides }: CalendarHeatmapProps) {
   const l = { ...DEFAULT_LABELS, ...labelOverrides };
   const area = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState({ width: 0, height: 0 });

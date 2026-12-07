@@ -6,10 +6,10 @@ import { SidebarItem } from "@/components/layout/SidebarItem";
 export default function SidebarItemDemo() {
   const [active, setActive] = useState("dashboard");
   const items = [
-    { id: "dashboard", title: "Dashboard", icon: LayoutDashboard },
-    { id: "alerts", title: "Alerts", icon: Bell, count: 12 },
-    { id: "reports", title: "Reports", icon: BarChart3, dot: true },
-    { id: "warn", title: "Billing", icon: FolderKanban, warning: true },
+    { id: "dashboard", title: "Painel", icon: LayoutDashboard },
+    { id: "alerts", title: "Alertas", icon: Bell, count: 12 },
+    { id: "reports", title: "Relatórios", icon: BarChart3, dot: true },
+    { id: "warn", title: "Cobrança", icon: FolderKanban, warning: true },
   ];
   return (
     <div className="relative flex gap-6 overflow-hidden rounded-lg border border-[color:var(--line-1)] p-0 [transform:translateZ(0)]">

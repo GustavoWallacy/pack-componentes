@@ -26,7 +26,7 @@ export function IconButton({ icon: Icon, label, count, onClick, className }: Ico
     >
       <Icon className="h-4 w-4" strokeWidth={1.5} />
       {!!count && (
-        <span className="mono absolute right-0 top-0 min-w-4 rounded-full bg-acento px-1 text-center text-2xs font-semibold leading-4 text-acento-sobre max-[949px]:right-1 max-[949px]:top-1">
+        <span className="mono absolute -right-1 -top-1 min-w-4 rounded-full bg-acento px-1 text-center text-2xs font-semibold leading-4 text-acento-sobre max-[949px]:right-0 max-[949px]:top-0">
           {count > 99 ? "99+" : count}
         </span>
       )}

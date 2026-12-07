@@ -1,10 +1,10 @@
 import { HeatPill, type HeatBand } from "@/components/badges/HeatPill";
 
 const rows: { name: string; rate: number }[] = [
-  { name: "Alex Kim", rate: 34 },
-  { name: "Sam Rivera", rate: 21 },
-  { name: "Jordan Lee", rate: 12 },
-  { name: "Casey Park", rate: 4 },
+  { name: "Ana Souza", rate: 34 },
+  { name: "Bruno Lima", rate: 21 },
+  { name: "Carla Mendes", rate: 12 },
+  { name: "Diego Alves", rate: 4 },
 ];
 // Your own rule decides the band; the pill only paints it.
 const band = (r: number): HeatBand => (r >= 30 ? "excellent" : r >= 15 ? "good" : r >= 8 ? "warning" : "low");

@@ -7,30 +7,30 @@ export default function RichTooltipDemo() {
       <span data-capture-hover className="contents">
       <RichTooltip
         icon={Info}
-        title="Completion rate"
-        description="Tasks marked as done divided by all tasks created in the selected period."
+        title="Taxa de conclusão"
+        description="Tarefas concluídas divididas por todas as tarefas criadas no período selecionado."
       >
         <button className="rounded border border-[color:var(--line-2)] bg-surface-2 px-3 py-1.5 text-sm text-fg-1">
-          Completion rate
+          Taxa de conclusão
         </button>
       </RichTooltip>
       </span>
       <RichTooltip
-        title="Without icon"
-        description="The icon is optional; title and description are enough."
+        title="Sem ícone"
+        description="O ícone é opcional; título e descrição bastam."
         side="bottom"
       >
         <button className="rounded border border-[color:var(--line-2)] bg-surface-2 px-3 py-1.5 text-sm text-fg-1">
-          Bottom
+          Embaixo
         </button>
       </RichTooltip>
       <RichTooltip
         icon={HelpCircle}
-        title="Help icon"
-        description="With tapToToggle, on phones one tap opens and another closes."
+        title="Ícone de ajuda"
+        description="Com tapToToggle, no celular um toque abre e outro fecha."
         tapToToggle
       >
-        <button aria-label="Help" className="grid h-7 w-7 place-items-center rounded-full text-fg-3 hover:bg-surface-3">
+        <button aria-label="Ajuda" className="grid h-7 w-7 place-items-center rounded-full text-fg-3 hover:bg-surface-3">
           <HelpCircle className="h-4 w-4" strokeWidth={1.5} />
         </button>
       </RichTooltip>

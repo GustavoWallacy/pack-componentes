@@ -1,45 +1,46 @@
-# Progress
+# Progresso
 
-**ProgressBar**: a rounded track with a gradient fill in the theme accent and
-the percentage in the middle (or on the right for the thin variant). It grows
-on entry and then resizes without animating.
+**ProgressBar**: uma trilha arredondada com preenchimento em gradiente na cor de destaque do tema e a
+porcentagem no meio (ou à direita, na variante fina). Cresce na entrada e depois se redimensiona sem animar.
 
-## Files to copy
+## Arquivos a copiar
 
 - `ProgressBar.tsx`
 - `src/tokens/base.css` (`--accent-color`, `--line-2`, `--texto-sobre-dado*`)
 
-## Dependencies
+## Dependências
 
-`react`, `framer-motion`, `tailwindcss` (3). To animate only on first load in a dashboard, pair it with `animations/enterAnimation.ts` (`useAnimateOnEnter`).
+`react`, `framer-motion`, `tailwindcss` (3). Para animar só no primeiro carregamento de um dashboard, combine com `animations/enterAnimation.ts` (`useAnimateOnEnter`).
 
-## Usage
+## Uso
 
 ```tsx
 import { ProgressBar } from "@/components/progress/ProgressBar";
 
-<ProgressBar name="Monthly goal" fraction={0.72} label="72%" />
-<ProgressBar name="Storage used" fraction={0.45} label="45%" size="sm" />
+<ProgressBar name="Meta mensal" fraction={0.72} label="72%" />
+<ProgressBar name="Armazenamento usado" fraction={0.45} label="45%" size="sm" />
 ```
 
 ## Props
 
-| Prop | Type | Default | Notes |
+| Prop | Tipo | Padrão | Observação |
 |---|---|---|---|
-| `fraction` | `number` | required | 0 to 1; above 1 the bar stays full. |
-| `name` | `string` | required | Accessible name. |
-| `label` | `string` | | Text on the bar (md) or beside it (sm). |
-| `animate` | `boolean` | `true` | `false` = no entry animation. |
-| `size` | `"md" \| "sm"` | `"md"` | `sm` is thin, with the text outside. |
+| `fraction` | `number` | obrigatória | De 0 a 1; acima de 1 a barra fica cheia. |
+| `name` | `string` | obrigatória | Nome acessível. |
+| `label` | `string` | | Texto na barra (md) ou ao lado dela (sm). |
+| `animate` | `boolean` | `true` | `false` = sem animação de entrada. |
+| `size` | `"md" \| "sm"` | `"md"` | `sm` é fina, com o texto fora. |
 
-## Accessibility
+## Acessibilidade
 
-`role="progressbar"` with `aria-valuemin/max/now` and `aria-label`. The label color flips to white with a shadow once the middle of the bar is filled, so it stays readable on both the track and the fill.
+`role="progressbar"` com `aria-valuemin/max/now` e `aria-label`. A cor do rótulo muda para branco com
+sombra assim que o meio da barra estiver preenchido, para continuar legível tanto na trilha quanto no
+preenchimento.
 
-## Preview
+## Prévia
 
 ### ProgressBar
 
 ![desktop](./media/progress-bar-desktop.png)
-![mobile](./media/progress-bar-mobile.png)
-![animation](./media/progress-bar.gif)
+![celular](./media/progress-bar-mobile.png)
+![animação](./media/progress-bar.gif)

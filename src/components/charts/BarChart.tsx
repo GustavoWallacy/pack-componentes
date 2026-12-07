@@ -32,7 +32,7 @@ export type BarChartProps = {
   /** Writes the value at the tip of each bar. */
   showValues?: boolean;
   format?: (value: number) => string;
-  /** Y axis ticks (vertical); defaults to abbreviated ("80k") when the scale passes one thousand, otherwise `format`. */
+  /** Y axis ticks (vertical); defaults to abbreviated ("80 mil") when the scale passes one thousand, otherwise `format`. */
   formatAxis?: (value: number) => string;
   /** Bar selected at the start (keyboard and screen reader); default: the first. */
   initialIndex?: number;
@@ -59,8 +59,10 @@ const VALUE_ROOM = { vertical: 20, horizontal: 40 };
 const SLIDE = "cubic-bezier(0.22, 0.9, 0.3, 1)";
 /** Gap between the cursor and the tooltip (px). */
 const CURSOR_GAP = 14;
+/** Minimum distance between the tooltip and the screen edge (px). */
+const MARGIN = 8;
 const GROW = "cubic-bezier(0.22, 1, 0.36, 1)";
-const integer = new Intl.NumberFormat("en-US");
+const integer = new Intl.NumberFormat("pt-BR");
 
 const r2 = (v: number) => Math.round(v * 100) / 100;
 
@@ -127,8 +129,8 @@ export function BarChart({
   comparison,
   onBarClick,
   selected = [],
-  othersLabel = "Others",
-  empty = "No data for this period.",
+  othersLabel = "Outros",
+  empty = "Sem dados para este período.",
 }: BarChartProps) {
   const vertical = orientation === "vertical";
   const hasSelection = selected.length > 0;
@@ -145,6 +147,21 @@ export function BarChart({
   // = keyboard navigation, where the tooltip anchors to the active bar.
   const [pointer, setPointer] = useState<{ x: number; y: number; w: number } | null>(null);
   const phase = useEntry(plot);
+  // Real width of the tooltip box (px), to keep it inside the screen.
+  const tipBox = useRef<HTMLDivElement>(null);
+  const [tipWidth, setTipWidth] = useState(224);
+  useLayoutEffect(() => {
+    const w = tipBox.current?.offsetWidth;
+    if (w && Math.abs(w - tipWidth) > 0.5) setTipWidth(w);
+  });
+  // The tooltip glides only between bars by keyboard. With the pointer (and on
+  // appearing or switching mode) it jumps: a glide while the side of the box
+  // changes would cross the screen for a moment, which on a phone widens the page.
+  const glide = useRef({ engaged: false, mouse: false });
+  const glides = glide.current.engaged && engaged && !pointer && !glide.current.mouse;
+  useLayoutEffect(() => {
+    glide.current = { engaged, mouse: pointer !== null };
+  });
 
   useEffect(() => {
     if (!plot || typeof ResizeObserver === "undefined") return;
@@ -177,7 +194,7 @@ export function BarChart({
   const maxValue = Math.max(0, ...bars.map((b) => b.value), ...(previous ?? []));
   // Vertical: Y axis with grid lines, like AreaChart; the scale goes up to the last tick.
   const yTicks = useMemo(() => (vertical ? yAxisTicks(maxValue) : []), [vertical, maxValue]);
-  // A scale past one thousand: the axis abbreviates ("80k"). Below that the
+  // A scale past one thousand: the axis abbreviates ("80 mil"). Below that the
   // consumer's `format` applies, which keeps the unit ("20%", "$500").
   const axisText = formatAxis ?? ((yTicks[yTicks.length - 1] ?? 0) >= 1000 ? abbreviateAxis : format);
   // Horizontal: the value written at the tip must fit ("$3,460" does not fit in 40px): ~7px per character in text-2xs mono.
@@ -268,10 +285,22 @@ export function BarChart({
   const tipX = vertical ? current.center : current.tip;
   const tipY = vertical ? current.tip : current.center;
   const flips = pointer ? pointer.x > pointer.w / 2 : tipX > width / 2;
-  const anchorX = vertical ? tipX + (flips ? -1 : 1) * (current.thickness / 2) : tipX;
+  const refX = pointer ? pointer.x : tipX;
+  const gap = pointer ? CURSOR_GAP : (vertical ? current.thickness / 2 : 0) + 8;
   const anchor = pointer
-    ? `${r2(pointer.x + (flips ? -CURSOR_GAP : CURSOR_GAP))}px, ${r2(pointer.y)}px`
-    : `${r2((anchorX / width) * 100)}cqw, ${vertical ? `${r2((tipY / width) * 100)}cqw` : `${r2(tipY)}px`}`;
+    ? `${r2(pointer.x)}px, ${r2(pointer.y)}px`
+    : `${r2((refX / width) * 100)}cqw, ${vertical ? `${r2((tipY / width) * 100)}cqw` : `${r2(tipY)}px`}`;
+  // Side of the tooltip, in screen px: the preferred side (`flips`) unless the
+  // box would leave the screen (narrow phone), then the other side; last resort
+  // is clamping it to the screen edge.
+  const screen = typeof window === "undefined" ? 1024 : window.innerWidth;
+  const refScreen = (plot?.getBoundingClientRect().left ?? 0) + refX;
+  const clampX = (x: number) => Math.min(Math.max(x, MARGIN), screen - MARGIN - tipWidth);
+  const rightX = refScreen + gap;
+  const leftX = refScreen - gap - tipWidth;
+  const fitsRight = rightX + tipWidth <= screen - MARGIN;
+  const fitsLeft = leftX >= MARGIN;
+  const tipLeft = (flips ? (fitsLeft ? leftX : fitsRight ? rightX : clampX(leftX)) : fitsRight ? rightX : fitsLeft ? leftX : clampX(rightX)) - refScreen;
   const stagger = Math.min(60, 480 / geometry.length);
 
   return (
@@ -341,7 +370,9 @@ export function BarChart({
         data-filter-cross={onBarClick ? "" : undefined}
         onPointerMove={onPoint}
         onPointerDown={onPoint}
-        onPointerLeave={() => {
+        onPointerLeave={(e) => {
+          // A finger lifting also fires "leave": the tooltip stays until the user taps elsewhere (blur).
+          if (e.pointerType === "touch") return;
           setEngaged(false);
           setPointer(null);
         }}
@@ -446,14 +477,16 @@ export function BarChart({
         <div
           aria-hidden
           className="pointer-events-none absolute left-0 top-0 z-10 h-0 w-0 motion-reduce:!transition-none"
-          // Following the mouse: a very short glide (no lag). Keyboard: slide between bars.
-          style={{ transform: `translate3d(${anchor}, 0)`, transition: `transform ${pointer ? 60 : 220}ms ${SLIDE}` }}
+          // Following the mouse: no glide (it jumps, no lag). Keyboard: slide between bars.
+          style={{ transform: `translate3d(${anchor}, 0)`, transition: glides ? `transform ${pointer ? 60 : 220}ms ${SLIDE}` : "none" }}
         >
           {/* Content = the pack's chart tooltip; the position (sliding between bars) belongs to this chart. */}
           <div
+            ref={tipBox}
+            style={{ left: r2(tipLeft) }}
             className={`absolute top-0 w-max max-w-64 -translate-y-1/2 transition-opacity motion-reduce:transition-none ${
               engaged ? "opacity-100" : "opacity-0"
-            } ${pointer ? (flips ? "right-0" : "left-0") : flips ? "right-2" : "left-2"}`}
+            }`}
           >
             <ChartTooltipBox
               title={current.label}

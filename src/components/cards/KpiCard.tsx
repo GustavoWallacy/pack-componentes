@@ -46,12 +46,12 @@ const COLOR: Record<Tone, string> = {
   red: "var(--semantic-down)",
 };
 
-const fmt = new Intl.NumberFormat("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const fmt = new Intl.NumberFormat("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
 function Change({ value, unit, lowerIsBetter }: { value: number; unit: Unit; lowerIsBetter?: boolean }) {
   if (unit === "positions") {
     const n = Math.round(value);
-    const text = n === 0 ? "same position as yesterday" : `${n > 0 ? "moved up" : "moved down"} ${Math.abs(n)} ${Math.abs(n) === 1 ? "position" : "positions"} since yesterday`;
+    const text = n === 0 ? "mesma posição de ontem" : `${n > 0 ? "subiu" : "desceu"} ${Math.abs(n)} ${Math.abs(n) === 1 ? "posição" : "posições"} desde ontem`;
     return (
       <Tooltip text={text}>
         <span
@@ -64,7 +64,7 @@ function Change({ value, unit, lowerIsBetter }: { value: number; unit: Unit; low
       </Tooltip>
     );
   }
-  if (Math.abs(value) < 0.05) return <span className="mono shrink-0 whitespace-nowrap text-xs text-fg-3">0.0{unit}</span>;
+  if (Math.abs(value) < 0.05) return <span className="mono shrink-0 whitespace-nowrap text-xs text-fg-3">0,0{unit}</span>;
   const rising = value > 0;
   const good = lowerIsBetter ? !rising : rising;
   return (

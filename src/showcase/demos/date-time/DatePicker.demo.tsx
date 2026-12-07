@@ -8,8 +8,8 @@ export default function DatePickerDemo() {
   const [start, setStart] = useState<string | null>(null);
   return (
     <div className="grid max-w-md grid-cols-2 gap-3">
-      <span data-capture-trigger className="contents"><DatePicker label="Due date" value={due} today={TODAY} onChange={setDue} /></span>
-      <DatePicker label="Start date" value={start} today={TODAY} onChange={setStart} />
+      <span data-capture-trigger className="contents"><DatePicker label="Data de entrega" value={due} today={TODAY} onChange={setDue} /></span>
+      <DatePicker label="Data de início" value={start} today={TODAY} onChange={setStart} />
     </div>
   );
 }

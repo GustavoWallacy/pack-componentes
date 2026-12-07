@@ -1,29 +1,28 @@
 # enterAnimation
 
-Logic only: "animate on entry, then switch off" for chart-like components.
+Só lógica: "animar na entrada, depois desligar" para componentes do tipo gráfico.
 
-Re-running 5+ chart animations of 600-900 ms every time a filter or a
-cross-filter click changes the data is what makes a dashboard lag. The page
-calls `useAnimateOnEnter` ONCE; it returns `true` for about 1.1 s after mount
-(once `ready` is true) and `false` afterwards. Pass the result to the `animate`
-prop of each chart. `CHART_ANIMATION` holds the timing to give Recharts so the
-animation ends before that window closes.
+Rodar de novo 5 ou mais animações de gráfico de 600 a 900 ms toda vez que um filtro ou um clique de
+filtro cruzado muda os dados é o que deixa um dashboard travado. A página chama `useAnimateOnEnter`
+UMA vez; ele retorna `true` por cerca de 1,1 s após a montagem (quando `ready` fica `true`) e `false`
+depois. Passe o resultado para a prop `animate` de cada gráfico. `CHART_ANIMATION` guarda o tempo que
+se deve dar ao Recharts para a animação terminar antes dessa janela fechar.
 
-## Files to copy
+## Arquivos a copiar
 
 - `enterAnimation.ts`
 
-## Dependencies
+## Dependências
 
-`react` only.
+`react` apenas.
 
-## Usage
+## Uso
 
 ```tsx
 import { useAnimateOnEnter, CHART_ANIMATION } from "@/components/animations/enterAnimation";
 
 function Dashboard({ data, isLoading }) {
-  const animate = useAnimateOnEnter(!isLoading); // call once, at page level
+  const animate = useAnimateOnEnter(!isLoading); // chamar uma vez, no nível da página
   return (
     <>
       <AreaChart data={data.a} animate={animate} />
@@ -32,20 +31,20 @@ function Dashboard({ data, isLoading }) {
   );
 }
 
-// In a Recharts series:
+// Em uma série do Recharts:
 <Area isAnimationActive={animate} {...CHART_ANIMATION} />
 ```
 
 ## API
 
-| Export | Type | Notes |
+| Export | Tipo | Observação |
 |---|---|---|
-| `useAnimateOnEnter(ready = true)` | `(boolean) => boolean` | `ready`: data is already there (e.g. `!isLoading`). The window starts when it becomes true. |
-| `CHART_ANIMATION` | `{ animationBegin: 100, animationDuration: 900 }` | Spread into Recharts series props. Ends before the 1.1 s window closes. |
+| `useAnimateOnEnter(ready = true)` | `(boolean) => boolean` | `ready`: os dados já estão lá (ex.: `!isLoading`). A janela começa quando ele vira `true`. |
+| `CHART_ANIMATION` | `{ animationBegin: 100, animationDuration: 900 }` | Espalhado nas props da série do Recharts. Termina antes de a janela de 1,1 s fechar. |
 
-## Accessibility
+## Acessibilidade
 
-Pair it with your own `prefers-reduced-motion` handling if a chart animates
-through CSS; this hook only decides *when* to animate.
+Combine com o seu próprio tratamento de `prefers-reduced-motion` se algum gráfico animar via CSS; este
+hook decide apenas *quando* animar.
 
-No preview of its own (logic file): see the charts that use it.
+Sem prévia própria (é um arquivo de lógica): veja os gráficos que o usam.

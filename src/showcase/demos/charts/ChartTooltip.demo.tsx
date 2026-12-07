@@ -11,11 +11,11 @@ export default function ChartTooltipDemo() {
       onPointerLeave={() => setActive(false)}
       className="flex h-48 items-center justify-center rounded-md border border-dashed border-[color:var(--line-2)] text-sm text-fg-3"
     >
-      Move the pointer over this area
+      Passe o ponteiro sobre esta área
       <ChartTooltip
         active={active}
-        title="Thu, 10/01"
-        lines={[{ label: "Visits", value: "1,284", color: "var(--series-1)", delta: { text: "+84 vs avg", positive: true } }]}
+        title="Qui, 01/10"
+        lines={[{ label: "Visitas", value: "1.284", color: "var(--series-1)", delta: { text: "+84 vs média", positive: true } }]}
       />
     </div>
   );

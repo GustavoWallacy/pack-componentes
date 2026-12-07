@@ -59,10 +59,10 @@ export function Sidebar({
   version,
   onClose,
   logo = DEFAULT_LOGO,
-  brandTitle = "App name",
+  brandTitle = "Nome do app",
   brandSubtitle,
-  navLabel = "Main navigation",
-  closeLabel = "Close menu",
+  navLabel = "Navegação principal",
+  closeLabel = "Fechar menu",
   className,
 }: SidebarProps) {
   const drawer = Boolean(onClose);

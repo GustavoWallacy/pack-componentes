@@ -13,20 +13,20 @@ export default function ModalDemo() {
   return (
     <div className="flex flex-wrap gap-3">
       <button className={btn} data-capture-trigger onClick={() => setSimple(true)}>
-        Open simple modal
+        Abrir modal simples
       </button>
       <button className={btn} onClick={() => setRich(true)}>
-        Open modal with icon, badge and footer
+        Abrir modal com ícone, selo e rodapé
       </button>
-      <p className="helper w-full">Esc, the backdrop or the close button dismiss. On phones it becomes a bottom sheet.</p>
+      <p className="helper w-full">Esc, o fundo ou o botão de fechar dispensam o modal. No celular ele vira uma folha na base da tela.</p>
 
       {simple && (
-        <Modal title="Rename project" onClose={() => setSimple(false)}>
+        <Modal title="Renomear projeto" onClose={() => setSimple(false)}>
           <label className="flex flex-col gap-1 text-sm text-fg-2">
-            Project name
+            Nome do projeto
             <input
               autoFocus
-              defaultValue="Website redesign"
+              defaultValue="Redesenho do site"
               className="rounded border border-[color:var(--line-2)] bg-surface-2 px-3 py-2 text-fg-1 outline-none focus-visible:shadow-focus"
             />
           </label>
@@ -35,38 +35,38 @@ export default function ModalDemo() {
 
       {rich && (
         <Modal
-          title="Website redesign"
-          description="Owner: Alex Kim - updated 2 days ago"
+          title="Redesenho do site"
+          description="Responsável: Ana Souza - atualizado há 2 dias"
           icon={
             <span className="grid h-9 w-9 shrink-0 place-items-center rounded-md bg-acento-soft text-acento-texto">
               <FolderKanban className="h-4 w-4" strokeWidth={1.5} />
             </span>
           }
           titleAction={
-            <span className="mono rounded-full bg-surface-3 px-2 py-0.5 text-2xs text-fg-2">4/5 tasks</span>
+            <span className="mono rounded-full bg-surface-3 px-2 py-0.5 text-2xs text-fg-2">4/5 tarefas</span>
           }
           actions={
-            <button className="rounded px-2 py-1 text-xs text-fg-2 hover:bg-[color:var(--line-1)]">Share</button>
+            <button className="rounded px-2 py-1 text-xs text-fg-2 hover:bg-[color:var(--line-1)]">Compartilhar</button>
           }
           onClose={() => setRich(false)}
           footer={
             <div className="flex justify-end gap-2">
               <button className={btn} onClick={() => setRich(false)}>
-                Cancel
+                Cancelar
               </button>
               <button className={primary} onClick={() => setRich(false)}>
-                Save changes
+                Salvar alterações
               </button>
             </div>
           }
         >
           <p className="text-sm text-fg-2">
-            Content scrolls inside the box when it gets taller than the screen. Add as many sections as you need.
+            O conteúdo rola dentro da caixa quando fica mais alto que a tela. Adicione quantas seções precisar.
           </p>
-          {["Brief", "Wireframes", "Visual design", "Development", "QA"].map((t, i) => (
+          {["Briefing", "Wireframes", "Design visual", "Desenvolvimento", "Testes"].map((t, i) => (
             <div key={t} className="flex items-center justify-between rounded-md border border-[color:var(--line-1)] px-3 py-2">
               <span className="text-sm text-fg-1">{t}</span>
-              <span className="mono text-xs text-fg-3">{i < 4 ? "Done" : "In progress"}</span>
+              <span className="mono text-xs text-fg-3">{i < 4 ? "Concluído" : "Em andamento"}</span>
             </div>
           ))}
         </Modal>

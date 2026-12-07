@@ -1,52 +1,53 @@
 # NumberInput
 
-Pill-shaped number field with -/+ buttons, a typeable value and arrow-key
-stepping. The value is committed only on confirm (-/+, arrows, Enter, blur),
-never per keystroke.
+Campo numérico em formato de pílula, com botões -/+, valor digitável e passo com as setas do teclado.
+O valor só é confirmado ao confirmar (-/+, setas, Enter, blur), nunca a cada tecla.
 
-## When to use
+Exibe o número em pt-BR (ex.: 1.250.000).
 
-Small bounded numbers: percentages, quantities, limits. Good when each change
-triggers a save, because it will not fire on every keystroke.
+## Quando usar
 
-## Files to copy
+Números pequenos e limitados: percentuais, quantidades, limites. Bom quando cada mudança dispara um
+salvamento, porque não dispara a cada tecla.
+
+## Arquivos a copiar
 
 - `NumberInput.tsx`
-- `src/theme/tailwind-preset.ts` and `src/tokens/base.css`
+- `src/theme/tailwind-preset.ts` e `src/tokens/base.css`
 
-## npm dependencies
+## Dependências npm
 
 `react`, `lucide-react`.
 
-## Usage
+## Uso
 
 ```tsx
 import { NumberInput } from "@/components/number-input/NumberInput";
 
-<NumberInput label="Discount" value={discount} onChange={setDiscount} suffix="%" />
-<NumberInput label="Budget" value={budget} onChange={setBudget} max={9999999} step={50000} width="long" />
+<NumberInput label="Desconto" value={discount} onChange={setDiscount} suffix="%" />
+<NumberInput label="Orçamento" value={budget} onChange={setBudget} max={9999999} step={50000} width="long" />
 ```
 
 ## Props
 
-| Prop | Type | Default | Notes |
+| Prop | Tipo | Padrão | Observação |
 |---|---|---|---|
-| `value` | `number` | | Required. |
-| `onChange` | `(value: number) => void` | | Called only when the confirmed value differs. Values are clamped to `min`/`max`. |
-| `label` | `string` | | Required. Accessible name; also builds "Decrease/Increase <label>". |
+| `value` | `number` | | Obrigatória. |
+| `onChange` | `(value: number) => void` | | Chamada só quando o valor confirmado é diferente. Os valores são limitados a `min`/`max`. |
+| `label` | `string` | | Obrigatória. Nome acessível; também monta "Diminuir/Aumentar <label>". |
 | `min` / `max` | `number` | `0` / `100` | |
 | `step` | `number` | `1` | |
-| `suffix` | `string` | | Text after the number (e.g. "%"). |
+| `suffix` | `string` | | Texto depois do número (ex.: "%"). |
 | `disabled` | `boolean` | | |
-| `width` | `"short" \| "long"` | `"short"` | `long` fits 7+ digits. |
+| `width` | `"short" \| "long"` | `"short"` | `long` cabe 7 ou mais dígitos. |
 
-## Keyboard and accessibility
+## Teclado e acessibilidade
 
-The input is a `spinbutton` with `aria-valuemin/max/now`. Up/Down arrows step,
-Enter confirms, blur confirms. Non-numeric characters are dropped. 44px touch
-areas on mobile.
+O campo é um `spinbutton` com `aria-valuemin/max/now`. As setas para cima e para baixo dão o passo, Enter
+confirma, e sair do campo (blur) também confirma. Caracteres não numéricos são descartados. Áreas de
+toque de 44px no celular.
 
-## Preview
+## Prévia
 
 ![desktop](./media/number-input-desktop.png)
-![mobile](./media/number-input-mobile.png)
+![celular](./media/number-input-mobile.png)

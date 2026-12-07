@@ -4,7 +4,7 @@
  * by month to reach, say, October of last year.
  */
 
-export const SHORT_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"] as const;
+export const SHORT_MONTHS = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"] as const;
 
 /** Years per page in the year grid (3 columns x 4 rows). */
 export const YEARS_PER_PAGE = 12;

@@ -12,11 +12,11 @@ export function yAxisTicks(maximum: number): number[] {
   return Array.from({ length: Math.round(top / step) + 1 }, (_, i) => i * step);
 }
 
-const oneDecimal = new Intl.NumberFormat("en-US", { maximumFractionDigits: 1 });
+const oneDecimal = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 1 });
 
 /**
- * Axis number used by EVERY chart of the pack ("80k, 60k..."): thousands in
- * "k" and millions in "M", with up to 1 decimal; below one thousand, the plain
+ * Axis number used by EVERY chart of the pack ("80 mil, 60 mil..."): thousands in
+ * "mil" and millions in "mi", with up to 1 decimal; below one thousand, the plain
  * number. No currency symbol: the full value stays in the tooltip. It is the
  * default `formatAxis` of AreaChart and, once the scale passes one thousand,
  * of BarChart (below that it uses the consumer's `format`, which keeps the
@@ -24,8 +24,9 @@ const oneDecimal = new Intl.NumberFormat("en-US", { maximumFractionDigits: 1 });
  */
 export function abbreviateAxis(v: number): string {
   const abs = Math.abs(v);
-  if (abs >= 1_000_000) return `${oneDecimal.format(v / 1_000_000)}M`;
-  if (abs >= 1_000) return `${oneDecimal.format(v / 1_000)}k`;
+  // Non-breaking space: Recharts wraps axis ticks at a normal space ("1" / "mil").
+  if (abs >= 1_000_000) return `${oneDecimal.format(v / 1_000_000)}\u00a0mi`;
+  if (abs >= 1_000) return `${oneDecimal.format(v / 1_000)}\u00a0mil`;
   return oneDecimal.format(v);
 }
 

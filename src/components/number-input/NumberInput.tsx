@@ -19,6 +19,10 @@ export type NumberInputProps = {
 
 const FIELD_WIDTH = { short: "w-9", long: "w-20" } as const;
 
+// pt-BR display: 1250000 -> "1.250.000". Typing strips the dots; they come back on confirm.
+const fmt = (n: number) => n.toLocaleString("pt-BR", { maximumFractionDigits: 0 });
+const parse = (t: string) => Number(t.replace(/\./g, ""));
+
 const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v));
 
 /**
@@ -28,12 +32,12 @@ const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(mi
  * request per keystroke. 44px touch area on mobile (via `before:`).
  */
 export function NumberInput({ value, onChange, label, min = 0, max = 100, step = 1, suffix, disabled, width = "short" }: NumberInputProps) {
-  const [text, setText] = useState(String(value));
-  useEffect(() => setText(String(value)), [value]);
+  const [text, setText] = useState(fmt(value));
+  useEffect(() => setText(fmt(value)), [value]);
 
   const confirm = (v: number) => {
     const next = clamp(Number.isFinite(v) ? v : value, min, max);
-    setText(String(next));
+    setText(fmt(next));
     if (next !== value) onChange(next);
   };
 
@@ -44,7 +48,7 @@ export function NumberInput({ value, onChange, label, min = 0, max = 100, step =
     <div
       className={`inline-flex h-8 items-stretch overflow-hidden rounded-full border bg-surface-4 focus-within:border-[color:var(--accent-color)] ${disabled ? "opacity-50" : ""}`}
     >
-      <button type="button" aria-label={`Decrease ${label}`} disabled={disabled || value <= min} onClick={() => confirm(value - step)} className={button}>
+      <button type="button" aria-label={`Diminuir ${label}`} disabled={disabled || value <= min} onClick={() => confirm(value - step)} className={button}>
         <Minus className="h-3.5 w-3.5" strokeWidth={1.5} />
       </button>
       <span className="flex items-center gap-0.5 px-1">
@@ -59,9 +63,9 @@ export function NumberInput({ value, onChange, label, min = 0, max = 100, step =
           disabled={disabled}
           value={text}
           onChange={(e) => setText(e.target.value.replace(/[^\d-]/g, ""))}
-          onBlur={() => confirm(Number(text))}
+          onBlur={() => confirm(parse(text))}
           onKeyDown={(e) => {
-            if (e.key === "Enter") confirm(Number(text));
+            if (e.key === "Enter") confirm(parse(text));
             if (e.key === "ArrowUp") {
               e.preventDefault();
               confirm(value + step);
@@ -75,7 +79,7 @@ export function NumberInput({ value, onChange, label, min = 0, max = 100, step =
         />
         {suffix && <span className="text-sm text-fg-3">{suffix}</span>}
       </span>
-      <button type="button" aria-label={`Increase ${label}`} disabled={disabled || value >= max} onClick={() => confirm(value + step)} className={button}>
+      <button type="button" aria-label={`Aumentar ${label}`} disabled={disabled || value >= max} onClick={() => confirm(value + step)} className={button}>
         <Plus className="h-3.5 w-3.5" strokeWidth={1.5} />
       </button>
     </div>

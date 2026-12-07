@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { motion } from "framer-motion";
 import { Check, ChevronDown, Search, type LucideIcon } from "lucide-react";
 import { useDropdownAnimation } from "./dropdownAnimation";
@@ -52,7 +52,7 @@ function Dot({ color }: { color: string }) {
 }
 
 /**
- * Option list: search, "Select all" (over what the search shows) and one row
+ * Option list: search, "Selecionar todos" (over what the search shows) and one row
  * per option with the count in mono. The same list goes in the popover
  * (desktop) and can go in a drawer (mobile).
  *
@@ -62,7 +62,7 @@ function Dot({ color }: { color: string }) {
  * unchecking everything to pick a few); closing without choosing keeps no filter.
  */
 export function FilterSelectPanel(props: Selection & { onPick?: () => void }) {
-  const { label, options, empty = "Nothing found.", search, onPick } = props;
+  const { label, options, empty = "Nada encontrado.", search, onPick } = props;
   const [term, setTerm] = useState("");
   const { option } = useDropdownAnimation();
   const withSearch = search ?? options.length > 6;
@@ -97,16 +97,50 @@ export function FilterSelectPanel(props: Selection & { onPick?: () => void }) {
     commit(all ? effective.filter((v) => !visible.includes(v)) : Array.from(new Set([...effective, ...visible])));
   };
 
+  // Keyboard: on open, focus goes to the chosen option (or the search, or the
+  // first option); arrows move between options (from the search too), Home/End
+  // jump to the ends. Enter/Space pick (they are buttons); Tab still works.
+  const root = useRef<HTMLDivElement>(null);
+  const items = () => Array.from(root.current?.querySelectorAll<HTMLElement>('[role="option"]') ?? []);
+  useEffect(() => {
+    const el = root.current;
+    // Touch screens: no auto focus (it would pop the keyboard up over the list).
+    if (!el || window.matchMedia("(pointer: coarse)").matches) return;
+    const chosen = el.querySelector<HTMLElement>('[role="option"][aria-selected="true"]');
+    const target = withSearch ? el.querySelector<HTMLElement>("input") : (chosen ?? items()[0]);
+    target?.focus({ preventScroll: true });
+    if (!withSearch) chosen?.scrollIntoView({ block: "nearest" });
+    // Only on mount: the list opening.
+  }, []);
+  const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(e.key)) return;
+    const list = items();
+    if (!list.length) return;
+    // From the search, Home/End move the caret: leave them alone.
+    const inSearch = (e.target as HTMLElement).tagName === "INPUT";
+    if (inSearch && e.key !== "ArrowDown") return;
+    e.preventDefault();
+    const i = list.indexOf(document.activeElement as HTMLElement);
+    const next =
+      e.key === "Home" ? 0
+      : e.key === "End" ? list.length - 1
+      : e.key === "ArrowDown" ? (i < 0 ? 0 : Math.min(i + 1, list.length - 1))
+      : i - 1;
+    if (next < 0) return root.current?.querySelector<HTMLElement>("input")?.focus();
+    list[next].focus();
+    list[next].scrollIntoView({ block: "nearest" });
+  };
+
   return (
-    <div className="flex flex-col gap-1 p-1">
+    <div ref={root} onKeyDown={onKeyDown} className="flex flex-col gap-1 p-1">
       {withSearch && (
         <label className="flex h-8 items-center gap-2 rounded border border-[color:var(--line-1)] bg-surface-2 px-2.5 text-fg-3 focus-within:border-acento max-[949px]:h-10">
           <Search className="h-3.5 w-3.5 shrink-0" strokeWidth={1.5} />
           <input
             value={term}
             onChange={(e) => setTerm(e.target.value)}
-            placeholder={`Search ${label.toLowerCase()}`}
-            aria-label={`Search ${label.toLowerCase()}`}
+            placeholder={`Buscar ${label.toLowerCase()}`}
+            aria-label={`Buscar ${label.toLowerCase()}`}
             className="min-w-0 flex-1 bg-transparent text-xs text-fg-1 outline-none placeholder:text-fg-3"
           />
         </label>
@@ -118,7 +152,7 @@ export function FilterSelectPanel(props: Selection & { onPick?: () => void }) {
           className="flex h-8 items-center gap-2 rounded px-2.5 text-xs font-medium text-acento-texto hover:bg-surface-3 max-[949px]:h-10"
         >
           <Mark checked={all} partial={some} />
-          {t ? "Select matches" : "Select all"}
+          {t ? "Selecionar resultados" : "Selecionar todos"}
         </button>
       )}
       <div role="listbox" aria-multiselectable={props.multiple || undefined} aria-label={label} className="flex max-h-64 flex-col overflow-y-auto max-[949px]:max-h-none">
@@ -127,17 +161,18 @@ export function FilterSelectPanel(props: Selection & { onPick?: () => void }) {
         ) : (
           filtered.map((o, i) =>
             props.multiple ? (
-              // Multiple: the row checks/unchecks; "Only" checks just this item and
+              // Multiple: the row (role=none, so the option keeps its role without nested interactive children) checks/unchecks; "Only" checks just this item and
               // unchecks the rest. Shown on row hover/focus; always on mobile (no hover).
               <motion.div
                 key={o.value}
                 {...option(i)}
-                role="option"
-                aria-selected={isChecked(o.value)}
+                role="none"
                 className="group/option flex h-8 shrink-0 items-center rounded text-xs text-fg-1 focus-within:bg-surface-3 hover:bg-surface-3 max-[949px]:h-10"
               >
                 <button
                   type="button"
+                  role="option"
+                  aria-selected={isChecked(o.value)}
                   onClick={() => toggle(o.value)}
                   className="flex h-full min-w-0 flex-1 items-center gap-2 pl-2.5 pr-1 text-left focus-visible:outline-none"
                 >
@@ -148,12 +183,12 @@ export function FilterSelectPanel(props: Selection & { onPick?: () => void }) {
                 <button
                   type="button"
                   onClick={() => commit([o.value])}
-                  aria-label={`Only ${o.label ?? o.value}`}
+                  aria-label={`Somente ${o.label ?? o.value}`}
                   className="hidden h-full shrink-0 items-center px-1.5 text-2xs font-medium text-acento-texto hover:underline focus-visible:flex focus-visible:outline-none group-focus-within/option:flex group-hover/option:flex max-[949px]:flex"
                 >
-                  Only
+                  Somente
                 </button>
-                <span className="mono shrink-0 pr-2.5 text-2xs text-fg-2">{o.count}</span>
+                <span className="mono min-w-6 shrink-0 pr-2.5 text-right text-2xs text-fg-2 box-content">{o.count}</span>
               </motion.div>
             ) : (
               <motion.button
@@ -163,7 +198,7 @@ export function FilterSelectPanel(props: Selection & { onPick?: () => void }) {
                 role="option"
                 aria-selected={isChecked(o.value)}
                 onClick={() => toggle(o.value)}
-                className={`flex h-8 shrink-0 items-center gap-2 rounded px-2.5 text-xs text-fg-1 hover:bg-surface-3 max-[949px]:h-10 ${
+                className={`flex h-8 shrink-0 items-center gap-2 rounded px-2.5 text-xs text-fg-1 hover:bg-surface-3 focus-visible:bg-surface-3 focus-visible:outline-none max-[949px]:h-10 ${
                   isChecked(o.value) ? "font-medium" : ""
                 }`}
               >

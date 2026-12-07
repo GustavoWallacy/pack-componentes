@@ -40,7 +40,9 @@ const SIZE = {
 } as const;
 
 /**
- * Tabs with an underline on the active one, in the theme accent. Arrow keys
+ * Tabs with an underline on the active one, in the theme accent. When the
+ * strip is wider than its parent (small phones) it scrolls sideways; the focus
+ * ring is inset so the scroll box does not clip it. Arrow keys
  * left/right move between tabs (up/down on the vertical rail), per the WAI-ARIA
  * tabs pattern. The vertical rail is a glass card with icons; the active one
  * is painted in the accent.
@@ -109,7 +111,7 @@ export function Tabs<T extends string>({
   }
 
   return (
-    <div role="tablist" aria-label={label} className={`flex items-center gap-2 border-b border-[color:var(--line-1)] ${className}`}>
+    <div role="tablist" aria-label={label} className={`flex items-center gap-2 overflow-x-auto overflow-y-hidden shadow-[inset_0_-1px_0_var(--line-1)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${className}`}>
       {options.map((o, i) => {
         const active = o.id === value;
         const Icon = o.icon;
@@ -125,7 +127,7 @@ export function Tabs<T extends string>({
             tabIndex={active ? 0 : -1}
             onClick={() => onChange(o.id)}
             onKeyDown={(e) => onKey(e, i)}
-            className={`relative inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-sm font-medium leading-none transition-colors duration-120 ease-ds after:absolute after:inset-x-0 after:-bottom-px after:h-0.5 after:rounded-t-sm after:content-[''] hover:bg-[color:var(--line-1)] hover:text-fg-1 focus-visible:shadow-focus focus-visible:outline-none max-[949px]:min-h-10 max-[949px]:min-w-10 ${SIZE[size]} ${
+            className={`relative inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-sm font-medium leading-none transition-colors duration-120 ease-ds after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:rounded-t-sm after:content-[''] hover:bg-[color:var(--line-1)] hover:text-fg-1 focus-visible:shadow-[inset_0_0_0_2px_var(--accent-color)] focus-visible:outline-none max-[949px]:min-h-10 max-[949px]:min-w-10 ${SIZE[size]} ${
               active ? "font-semibold text-fg-1 after:bg-acento" : onHighlight ? "text-fg-1" : "text-fg-3"
             }`}
           >

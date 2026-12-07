@@ -1,45 +1,46 @@
-# Alerts
+# Alertas
 
-**HaloAlert**: a critical alert in the center of the screen, based on the
-"Halo Notification" idea from 21st.dev (@cult-ui): color blobs drifting under
-the border, a glow running around it and text that appears letter by letter.
-It does not block the page (the veil lets clicks through) and does not close
-by itself: whoever renders it decides how long it stays.
+**HaloAlert**: um alerta crítico no centro da tela, baseado na ideia "Halo Notification" do 21st.dev
+(@cult-ui): manchas de cor à deriva sob a borda, um brilho que percorre o contorno e um texto que
+aparece letra por letra. Ele não bloqueia a página (o véu deixa os cliques passarem) e não se fecha
+sozinho: quem o renderiza decide por quanto tempo ele fica.
 
-## Files to copy
+## Arquivos a copiar
 
 - `HaloAlert.tsx`
 - `src/tokens/base.css` (`--semantic-down`, `--series-4`, `--surface-*`, `--line-2`)
 
-## Dependencies
+## Dependências
 
-`react`, `react-dom`, `framer-motion`, `lucide-react` (type only), `tailwindcss` (3).
+`react`, `react-dom`, `framer-motion`, `lucide-react` (só tipo), `tailwindcss` (3).
 
-## Usage
+## Uso
 
 ```tsx
 import { AlertTriangle } from "lucide-react";
 import { HaloAlert } from "@/components/alerts/HaloAlert";
 
-{show && <HaloAlert icon={AlertTriangle} title="Traffic spike detected" text="Requests are 4x above normal." />}
+{show && <HaloAlert icon={AlertTriangle} title="Pico de tráfego detectado" text="As requisições estão 4x acima do normal." />}
 ```
 
 ## Props
 
-| Prop | Type | Notes |
+| Prop | Tipo | Observação |
 |---|---|---|
-| `title` | `string` | Appears letter by letter. |
-| `text` | `string` | Appears letter by letter, slightly delayed. |
-| `icon` | `LucideIcon` | Shown in the alert color. |
+| `title` | `string` | Aparece letra por letra. |
+| `text` | `string` | Aparece letra por letra, um pouco depois. |
+| `icon` | `LucideIcon` | Exibido na cor do alerta. |
 
-## Accessibility
+## Acessibilidade
 
-Rendered through a portal with `role="alert"`; screen readers read the whole sentence from a hidden copy while the animated letters are `aria-hidden`. With "reduce motion" on, the blobs and the border glow are disabled and the text shows at once.
+Renderizado por portal com `role="alert"`. Leitores de tela leem a frase inteira a partir de uma cópia
+oculta, enquanto as letras animadas ficam com `aria-hidden`. Com "reduzir movimento" ativo, as manchas
+e o brilho da borda são desligados e o texto aparece de uma vez.
 
-## Preview
+## Prévia
 
 ### HaloAlert
 
 ![desktop](./media/halo-alert-desktop.png)
-![mobile](./media/halo-alert-mobile.png)
-![animation](./media/halo-alert.gif)
+![celular](./media/halo-alert-mobile.png)
+![animação](./media/halo-alert.gif)

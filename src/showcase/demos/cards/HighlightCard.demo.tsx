@@ -4,11 +4,11 @@ export default function HighlightCardDemo() {
   return (
     <div className="grid gap-4 md:grid-cols-3">
       <HighlightCard
-        title="Top seller"
-        person={{ name: "Alex Kim", rank: 1, value: "$48,210", detail: "38 orders", ringColor: "var(--series-1)" }}
+        title="Melhor vendedor"
+        person={{ name: "Ana Souza", rank: 1, value: "R$ 48.210", detail: "38 pedidos", ringColor: "var(--series-1)" }}
       />
-      <HighlightCard title="Runner-up" person={{ name: "Sam Rivera", rank: 2, value: "$41,980", detail: "31 orders" }} />
-      <HighlightCard title="Top seller" person={null} />
+      <HighlightCard title="Segundo lugar" person={{ name: "Bruno Lima", rank: 2, value: "R$ 41.980", detail: "31 pedidos" }} />
+      <HighlightCard title="Melhor vendedor" person={null} />
     </div>
   );
 }

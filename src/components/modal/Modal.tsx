@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { motion } from "framer-motion";
 import { X } from "lucide-react";
@@ -44,7 +44,7 @@ export function Modal({
   actions,
   onClose,
   footer,
-  closeLabel = "Close",
+  closeLabel = "Fechar",
   children,
 }: ModalProps) {
   const box = useRef<HTMLDivElement>(null);
@@ -53,11 +53,16 @@ export function Modal({
   const close = useRef(onClose);
   close.current = onClose;
 
+  // Read during render: a child with `autoFocus` takes focus before effects run.
+  const [opener] = useState(() => document.activeElement as HTMLElement | null);
+  const mounted = useRef(false);
+
   useEffect(() => {
-    const opener = document.activeElement as HTMLElement | null;
+    mounted.current = true;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    box.current?.focus();
+    // Do not steal focus from a child that already took it (autoFocus).
+    if (!box.current?.contains(document.activeElement)) box.current?.focus();
     const onKey = (e: KeyboardEvent) => {
       // Esc with an open list inside (Select, DatePicker, TimePicker): only the
       // list closes - it listens to Esc itself. Without this the whole modal closed.
@@ -81,7 +86,10 @@ export function Modal({
     return () => {
       document.removeEventListener("keydown", onKey, true);
       document.body.style.overflow = previousOverflow;
-      opener?.focus?.();
+      mounted.current = false;
+      // Deferred: React StrictMode runs cleanup + setup back to back in dev, and the
+      // focus must not leave an `autoFocus` child in between.
+      setTimeout(() => !mounted.current && opener?.focus?.());
     };
   }, []);
 

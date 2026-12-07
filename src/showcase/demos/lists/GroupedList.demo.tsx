@@ -3,19 +3,19 @@ import { BarChart3, Package, Users } from "lucide-react";
 import { GroupedList, type GroupedListGroup, type GroupedListOption } from "@/components/lists/GroupedList";
 
 const groups: GroupedListGroup[] = [
-  { id: "sales", label: "Sales", description: "Revenue and orders", icon: BarChart3 },
-  { id: "stock", label: "Inventory", description: "Stock levels", icon: Package },
-  { id: "people", label: "Customers", description: "Accounts and activity", icon: Users },
+  { id: "sales", label: "Vendas", description: "Receita e pedidos", icon: BarChart3 },
+  { id: "stock", label: "Estoque", description: "Níveis de estoque", icon: Package },
+  { id: "people", label: "Clientes", description: "Contas e atividade", icon: Users },
 ];
 
 const options: GroupedListOption[] = [
-  { id: "revenue", label: "Revenue", group: "sales", explanation: "Total value of paid orders in the period, before refunds." },
-  { id: "orders", label: "Orders", group: "sales", detail: "Count of paid orders" },
-  { id: "aov", label: "Average order value", group: "sales", disabled: true, detail: "Already used in slot 2" },
-  { id: "low-stock", label: "Low stock items", group: "stock" },
-  { id: "turnover", label: "Turnover rate", group: "stock", explanation: "How many times the stock was sold and replaced." },
-  { id: "new", label: "New customers", group: "people" },
-  { id: "returning", label: "Returning customers", group: "people" },
+  { id: "revenue", label: "Receita", group: "sales", explanation: "Valor total dos pedidos pagos no período, antes dos reembolsos." },
+  { id: "orders", label: "Pedidos", group: "sales", detail: "Quantidade de pedidos pagos" },
+  { id: "aov", label: "Ticket médio", group: "sales", disabled: true, detail: "Já usado no espaço 2" },
+  { id: "low-stock", label: "Itens com estoque baixo", group: "stock" },
+  { id: "turnover", label: "Giro de estoque", group: "stock", explanation: "Quantas vezes o estoque foi vendido e reposto." },
+  { id: "new", label: "Clientes novos", group: "people" },
+  { id: "returning", label: "Clientes recorrentes", group: "people" },
 ];
 
 export default function GroupedListDemo() {
@@ -25,7 +25,7 @@ export default function GroupedListDemo() {
   return (
     <div className="grid max-w-3xl gap-6 md:grid-cols-2">
       <GroupedList
-        title="Metric (single choice)"
+        title="Métrica (escolha única)"
         groups={groups}
         options={options}
         selected={single}
@@ -48,7 +48,7 @@ export default function GroupedListDemo() {
           ) : null
         }
       />
-      <GroupedList title="Columns (multiple, min 1)" groups={groups} options={options} selected={multi} onChange={setMulti} multiple minimum={1} />
+      <GroupedList title="Colunas (múltipla, mínimo 1)" groups={groups} options={options} selected={multi} onChange={setMulti} multiple minimum={1} />
     </div>
   );
 }

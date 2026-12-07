@@ -1,46 +1,48 @@
-# Date and time
+# Data e hora
 
-Date, date-range and time pickers that never use the browser's native inputs
-(so they look and behave the same everywhere): `DatePicker`, `DateRangePicker`
-(with a `DateRangePanel` for drawers), `TimePicker` (typeable) and `TimeWheel`
-(iPhone-style wheel).
+Seletores de data, de intervalo de datas e de hora que nunca usam os inputs nativos do navegador (assim
+têm a mesma aparência e o mesmo comportamento em qualquer lugar): `DatePicker`, `DateRangePicker` (com um
+`DateRangePanel` para gavetas), `TimePicker` (digitável) e `TimeWheel` (roda estilo iPhone).
 
-## When to use
+## Quando usar
 
-- `DatePicker`: one date in a form.
-- `DateRangePicker`: a period filter with ready-made presets and a calendar.
-- `TimePicker`: a time you can type or spin, optionally limited to a grid (e.g. :00 / :30).
-- `TimeWheel`: the wheel on its own.
+- `DatePicker`: uma data em um formulário.
+- `DateRangePicker`: um filtro de período com atalhos prontos e um calendário.
+- `TimePicker`: uma hora que você pode digitar ou girar, opcionalmente limitada a uma grade (ex.: :00 / :30).
+- `TimeWheel`: só a roda.
 
-Values travel as strings: dates as ISO `yyyy-MM-dd`, times as `HH:mm` (24 h).
-Never `new Date("yyyy-MM-dd")`: it lands on the previous day west of UTC.
-Pass `today` in from outside so the components never read the clock.
+Os valores trafegam como strings: datas como ISO `yyyy-MM-dd`, horas como `HH:mm` (24 h).
+Nunca use `new Date("yyyy-MM-dd")`: a data cai no dia anterior a oeste do UTC.
+Passe `today` de fora para que os componentes nunca leiam o relógio.
 
-## Files to copy
+Exibição: datas curtas como `dd/MM` e completas como `dd/MM/yyyy`; meses e dias da semana em português;
+a semana começa na segunda-feira.
+
+## Arquivos a copiar
 
 - `DatePicker.tsx`, `DateRangePicker.tsx`, `TimePicker.tsx`, `TimeWheel.tsx`
 - `dateRange.ts`, `time.ts`, `calendarNav.ts`
-- From `@/components/dropdown/`: `Popover.tsx`, `dropdownAnimation.ts`, `filterList.ts` (+ `FilterSelect.tsx`, which `filterList.ts` imports as a type), `ScrollIntoView.tsx`
-- `src/theme/tailwind-preset.ts` and `src/tokens/base.css`
+- Da pasta `@/components/dropdown/`: `Popover.tsx`, `dropdownAnimation.ts`, `filterList.ts` (+ `FilterSelect.tsx`, que o `filterList.ts` importa como tipo), `ScrollIntoView.tsx`
+- `src/theme/tailwind-preset.ts` e `src/tokens/base.css`
 
-## npm dependencies
+## Dependências npm
 
 `react`, `date-fns`, `framer-motion`, `lucide-react`.
 
-## Usage
+## Uso
 
 ```tsx
 import { DatePicker } from "@/components/date-time/DatePicker";
 import { DateRangePicker } from "@/components/date-time/DateRangePicker";
 import { TimePicker } from "@/components/date-time/TimePicker";
 
-<DatePicker label="Due date" value={due} today="2026-10-16" onChange={setDue} />
+<DatePicker label="Vencimento" value={due} today="2026-10-16" onChange={setDue} />
 
 <DateRangePicker value={range} onChange={setRange} today="2026-10-16"
   defaultValue={defaultRange}
-  presets={[{ id: "7d", label: "Last 7 days", range: { from: "2026-10-10", to: "2026-10-16" } }]} />
+  presets={[{ id: "7d", label: "Últimos 7 dias", range: { from: "2026-10-10", to: "2026-10-16" } }]} />
 
-<TimePicker label="Start time" value={start} onChange={setStart}
+<TimePicker label="Hora de início" value={start} onChange={setStart}
   grid={{ hours: [9, 10, 11, 12], minutes: [0, 30] }} />
 ```
 
@@ -48,70 +50,72 @@ import { TimePicker } from "@/components/date-time/TimePicker";
 
 ### DatePicker
 
-| Prop | Type | Notes |
+| Prop | Tipo | Observação |
 |---|---|---|
-| `label` | `string` | Field name, inside the box. |
-| `value` | `string \| null` | ISO date. |
-| `today` | `string` | ISO; marks today and is where the calendar opens with no value. |
-| `onChange` | `(iso: string) => void` | One click picks and closes. |
-| `empty` | `string` | Default `"Pick a date"`. |
+| `label` | `string` | Nome do campo, dentro da caixa. |
+| `value` | `string \| null` | Data ISO. Sem valor, o calendário não marca nenhum dia. |
+| `today` | `string` | ISO; marca hoje e é onde o calendário abre quando não há valor. |
+| `onChange` | `(iso: string) => void` | Um clique escolhe e fecha. |
+| `empty` | `string` | Padrão `"Escolher data"`. |
+
+O botão "Aplicar" fica em destaque quando está habilitado.
 
 ### DateRangePicker
 
-| Prop | Type | Notes |
+| Prop | Tipo | Observação |
 |---|---|---|
 | `value` / `onChange` | `DateRange` (`{ from, to }`) | |
-| `presets` | `DateRangePreset[]` | `{ id, label, range }`. The chevron opens them; "Custom" opens the calendar. |
-| `defaultValue` | `DateRange` | Away from it the field looks active. |
+| `presets` | `DateRangePreset[]` | `{ id, label, range }`. O chevron abre os atalhos; "Personalizado" abre o calendário. |
+| `defaultValue` | `DateRange` | Fora dele, o campo parece ativo. |
 | `today` | `string` | ISO. |
-| `align` | `"left" \| "right"` | Default `"left"`. |
+| `align` | `"left" \| "right"` | Padrão `"left"`. |
 
-`DateRangePanel` (same props minus `defaultValue`/`align`, plus `onApplied`) is
-the presets-plus-calendar panel for a drawer on mobile. `Calendar` is exported
-too (`single` mode picks one day). `dateRange.ts` exports `shortDate`,
-`fullDate` (MM/dd/yyyy) and `dateRangeLabel`: edit them to change the date format.
+`DateRangePanel` (mesmas props, menos `defaultValue`/`align`, mais `onApplied`) é o painel de atalhos
+mais calendário para uma gaveta no celular. `Calendar` também é exportado (o modo `single` escolhe um dia;
+`unset?: boolean` começa sem nenhum dia marcado). `dateRange.ts` exporta `shortDate` (dd/MM),
+`fullDate` (dd/MM/yyyy) e `dateRangeLabel`: edite-os para mudar o formato da data.
 
 ### TimePicker
 
-| Prop | Type | Notes |
+| Prop | Tipo | Observação |
 |---|---|---|
 | `label` | `string` | |
 | `value` | `string \| null` | `"HH:mm"`. |
 | `onChange` | `(hhmm: string) => void` | |
-| `grid` | `{ hours: number[]; minutes: number[] }` | Only these times; typed text snaps to the nearest. |
-| `empty` | `string` | Placeholder, default `"--:--"`. |
+| `grid` | `{ hours: number[]; minutes: number[] }` | Só esses horários; o texto digitado é ajustado ao mais próximo. |
+| `empty` | `string` | Placeholder, padrão `"--:--"`. |
 
-Typing accepts "930", "14:30", "14h30", "2:30 pm", "2pm". Applies on Enter or
-blur; invalid text reverts. `time.ts` exports the pure helpers (`parseTime`,
-`addMinutes`, `snapToGrid`, `stepInGrid`, `gridTimes`, `shortTime`).
+Aceita digitação como "930", "14:30", "14h30", "2:30 pm", "2pm". Aplica com Enter ou ao sair do campo;
+texto inválido volta ao valor anterior. A roda fecha quando o foco sai do seletor. `time.ts` exporta os
+auxiliares puros (`parseTime`, `addMinutes`, `snapToGrid`, `stepInGrid`, `gridTimes`, `shortTime`).
 
 ### TimeWheel
 
-| Prop | Type | Notes |
+| Prop | Tipo | Observação |
 |---|---|---|
 | `value` | `string \| null` | `"HH:mm"`. |
-| `onChange` | `(hhmm: string) => void` | Fires each time a column settles. |
-| `grid` | `TimeGrid` | Default: the whole day. A column that is not complete does not wrap. |
-| `label` | `string` | Accessible name, default `"Time"`. |
+| `onChange` | `(hhmm: string) => void` | Dispara toda vez que uma coluna para. |
+| `grid` | `TimeGrid` | Padrão: o dia inteiro. Coluna incompleta não dá a volta. |
+| `label` | `string` | Nome acessível, padrão `"Horário"`. |
 
-## Keyboard and accessibility
+## Teclado e acessibilidade
 
-- Calendar days are buttons with `aria-pressed` and a full-date `aria-label`; the title drills down days > months > years.
-- `TimePicker` is a `combobox` input: Up/Down step (by 5 minutes or through the grid), Enter confirms.
-- `TimeWheel` columns are `spinbutton`s: drag, fling, mouse wheel, Up/Down, PageUp/PageDown, Home/End; haptic tick on touch devices; reduced-motion safe.
-- Weeks start on Monday; month and weekday names are English constants at the top of `DateRangePicker.tsx` and `calendarNav.ts` (edit to localize).
+- Os dias do calendário são botões com `aria-pressed` e `aria-label` com a data completa; o título faz a navegação dias > meses > anos.
+- `TimePicker` é um campo `combobox`: setas para cima/baixo andam (de 5 em 5 minutos ou pela grade), Enter confirma.
+- As colunas do `TimeWheel` são `spinbutton`s: arrastar, arremessar, roda do mouse, setas, PageUp/PageDown, Home/End; vibração leve em dispositivos de toque; respeita o movimento reduzido.
+- As semanas começam na segunda-feira. Os nomes de meses e dias da semana estão em pt-BR, em constantes no topo de `DateRangePicker.tsx` e `calendarNav.ts` (edite para outro idioma).
 
-## Preview
+## Prévia
 
 ![date-picker desktop](./media/date-picker-desktop.png)
-![date-picker mobile](./media/date-picker-mobile.png)
-![date-picker animation](./media/date-picker.gif)
+![date-picker celular](./media/date-picker-mobile.png)
+![date-picker animação](./media/date-picker.gif)
 ![date-range-picker desktop](./media/date-range-picker-desktop.png)
-![date-range-picker mobile](./media/date-range-picker-mobile.png)
-![date-range-picker animation](./media/date-range-picker.gif)
+![date-range-picker celular](./media/date-range-picker-mobile.png)
+![date-range-picker animação](./media/date-range-picker.gif)
 ![time-picker desktop](./media/time-picker-desktop.png)
-![time-picker mobile](./media/time-picker-mobile.png)
-![time-picker animation](./media/time-picker.gif)
+![time-picker celular](./media/time-picker-mobile.png)
+![time-picker animação](./media/time-picker.gif)
 ![time-wheel desktop](./media/time-wheel-desktop.png)
-![time-wheel mobile](./media/time-wheel-mobile.png)
-![time-wheel animation](./media/time-wheel.gif)
+![time-wheel celular](./media/time-wheel-mobile.png)
+![time-wheel animação](./media/time-wheel.gif)

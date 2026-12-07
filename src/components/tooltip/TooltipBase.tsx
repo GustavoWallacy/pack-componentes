@@ -95,7 +95,8 @@ export function TooltipBase({
             sideOffset={arrow ? 6 : 8}
             collisionPadding={8}
             className={cn(
-              "z-[60] w-fit max-w-72 text-balance text-sm",
+              // Never wider than the room Radix measured on that side (left/right tooltips on a phone).
+              "z-[60] w-fit max-w-[min(18rem,var(--radix-tooltip-content-available-width))] text-balance text-sm",
               TOOLTIP_MATERIAL,
               "animate-[dica-entra_160ms_cubic-bezier(0.32,0.72,0,1)] motion-reduce:animate-none data-[side=top]:[--dica-dy:4px] data-[side=bottom]:[--dica-dy:-4px] data-[side=left]:[--dica-dx:4px] data-[side=right]:[--dica-dx:-4px]",
               className,

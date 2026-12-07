@@ -7,7 +7,7 @@ const days = Array.from({ length: 21 }, (_, i) => {
   const store = 180 + Math.round(60 * Math.cos(i / 3)) + i * 4;
   return { i, web, store };
 });
-const label = (i: number) => `10/${String(i + 1).padStart(2, "0")}`;
+const label = (i: number) => `${String(i + 1).padStart(2, "0")}/10`;
 
 const single: AreaChartPoint[] = days.map((d) => ({ label: label(d.i), value: d.web + d.store, key: label(d.i) }));
 const layered: AreaChartPoint[] = days.map((d) => ({
@@ -15,16 +15,16 @@ const layered: AreaChartPoint[] = days.map((d) => ({
   value: d.web + d.store,
   values: { web: d.web, store: d.store },
 }));
-const money = (v: number) => `$${v.toLocaleString("en-US")}`;
+const money = (v: number) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
 
 export default function AreaChartDemo() {
   const [selected, setSelected] = useState<string[]>([]);
   return (
     <div className="grid gap-4 lg:grid-cols-2">
-      <Card title="Single series, average line, clickable">
+      <Card title="Série única, linha de média, clicável">
         <AreaChart
           points={single}
-          seriesName="Sales"
+          seriesName="Vendas"
           formatValue={money}
           showAverage
           selected={selected}
@@ -34,27 +34,27 @@ export default function AreaChartDemo() {
           }}
         />
       </Card>
-      <Card title="Stacked layers">
+      <Card title="Camadas empilhadas">
         <AreaChart
           points={layered}
           seriesName="Total"
           formatValue={money}
           layers={[
-            { key: "web", name: "Web", color: "var(--series-1)" },
-            { key: "store", name: "Store", color: "var(--series-2)" },
+            { key: "web", name: "Site", color: "var(--series-1)" },
+            { key: "store", name: "Loja", color: "var(--series-2)" },
           ]}
         />
       </Card>
-      <Card title="With previous period">
+      <Card title="Com período anterior">
         <AreaChart
           points={single}
-          seriesName="This month"
+          seriesName="Este mês"
           formatValue={money}
-          comparison={{ name: "Last month", values: single.map((p) => Math.round(p.value * 0.88)) }}
+          comparison={{ name: "Mês passado", values: single.map((p) => Math.round(p.value * 0.88)) }}
         />
       </Card>
-      <Card title="Empty data">
-        <AreaChart points={[]} seriesName="Sales" />
+      <Card title="Sem dados">
+        <AreaChart points={[]} seriesName="Vendas" />
       </Card>
     </div>
   );

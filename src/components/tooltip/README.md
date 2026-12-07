@@ -1,32 +1,28 @@
 # Tooltip
 
-Three tooltips on a shared base, all in a portal on `<body>` (never clipped by a
-scrolling column or hidden behind a card):
+Três tooltips sobre uma base compartilhada, todos em um portal no `<body>` (nunca cortados por uma coluna
+com rolagem nem escondidos atrás de um card):
 
-- **Tooltip** - short text, rounded bubble with an arrow.
-- **RichTooltip** - icon + title + explanatory text, no arrow.
-- **AvatarTooltip** - a person's name (+ line) with a spring entrance that tilts
-  and sways with the mouse.
+- **Tooltip** - texto curto, balão arredondado com seta.
+- **RichTooltip** - ícone + título + texto explicativo, sem seta.
+- **AvatarTooltip** - o nome de uma pessoa (+ uma linha), com entrada de mola que inclina e balança com o mouse.
 
-Use these instead of the native `title` attribute.
+Use-os no lugar do atributo nativo `title`.
 
-## Files to copy
+## Arquivos a copiar
 
-- `tooltipStyles.ts` (always)
-- `TooltipBase.tsx` (for `Tooltip` and `RichTooltip`)
-- `Tooltip.tsx`, `RichTooltip.tsx`, `AvatarTooltip.tsx` (the ones you need)
+- `tooltipStyles.ts` (sempre)
+- `TooltipBase.tsx` (para `Tooltip` e `RichTooltip`)
+- `Tooltip.tsx`, `RichTooltip.tsx`, `AvatarTooltip.tsx` (os que você precisar)
 - `@/lib/utils` (`cn`)
-- Base tokens: the `--dica-*` variables and the `dica-entra` keyframes live in
-  `src/tokens/base.css` (they are the tooltip theme: radius, background, border,
-  shadow, filter, arrow clip) + Tailwind preset.
+- Tokens base: as variáveis `--dica-*` e o keyframe `dica-entra` ficam em `src/tokens/base.css` (são o tema do tooltip: raio, fundo, borda, sombra, filtro, recorte da seta) + preset do Tailwind.
 
-## Dependencies
+## Dependências
 
-`react`, `react-dom`, `@radix-ui/react-tooltip` (Tooltip, RichTooltip),
-`framer-motion` (AvatarTooltip), `lucide-react` (type of the `icon` prop),
-`clsx`, `tailwind-merge`.
+`react`, `react-dom`, `@radix-ui/react-tooltip` (Tooltip, RichTooltip), `framer-motion` (AvatarTooltip),
+`lucide-react` (tipo da prop `icon`), `clsx`, `tailwind-merge`.
 
-## Usage
+## Uso
 
 ```tsx
 import { Tooltip } from "@/components/tooltip/Tooltip";
@@ -34,73 +30,71 @@ import { RichTooltip } from "@/components/tooltip/RichTooltip";
 import { AvatarTooltip } from "@/components/tooltip/AvatarTooltip";
 import { Info } from "lucide-react";
 
-<Tooltip text="Download as PDF" side="bottom"><button>Export</button></Tooltip>
+<Tooltip text="Baixar em PDF" side="bottom"><button>Exportar</button></Tooltip>
 
-<RichTooltip icon={Info} title="Completion rate" description="Done tasks divided by all tasks.">
-  <button>Completion rate</button>
+<RichTooltip icon={Info} title="Taxa de conclusão" description="Tarefas concluídas divididas por todas as tarefas.">
+  <button>Taxa de conclusão</button>
 </RichTooltip>
 
-<AvatarTooltip name="Alex Kim" description="Online, available">
-  <img src="/alex.png" alt="Alex Kim" className="h-10 w-10 rounded-full" />
+<AvatarTooltip name="Ana Souza" description="Online, disponível">
+  <img src="/ana.png" alt="Ana Souza" className="h-10 w-10 rounded-full" />
 </AvatarTooltip>
 ```
 
-The trigger must be a single element that can hold a ref and receive events.
+O gatilho precisa ser um único elemento que aceite uma ref e receba eventos.
 
 ## Props
 
 **Tooltip**
 
-| Prop | Type | Default | Notes |
+| Prop | Tipo | Padrão | Observação |
 |---|---|---|---|
-| `text` | `ReactNode` | - | Empty (`""`, `null`, `undefined`) = no tooltip; the trigger renders alone. |
-| `side` | `"top" \| "right" \| "bottom" \| "left"` | `"top"` | Flips automatically near the screen edge. |
-| `children` | `ReactElement` | - | The trigger. |
+| `text` | `ReactNode` | - | Vazio (`""`, `null`, `undefined`) = sem tooltip; o gatilho é renderizado sozinho. |
+| `side` | `"top" \| "right" \| "bottom" \| "left"` | `"top"` | Troca de lado automaticamente perto da borda da tela. |
+| `children` | `ReactElement` | - | O gatilho. |
 
 **RichTooltip**
 
-| Prop | Type | Default | Notes |
+| Prop | Tipo | Padrão | Observação |
 |---|---|---|---|
-| `icon` | `LucideIcon` | - | Optional. |
+| `icon` | `LucideIcon` | - | Opcional. |
 | `title` / `description` | `string` | - | |
 | `side` | `TooltipSide` | `"top"` | |
-| `tapToToggle` | `boolean` | `false` | Phones: one tap opens, another closes (help icons). |
-| `children` | `ReactElement` | - | The trigger. |
+| `tapToToggle` | `boolean` | `false` | Celulares: um toque abre, outro fecha (ícones de ajuda). |
+| `children` | `ReactElement` | - | O gatilho. |
 
 **AvatarTooltip**
 
-| Prop | Type | Notes |
+| Prop | Tipo | Observação |
 |---|---|---|
 | `name` | `string` | |
-| `description` | `string` | Optional second line. |
-| `children` | `ReactElement` | The avatar; its wrapper is the trigger. |
+| `description` | `string` | Segunda linha opcional. |
+| `children` | `ReactElement` | O avatar; o wrapper dele é o gatilho. |
 
-**TooltipBase** (internal): `content`, `side`, `arrow`, `className`, `tapToToggle`, `children`.
+**TooltipBase** (interno): `content`, `side`, `arrow`, `className`, `tapToToggle`, `children`.
 
-**tooltipStyles.ts**: `TOOLTIP_DELAY_MS` (200), `LONG_PRESS_MS` (450),
-`TOOLTIP_MATERIAL`, `TOOLTIP_ARROW`. Restyle all tooltips through the `--dica-*`
-CSS variables, not these strings.
+**tooltipStyles.ts**: `TOOLTIP_DELAY_MS` (200), `LONG_PRESS_MS` (450), `TOOLTIP_MATERIAL`, `TOOLTIP_ARROW`. Reestilize todos os tooltips pelas variáveis CSS `--dica-*`, não por estas strings.
 
-## Keyboard and accessibility
+## Teclado e acessibilidade
 
-- Opens on hover and on keyboard focus; `Esc` closes (Radix).
-- Phones have no hover: long press (450 ms) opens; with `tapToToggle` a single tap toggles.
-- `AvatarTooltip` uses `role="tooltip"`, opens on focus too (give the avatar `tabIndex={0}` if it is not already focusable) and stops tilting under `prefers-reduced-motion`.
-- The entrance animation is disabled under `prefers-reduced-motion`.
+- Abre ao passar o mouse sobre o gatilho e ao receber foco pelo teclado; `Esc` fecha (Radix).
+- Celulares não têm hover: pressão longa (450 ms) abre; com `tapToToggle`, um toque alterna.
+- A largura máxima respeita o espaço disponível. O `AvatarTooltip` usa `role="tooltip"`, também abre com o foco (dê `tabIndex={0}` ao avatar se ele ainda não for focável), abre abaixo quando não cabe em cima e para de inclinar sob `prefers-reduced-motion`.
+- A animação de entrada é desligada sob `prefers-reduced-motion`.
 
-## Preview
+## Prévia
 
 ### Tooltip
 ![desktop](./media/tooltip-desktop.png)
-![mobile](./media/tooltip-mobile.png)
-![animation](./media/tooltip.gif)
+![celular](./media/tooltip-mobile.png)
+![animação](./media/tooltip.gif)
 
 ### RichTooltip
 ![desktop](./media/rich-tooltip-desktop.png)
-![mobile](./media/rich-tooltip-mobile.png)
-![animation](./media/rich-tooltip.gif)
+![celular](./media/rich-tooltip-mobile.png)
+![animação](./media/rich-tooltip.gif)
 
 ### AvatarTooltip
 ![desktop](./media/avatar-tooltip-desktop.png)
-![mobile](./media/avatar-tooltip-mobile.png)
-![animation](./media/avatar-tooltip.gif)
+![celular](./media/avatar-tooltip-mobile.png)
+![animação](./media/avatar-tooltip.gif)

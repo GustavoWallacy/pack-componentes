@@ -1,60 +1,60 @@
-# Tabs
+# Abas
 
-Underlined tabs (horizontal) or an icon rail in a glass card (vertical), with
-optional icons and count badges. Fully controlled and generic over the tab id.
+Abas sublinhadas (horizontal) ou um trilho de ícones dentro de um card de vidro (vertical), com ícones e
+badges de contagem opcionais. Totalmente controladas e genéricas sobre o id da aba.
 
-## When to use
+## Quando usar
 
-Switching between views of the same screen. Use the vertical rail for a
-compact desktop side switcher; on mobile use the horizontal strip.
+Alternar entre visões da mesma tela. Use o trilho vertical para um seletor lateral compacto no desktop;
+no celular use a faixa horizontal.
 
-## Files to copy
+## Arquivos a copiar
 
 - `Tabs.tsx`
-- `@/components/tooltip/Tooltip.tsx` (vertical rail tooltips; see the tooltip folder)
-- `src/theme/tailwind-preset.ts` and `src/tokens/base.css` (glass tokens `--glass-*` for the rail)
+- `@/components/tooltip/Tooltip.tsx` (tooltips do trilho vertical; veja a pasta tooltip)
+- `src/theme/tailwind-preset.ts` e `src/tokens/base.css` (tokens de vidro `--glass-*` para o trilho)
 
-## npm dependencies
+## Dependências npm
 
-`react`, `lucide-react`, `@radix-ui/react-tooltip` (through `Tooltip`).
+`react`, `lucide-react`, `@radix-ui/react-tooltip` (através do `Tooltip`).
 
-## Usage
+## Uso
 
 ```tsx
 import { List, BarChart3 } from "lucide-react";
 import { Tabs } from "@/components/tabs/Tabs";
 
 const options = [
-  { id: "overview", label: "Overview", icon: BarChart3 },
-  { id: "tasks", label: "Tasks", icon: List, count: "12" },
+  { id: "overview", label: "Visão geral", icon: BarChart3 },
+  { id: "tasks", label: "Tarefas", icon: List, count: "12" },
 ] as const;
 
-<Tabs label="Project view" options={[...options]} value={view} onChange={setView} />
-<Tabs label="Project view" orientation="vertical" options={[...options]} value={view} onChange={setView} />
+<Tabs label="Visão do projeto" options={[...options]} value={view} onChange={setView} />
+<Tabs label="Visão do projeto" orientation="vertical" options={[...options]} value={view} onChange={setView} />
 ```
 
 ## Props
 
-| Prop | Type | Default | Notes |
+| Prop | Tipo | Padrão | Observação |
 |---|---|---|---|
-| `options` | `{ id: T; label: string; icon?: LucideIcon; count?: string }[]` | | Required. |
-| `value` | `T` | | Required. |
-| `onChange` | `(value: T) => void` | | Required. |
-| `label` | `string` | | Required. Accessible name of the tab list. |
-| `size` | `"sm" \| "md" \| "lg"` | `"md"` | Horizontal only. |
-| `onHighlight` | `boolean` | | Inactive tabs use fg-1 when over a tinted banner. |
+| `options` | `{ id: T; label: string; icon?: LucideIcon; count?: string }[]` | | Obrigatória. |
+| `value` | `T` | | Obrigatória. |
+| `onChange` | `(value: T) => void` | | Obrigatória. |
+| `label` | `string` | | Obrigatória. Nome acessível da lista de abas. |
+| `size` | `"sm" \| "md" \| "lg"` | `"md"` | Só horizontal. |
+| `onHighlight` | `boolean` | | Abas inativas usam fg-1 quando sobre um banner tingido. |
 | `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` | |
-| `side` | `"left" \| "right"` | `"right"` | Vertical: side the rail sits on; tooltips open toward the content. |
+| `side` | `"left" \| "right"` | `"right"` | Vertical: lado em que o trilho fica; os tooltips abrem em direção ao conteúdo. |
 | `className` | `string` | | |
 
-## Keyboard and accessibility
+## Teclado e acessibilidade
 
-`role="tablist"` / `role="tab"` with `aria-selected`; roving `tabIndex`.
-Left/Right arrows move between tabs (Up/Down on the vertical rail) and wrap
-around; focus follows selection. On the rail the count becomes a dot and the
-label lives in the tooltip and `aria-label`.
+`role="tablist"` / `role="tab"` com `aria-selected`; `tabIndex` roving. As setas esquerda/direita movem
+entre as abas (cima/baixo no trilho vertical) e dão a volta; o foco acompanha a seleção. No trilho, a
+contagem vira um ponto e o rótulo fica no tooltip e no `aria-label`. Em telas estreitas, a faixa horizontal
+rola, e o anel de foco é interno à aba, para não ser cortado.
 
-## Preview
+## Prévia
 
 ![desktop](./media/tabs-desktop.png)
-![mobile](./media/tabs-mobile.png)
+![celular](./media/tabs-mobile.png)

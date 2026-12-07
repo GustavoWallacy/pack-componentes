@@ -4,21 +4,21 @@ import { DataTable, type DataTableColumn } from "@/components/tables/DataTable";
 type Order = { id: string; customer: string; city: string; items: number; total: number; note: string; flagged?: boolean };
 
 const orders: Order[] = [
-  { id: "A-1001", customer: "Alex Kim", city: "Lisbon", items: 3, total: 128.5, note: "Gift wrap requested" },
-  { id: "A-1002", customer: "Sam Rivera", city: "Austin", items: 1, total: 42, note: "Standard delivery" },
-  { id: "A-1003", customer: "Jordan Lee", city: "Osaka", items: 6, total: 311.9, note: "Address mismatch, check before shipping", flagged: true },
-  { id: "A-1004", customer: "Taylor Brooks", city: "Toronto", items: 2, total: 76.25, note: "Left at the front desk" },
-  { id: "A-1005", customer: "Morgan Diaz", city: "Berlin", items: 4, total: 189, note: "Express delivery" },
+  { id: "P-1001", customer: "Ana Souza", city: "Recife", items: 3, total: 128.5, note: "Embalagem para presente" },
+  { id: "P-1002", customer: "Bruno Lima", city: "Curitiba", items: 1, total: 42, note: "Entrega padrão" },
+  { id: "P-1003", customer: "Camila Ferreira", city: "Salvador", items: 6, total: 311.9, note: "Endereço divergente, conferir antes de enviar", flagged: true },
+  { id: "P-1004", customer: "Diego Martins", city: "Porto Alegre", items: 2, total: 76.25, note: "Deixado na portaria" },
+  { id: "P-1005", customer: "Elisa Rocha", city: "Belo Horizonte", items: 4, total: 189, note: "Entrega expressa" },
 ];
 
-const money = (v: number) => v.toLocaleString("en-US", { style: "currency", currency: "USD" });
+const money = (v: number) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 
 const columns: DataTableColumn<Order>[] = [
-  { key: "customer", label: "Customer", render: (o) => o.customer },
-  { key: "city", label: "City", render: (o) => o.city, hideOnMobile: true },
-  { key: "items", label: "Items", numeric: true, render: (o) => o.items, hideOnMobile: true },
+  { key: "customer", label: "Cliente", render: (o) => o.customer },
+  { key: "city", label: "Cidade", render: (o) => o.city, hideOnMobile: true },
+  { key: "items", label: "Itens", numeric: true, render: (o) => o.items, hideOnMobile: true },
   { key: "total", label: "Total", numeric: true, render: (o) => money(o.total) },
-  { key: "note", label: "Note", text: true, render: (o) => o.note, hideOnMobile: true },
+  { key: "note", label: "Observação", text: true, render: (o) => o.note, hideOnMobile: true },
 ];
 
 function Block({ title, children }: { title: string; children: React.ReactNode }) {
@@ -34,10 +34,10 @@ export default function DataTableDemo() {
   const [selected, setSelected] = useState<string[]>([]);
   return (
     <div className="flex flex-col gap-6">
-      <Block title="Default (cards on mobile)">
+      <Block title="Padrão (vira cards no celular)">
         <DataTable columns={columns} rows={orders} rowKey={(o) => o.id} />
       </Block>
-      <Block title="Clickable rows, selection and attention row">
+      <Block title="Linhas clicáveis, seleção e linha de atenção">
         <DataTable
           columns={columns}
           rows={orders}
@@ -49,10 +49,10 @@ export default function DataTableDemo() {
           }
         />
       </Block>
-      <Block title='Compact rows on mobile (mobile="row") with max height'>
+      <Block title='Linhas compactas no celular (mobile="row") com altura máxima'>
         <DataTable columns={columns} rows={orders} rowKey={(o) => o.id} mobile="row" maxHeight="max-h-40" />
       </Block>
-      <Block title="Empty">
+      <Block title="Vazia">
         <DataTable columns={columns} rows={[]} rowKey={(o: Order) => o.id} />
       </Block>
     </div>

@@ -26,7 +26,7 @@ export type EditableCardProps = {
 // (keyframes `treme` / `treme-leve` from base.css), gets a dashed outline and a
 // pencil badge in the corner, and a click opens its options (the content
 // inside gets no click). The active one (panel open) stops shaking.
-export function EditableCard({ editing, label, onEdit, wide, index = 0, active, editLabel = "Edit", children }: EditableCardProps) {
+export function EditableCard({ editing, label, onEdit, wide, index = 0, active, editLabel = "Editar", children }: EditableCardProps) {
   if (!editing) return <>{children}</>;
   return (
     <div

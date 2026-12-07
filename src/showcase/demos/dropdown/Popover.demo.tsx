@@ -11,22 +11,22 @@ export default function PopoverDemo() {
         open={left}
         onClose={() => setLeft(false)}
         align="left"
-        trigger={<span data-capture-trigger className="contents"><Button variant="secondary" onClick={() => setLeft(!left)}>Align left</Button></span>}
+        trigger={<span data-capture-trigger className="contents"><Button variant="secondary" onClick={() => setLeft(!left)}>Alinhar à esquerda</Button></span>}
       >
         <div className="w-60 p-3 text-sm text-fg-1">
-          <p className="font-medium">Quick note</p>
-          <p className="helper mt-1">Closes on outside click or Esc.</p>
+          <p className="font-medium">Nota rápida</p>
+          <p className="helper mt-1">Fecha ao clicar fora ou com Esc.</p>
         </div>
       </Popover>
       <Popover
         open={right}
         onClose={() => setRight(false)}
         align="right"
-        trigger={<Button variant="secondary" onClick={() => setRight(!right)}>Align right</Button>}
+        trigger={<Button variant="secondary" onClick={() => setRight(!right)}>Alinhar à direita</Button>}
       >
         <div className="w-60 p-3 text-sm text-fg-1">
-          <p className="font-medium">Flips when needed</p>
-          <p className="helper mt-1">Near the edge it flips once to the other side.</p>
+          <p className="font-medium">Inverte quando precisa</p>
+          <p className="helper mt-1">Perto da borda, ele inverte uma vez para o outro lado.</p>
         </div>
       </Popover>
     </div>

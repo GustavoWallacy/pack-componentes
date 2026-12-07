@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { X } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -48,7 +48,7 @@ export function Drawer({
   width = "medium",
   footer,
   closeOnBackdropClick = true,
-  closeLabel = "Close",
+  closeLabel = "Fechar",
   children,
 }: DrawerProps) {
   const panel = useRef<HTMLElement>(null);
@@ -56,11 +56,16 @@ export function Drawer({
   const close = useRef(onClose);
   close.current = onClose;
 
+  // Read during render: a child with `autoFocus` takes focus before effects run.
+  const [opener] = useState(() => document.activeElement as HTMLElement | null);
+  const mounted = useRef(false);
+
   useEffect(() => {
-    const opener = document.activeElement as HTMLElement | null;
+    mounted.current = true;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    panel.current?.focus();
+    // Do not steal focus from a child that already took it (autoFocus).
+    if (!panel.current?.contains(document.activeElement)) panel.current?.focus();
     // Only acts if this is the last modal dialog on the page: with a Modal on
     // top, Esc and Tab belong to it.
     const isOnTop = () => {
@@ -95,7 +100,10 @@ export function Drawer({
     return () => {
       document.removeEventListener("keydown", onKey, true);
       document.body.style.overflow = previousOverflow;
-      opener?.focus?.();
+      mounted.current = false;
+      // Deferred: React StrictMode runs cleanup + setup back to back in dev, and the
+      // focus must not leave an `autoFocus` child in between.
+      setTimeout(() => !mounted.current && opener?.focus?.());
     };
   }, []);
 

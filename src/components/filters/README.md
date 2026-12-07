@@ -1,28 +1,29 @@
 # FilterBar
 
-One list of filters, two presentations. The page passes the list once; on desktop
-it becomes a row of buttons with floating popovers (date range, single/multi
-select, on/off toggle, reset), and on phones (< 950px) a single "Filters" button
-with a badge of active filters that opens a bottom sheet with the same entries.
-Adding a filter means adding one item to the list.
+Uma lista de filtros, duas apresentações. A página passa a lista uma vez; no desktop ela vira uma linha de
+botões com popovers flutuantes (período, seleção única/múltipla, liga/desliga, limpar), e no celular
+(< 950px) um único botão "Filtros" com um badge dos filtros ativos, que abre uma folha inferior com as
+mesmas entradas. Adicionar um filtro é adicionar um item à lista.
 
-## Files to copy
+No celular, a folha trava a rolagem do fundo, prende o foco dentro dela e desliza ao abrir e fechar.
+
+## Arquivos a copiar
 
 - `FilterBar.tsx`
-- From other folders of the pack (keep the same paths, or edit the imports):
-  - `date-time/DateRangePicker.tsx` (`DateRangePicker`, `DateRangePanel`) and `date-time/dateRange.ts` (+ what they import)
-  - `dropdown/FilterSelect.tsx` (`FilterSelect`, `FilterSelectPanel`, `Selection`), `dropdown/filterList.ts` and what they import (`Popover`, `dropdownAnimation.ts`)
+- De outras pastas do pacote (mantenha os mesmos caminhos, ou ajuste os imports):
+  - `date-time/DateRangePicker.tsx` (`DateRangePicker`, `DateRangePanel`) e `date-time/dateRange.ts` (+ o que eles importam)
+  - `dropdown/FilterSelect.tsx` (`FilterSelect`, `FilterSelectPanel`, `Selection`), `dropdown/filterList.ts` e o que eles importam (`Popover`, `dropdownAnimation.ts`)
   - `switch/Switch.tsx`
   - `tooltip/Tooltip.tsx` (+ `TooltipBase.tsx`, `tooltipStyles.ts`)
 - `@/lib/utils` (`cn`)
-- Base tokens + Tailwind preset
+- Tokens base + preset do Tailwind
 
-## Dependencies
+## Dependências
 
-`react`, `react-dom`, `lucide-react`, `clsx`, `tailwind-merge`, plus the npm deps of the
-files above (`date-fns`, `framer-motion`, `@radix-ui/react-tooltip`).
+`react`, `react-dom`, `lucide-react`, `clsx`, `tailwind-merge`, mais as dependências npm dos arquivos
+acima (`date-fns`, `framer-motion`, `@radix-ui/react-tooltip`).
 
-## Usage
+## Uso
 
 ```tsx
 import { FilterBar, type FilterBarItem } from "@/components/filters/FilterBar";
@@ -31,8 +32,8 @@ const filters: FilterBarItem[] = [
   { type: "dateRange", id: "range", value: range, onChange: setRange,
     presets, defaultValue: DEFAULT_RANGE, today: "2026-12-05" },
   { type: "list", id: "status", label: "Status", options, value: status, onChange: setStatus },
-  { type: "list", id: "projects", label: "Projects", options, multiple: true, value: projects, onChange: setProjects },
-  { type: "toggle", id: "mine", label: "Only mine", value: mine, onChange: setMine, tooltip: "Show only my items" },
+  { type: "list", id: "projects", label: "Projetos", options, multiple: true, value: projects, onChange: setProjects },
+  { type: "toggle", id: "mine", label: "Só os meus", value: mine, onChange: setMine, tooltip: "Mostrar só os meus itens" },
 ];
 
 <FilterBar filters={filters} onReset={resetAll} />
@@ -40,31 +41,31 @@ const filters: FilterBarItem[] = [
 
 ## Props
 
-| Prop | Type | Notes |
+| Prop | Tipo | Observação |
 |---|---|---|
-| `filters` | `FilterBarItem[]` | The single list of filters. |
-| `onReset` | `() => void` | Puts everything back to the page default. |
-| `labels` | `Partial<FilterBarLabels>` | Override visible texts / aria-labels (`filters`, `dateRange`, `reset`, `resetTooltip`, `close`, `closeFilters`, `showResults`, `all`, `chosen(n)`). Defaults are English. |
+| `filters` | `FilterBarItem[]` | A lista única de filtros. |
+| `onReset` | `() => void` | Volta tudo ao padrão da página. |
+| `labels` | `Partial<FilterBarLabels>` | Substitui textos visíveis e aria-labels (`filters`, `dateRange`, `reset`, `resetTooltip`, `close`, `closeFilters`, `showResults`, `all`, `chosen(n)`). Padrões em pt-BR: "Filtros", "Período", "Limpar", "Fechar", "Fechar filtros", "Mostrar resultados", "Todos". |
 
-**Filter items** (discriminated by `type`):
+**Itens de filtro** (discriminados por `type`):
 
-| `type` | Fields |
+| `type` | Campos |
 |---|---|
-| `"dateRange"` | `id`, `value`, `onChange`, `presets`, `defaultValue` (a value equal to it counts as inactive), `today` (yyyy-MM-dd). |
-| `"list"` | `id`, `icon?`, `width?` (`"w-56" \| "w-64" \| "w-72"`), plus a `Selection` from `FilterSelect`: `label`, `options`, and either `multiple: true` + `value: string[]` or a single `value: string \| null`. |
+| `"dateRange"` | `id`, `value`, `onChange`, `presets`, `defaultValue` (um valor igual a ele conta como inativo), `today` (ISO `yyyy-MM-dd`). |
+| `"list"` | `id`, `icon?`, `width?` (`"w-56" \| "w-64" \| "w-72"`), mais um `Selection` do `FilterSelect`: `label`, `options`, e `multiple: true` + `value: string[]` ou um `value: string \| null` único. |
 | `"toggle"` | `id`, `label`, `icon?`, `value`, `onChange`, `tooltip?`. |
 
-Active count (badge on phones): a date range different from `defaultValue`, each
-`toggle` that is on, and each list with something chosen.
+Contagem de ativos (badge no celular): um intervalo de datas diferente de `defaultValue`, cada `toggle`
+ligado e cada lista com algo escolhido.
 
-## Keyboard and accessibility
+## Teclado e acessibilidade
 
-- Buttons are real `<button>`s with focus rings; the toggle uses `aria-pressed`.
-- The phone sheet is `role="dialog"` + `aria-modal`, closes with `Esc` or the backdrop.
-- Sections of the sheet are disclosure buttons (`aria-expanded`), one open at a time.
-- Below 1366px the desktop buttons hide their text and keep the icon (with `aria-label`).
+- Os botões são `<button>` reais com anéis de foco; o toggle usa `aria-pressed`.
+- A folha do celular é `role="dialog"` + `aria-modal`, fecha com `Esc` ou clique no fundo.
+- As seções da folha são botões de disclosure (`aria-expanded`), uma aberta por vez.
+- Abaixo de 1366px, os botões do desktop escondem o texto e mantêm o ícone (com `aria-label`).
 
-## Preview
+## Prévia
 
 ![desktop](./media/filter-bar-desktop.png)
-![mobile](./media/filter-bar-mobile.png)
+![celular](./media/filter-bar-mobile.png)

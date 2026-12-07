@@ -28,7 +28,7 @@ export type StatsTableProps = {
   clearLabel?: string;
 };
 
-const defaultFormat = (v: number) => v.toLocaleString("en-US");
+const defaultFormat = (v: number) => v.toLocaleString("pt-BR");
 
 function Section({ section, onSelect, fmt, totalLabel }: { section: StatsTableSection; onSelect: StatsTableProps["onSelect"]; fmt: (v: number) => string; totalLabel: string }) {
   return (
@@ -73,7 +73,7 @@ function Section({ section, onSelect, fmt, totalLabel }: { section: StatsTableSe
 // other (the consumer recomputes it). Clicking again clears.
 export function StatsTable({
   sections, onSelect, formatValue = defaultFormat, totalLabel = "Total",
-  filterNotice = "Filtering by the highlighted rows.", clearLabel = "Clear",
+  filterNotice = "Filtrando pelas linhas destacadas.", clearLabel = "Limpar",
 }: StatsTableProps) {
   const filter = sections.find((s) => s.selected !== null);
   return (

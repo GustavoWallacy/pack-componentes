@@ -29,13 +29,13 @@ const initials = (name: string) =>
 
 // Top performer card: Card + circular photo with a colored ring + rank badge.
 // Everything in one SVG (photo clipped to the circle) with no inline CSS.
-export function HighlightCard({ title, person, empty = "No results in this period." }: HighlightCardProps) {
+export function HighlightCard({ title, person, empty = "Sem resultados neste período." }: HighlightCardProps) {
   const clipId = `highlight-${useId().replace(/:/g, "")}`;
 
   if (!person) {
     return (
-      <Card title={title}>
-        <p className="helper py-6 text-center">{empty}</p>
+      <Card title={title} className="items-center">
+        <p className="helper w-full py-6 text-center">{empty}</p>
       </Card>
     );
   }

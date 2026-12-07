@@ -2,6 +2,7 @@ import { Tag } from "lucide-react";
 import { Pill, type PillTone } from "@/components/badges/Pill";
 
 const tones: PillTone[] = ["up", "info", "warn", "down", "neutral"];
+const NAMES: Record<PillTone, string> = { up: "Concluído", info: "Em andamento", warn: "Atenção", down: "Atrasado", neutral: "Neutro" };
 
 export default function PillDemo() {
   return (
@@ -9,25 +10,25 @@ export default function PillDemo() {
       <section className="flex flex-wrap items-center gap-2">
         {tones.map((t) => (
           <Pill key={t} tone={t} dot>
-            {t}
+            {NAMES[t]}
           </Pill>
         ))}
       </section>
       <section className="flex flex-wrap items-center gap-2">
-        <Pill tone="up">No dot</Pill>
+        <Pill tone="up">Sem ponto</Pill>
         <Pill tone="info" dot="#8b5cf6">
-          Data color
+          Cor de dado
         </Pill>
         <Pill tone="neutral" dot icon={Tag}>
-          With icon
+          Com ícone
         </Pill>
-        <Pill tone="warn" dot hint="Due in two days">
-          Hover me
+        <Pill tone="warn" dot hint="Vence em dois dias">
+          Passe o mouse
         </Pill>
       </section>
       <section className="w-40">
         <Pill tone="info" dot shrinks>
-          A very long label that shrinks with an ellipsis
+          Um rótulo bem longo que encolhe com reticências
         </Pill>
       </section>
     </div>

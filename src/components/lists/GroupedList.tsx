@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Check, Info, Minus, Plus, type LucideIcon } from "lucide-react";
 import { RichTooltip } from "@/components/tooltip/RichTooltip";
 
@@ -45,11 +45,19 @@ export type GroupedListProps = {
 // option disappears. Each option may have an "i" icon (rich tooltip with the
 // explanation) and, when selected, a setting right below it.
 export function GroupedList({
-  title, groups: all, options, selected, onChange, multiple, minimum = 1, selectedExtra, explanationLabel = "What is",
+  title, groups: all, options, selected, onChange, multiple, minimum = 1, selectedExtra, explanationLabel = "O que é",
 }: GroupedListProps) {
   const groups = all.filter((g) => options.some((o) => o.group === g.id));
   const initial = options.find((o) => selected.includes(o.id))?.group ?? groups[0]?.id ?? null;
   const [open, setOpen] = useState<string | null>(initial);
+  // Below 950px there is no room beside the option: the explanation opens above it.
+  const [narrow, setNarrow] = useState(() => typeof window !== "undefined" && window.matchMedia("(max-width: 949px)").matches);
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 949px)");
+    const onChange = () => setNarrow(mq.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
 
   const toggle = (id: string) => {
     if (!multiple) return onChange([id]);
@@ -116,7 +124,7 @@ export function GroupedList({
                           </button>
                           {/* What the option is: rich tooltip; on mobile a tap opens it (40px target). */}
                           {o.explanation && (
-                            <RichTooltip icon={Info} title={o.label} description={o.explanation} side="left" tapToToggle>
+                            <RichTooltip icon={Info} title={o.label} description={o.explanation} side={narrow ? "top" : "left"} tapToToggle>
                               <button
                                 type="button"
                                 aria-label={`${explanationLabel} ${o.label}`}

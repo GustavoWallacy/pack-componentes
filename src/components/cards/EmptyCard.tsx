@@ -7,7 +7,7 @@ export type EmptyCardProps = {
 };
 
 /** Card the user chose that has no data in the period; the message asks for another choice. */
-export function EmptyCard({ title, message = "No data for this period. Pick another card." }: EmptyCardProps) {
+export function EmptyCard({ title, message = "Sem dados para este período. Escolha outro card." }: EmptyCardProps) {
   return (
     <Card title={title}>
       <p className="text-sm text-fg-3">{message}</p>

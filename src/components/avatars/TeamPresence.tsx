@@ -39,7 +39,7 @@ export type TeamPresenceProps = {
 const SPRING = { type: "spring", stiffness: 220, damping: 24 } as const;
 const GROUP_SPRING = { type: "spring", stiffness: 160, damping: 22 } as const;
 
-const DEFAULT_LABELS = { online: "Online", offline: "Offline", you: "you", busy: "busy", onlineIn: "online in" };
+const DEFAULT_LABELS = { online: "Online", offline: "Offline", you: "você", busy: "ocupado", onlineIn: "online em" };
 type Labels = typeof DEFAULT_LABELS;
 
 function initials(name: string) {

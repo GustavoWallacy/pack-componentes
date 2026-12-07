@@ -1,66 +1,62 @@
 # Glass
 
-Liquid-glass material: a translucent fill with light edges that also
-**distorts what is behind it** (SVG fractal-noise displacement used as a
-`backdrop-filter`). Ships as an SVG filter component, a class-string helper and
-a small CSS token file with optional tint themes.
+Material liquid-glass: um preenchimento translúcido com bordas de luz que também **distorce o que está
+atrás dele** (ruído fractal SVG usado como `backdrop-filter`). Vem como um componente de filtro SVG, um
+auxiliar de strings de classe e um pequeno arquivo de tokens CSS com temas de tom opcionais.
 
-> The distortion only renders in Chromium browsers (Chrome, Edge). Elsewhere
-> you still get the translucent veil and the light edges.
+> A distorção só aparece em navegadores Chromium (Chrome, Edge). Nos demais, você ainda tem o véu
+> translúcido e as bordas de luz.
 
-## Files to copy
+## Arquivos a copiar
 
 - `LiquidGlassFilter.tsx`
 - `liquidGlassStyles.ts`
-- `glass-themes.css` (import it after `src/tokens/base.css`)
+- `glass-themes.css` (importe depois de `src/tokens/base.css`)
 
-## Dependencies
+## Dependências
 
-None beyond React and Tailwind. Needs the pack's base tokens
-(`src/tokens/base.css`: `--surface-2`, `--glass-*`, `--accent-color`) and the
-Tailwind preset.
+Nada além de React e Tailwind. Precisa dos tokens base do pacote (`src/tokens/base.css`: `--surface-2`,
+`--glass-*`, `--accent-color`) e do preset do Tailwind.
 
-## Usage
+## Uso
 
 ```tsx
 import { LiquidGlassFilter } from "@/components/glass/LiquidGlassFilter";
 import { LIQUID_GLASS_MATERIAL } from "@/components/glass/liquidGlassStyles";
 import "@/components/glass/glass-themes.css";
 
-export function Example() {
+export function Exemplo() {
   return (
     <>
-      <LiquidGlassFilter /> {/* mount once per page */}
+      <LiquidGlassFilter /> {/* monte uma vez por página */}
       <button className={`${LIQUID_GLASS_MATERIAL} rounded-full px-6 py-3 text-fg-1`}>
-        Liquid glass
+        Vidro líquido
       </button>
     </>
   );
 }
 ```
 
-The material has no radius or padding of its own, and no border line (the
-light edges are inset shadows). Put it over something colorful (image or
-gradient) to see the distortion.
+O material não tem raio nem padding próprios, e nenhuma linha de borda (as bordas de luz são sombras
+internas). Coloque-o sobre algo colorido (imagem ou gradiente) para ver a distorção.
 
-Optional tint themes: add `glass-theme-slate` or `glass-theme-indigo` to an
-element (or `<html>`); combine with `.dark` for the dark variant.
+Temas de tom opcionais: adicione `glass-theme-slate` ou `glass-theme-indigo` a um elemento (ou ao
+`<html>`); combine com `.dark` para a variante escura.
 
 ## API
 
-| Export | Kind | Notes |
+| Export | Tipo | Observação |
 |---|---|---|
-| `LiquidGlassFilter` | component | No props. Renders a hidden `<svg>` holding `filter#liquid-glass`. Mount once. |
-| `LIQUID_GLASS_MATERIAL` | string constant | Tailwind class string using `--liquid-glass-bg`, `--liquid-glass-filter`, `--liquid-glass-shadow`. |
+| `LiquidGlassFilter` | componente | Sem props. Renderiza um `<svg>` oculto com o `filter#liquid-glass`. Monte uma vez. |
+| `LIQUID_GLASS_MATERIAL` | constante de string | String de classes do Tailwind usando `--liquid-glass-bg`, `--liquid-glass-filter`, `--liquid-glass-shadow`. |
 
-CSS variables (override per theme): `--liquid-glass-bg`,
-`--liquid-glass-filter`, `--liquid-glass-shadow`.
+Variáveis CSS (sobrescreva por tema): `--liquid-glass-bg`, `--liquid-glass-filter`, `--liquid-glass-shadow`.
 
-## Accessibility
+## Acessibilidade
 
-The filter `<svg>` is `aria-hidden` and not focusable. Keep text on glass at
-4.5:1 contrast against the busiest background it can sit on.
+O `<svg>` do filtro é `aria-hidden` e não recebe foco. Mantenha o texto sobre o vidro com contraste de
+4,5:1 contra o fundo mais carregado em que ele possa ficar.
 
-## Preview
+## Prévia
 
 ![desktop](./media/liquid-glass-filter-desktop.png)

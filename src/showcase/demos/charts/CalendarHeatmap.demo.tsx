@@ -20,18 +20,18 @@ export default function CalendarHeatmapDemo() {
   const days = makeDays();
   return (
     <div className="flex flex-col gap-4">
-      <Card title="Tasks completed per day" className="min-h-[360px]">
+      <Card title="Tarefas concluídas por dia" className="min-h-[360px]">
         <CalendarHeatmap
           days={days}
           until={until}
           count={count}
-          unit={["task", "tasks"]}
-          label="Tasks completed per day"
-          extras={[{ label: "Created", value: "96" }]}
+          unit={["tarefa", "tarefas"]}
+          label="Tarefas concluídas por dia"
+          extras={[{ label: "Criadas", value: "96" }]}
         />
       </Card>
-      <Card title="Empty history">
-        <CalendarHeatmap days={[]} until={until} count={90} unit={["task", "tasks"]} label="Tasks completed per day" />
+      <Card title="Histórico vazio">
+        <CalendarHeatmap days={[]} until={until} count={90} unit={["tarefa", "tarefas"]} label="Tarefas concluídas por dia" />
       </Card>
     </div>
   );

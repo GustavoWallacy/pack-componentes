@@ -25,5 +25,5 @@ export function FilterChip({ label, value, onRemove }: FilterChipProps) {
       <X className="h-3 w-3 shrink-0 opacity-70" strokeWidth={1.8} />
     </button>
   );
-  return <Tooltip text={`Remove ${label}: ${value}`}>{chip}</Tooltip>;
+  return <Tooltip text={`Remover ${label}: ${value}`}>{chip}</Tooltip>;
 }

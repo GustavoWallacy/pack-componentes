@@ -39,7 +39,7 @@ export type DataTableProps<T> = {
 // others become label/value pairs, so the column list is written only once.
 // Scrolling never shows a scrollbar: it scrolls with wheel, touch and keyboard.
 export function DataTable<T>({
-  columns, rows, rowKey, empty = "No data for this period.", onRowClick, selected = [], attention, maxHeight = "", mobile = "card",
+  columns, rows, rowKey, empty = "Sem dados para este período.", onRowClick, selected = [], attention, maxHeight = "", mobile = "card",
 }: DataTableProps<T>) {
   const asRow = mobile === "row";
   if (rows.length === 0) return <p className="helper py-4 text-center">{empty}</p>;
@@ -77,9 +77,20 @@ export function DataTable<T>({
               <tr
                 key={rowKey(r)}
                 onClick={onRowClick ? (e) => onRowClick(r, e) : undefined}
+                // Keyboard: Tab reaches the row, Enter/Space does what a click does.
+                tabIndex={onRowClick ? 0 : undefined}
+                onKeyDown={
+                  onRowClick
+                    ? (e) => {
+                        if (e.target !== e.currentTarget || (e.key !== "Enter" && e.key !== " ")) return;
+                        e.preventDefault();
+                        e.currentTarget.click();
+                      }
+                    : undefined
+                }
                 aria-selected={onRowClick ? selected.includes(rowKey(r)) : undefined}
                 data-filter-cross={onRowClick ? "" : undefined}
-                className={`h-linha border-b border-[color:var(--line-0)] transition-opacity duration-120 last:border-b-0 hover:bg-acento-soft ${asRow ? "max-[949px]:h-10" : ""} ${onRowClick ? "cursor-pointer" : ""} ${state(r)}`}
+                className={`h-linha border-b border-[color:var(--line-0)] transition-opacity duration-120 last:border-b-0 hover:bg-acento-soft ${asRow ? "max-[949px]:h-10" : ""} ${onRowClick ? "cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[color:var(--accent-color)]" : ""} ${state(r)}`}
               >
                 {columns.map((c) => (
                   <td
@@ -100,7 +111,7 @@ export function DataTable<T>({
           const content = (
             <>
               <span className="truncate text-sm font-medium text-fg-1">{first.render(r)}</span>
-              <dl className="grid grid-cols-2 gap-x-3 gap-y-1">
+              <dl className="grid grid-cols-2 gap-x-6 gap-y-1">
                 {rest.map((c) => (
                   <div
                     key={c.key}

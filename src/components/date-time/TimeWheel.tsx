@@ -22,8 +22,8 @@ const ALL: TimeGrid = { hours: Array.from({ length: 24 }, (_, i) => i), minutes:
 const optionsOf = (ns: readonly number[]) => [...ns].sort((a, b) => a - b).map((n) => ({ value: two(n), label: two(n) }));
 function columnsOf(grid: TimeGrid): Column[] {
   return [
-    { id: "h", label: "Hour", options: optionsOf(grid.hours), wraps: grid.hours.length === 24 },
-    { id: "m", label: "Minute", options: optionsOf(grid.minutes), wraps: grid.minutes.length === 60 },
+    { id: "h", label: "Hora", options: optionsOf(grid.hours), wraps: grid.hours.length === 24 },
+    { id: "m", label: "Minuto", options: optionsOf(grid.minutes), wraps: grid.minutes.length === 60 },
   ];
 }
 
@@ -56,7 +56,7 @@ export type TimeWheelProps = {
   label?: string;
 };
 
-export function TimeWheel({ value, onChange, grid = ALL, label = "Time" }: TimeWheelProps) {
+export function TimeWheel({ value, onChange, grid = ALL, label = "Horário" }: TimeWheelProps) {
   const columns = columnsOf(grid);
   // Value outside the grid: the wheel shows the nearest allowed time.
   const onGrid = (value && snapToGrid(value, grid)) ?? `${columns[0].options[0].value}:${columns[1].options[0].value}`;

@@ -1,67 +1,64 @@
 # Drawer
 
-Modal side panel with the same glass look as `Modal`: a 12px gap from the screen
-edge, fixed header and footer, body that scrolls inside. On phones it is a bottom
-sheet.
+Painel lateral modal com o mesmo visual de vidro do `Modal`: 12px de folga da borda da tela, cabeçalho e
+rodapé fixos, corpo que rola por dentro. Em celulares vira uma folha que sobe de baixo.
 
-**When to use:** inspect a record next to a board or table and decide on it
-without leaving the page.
+**Quando usar:** inspecionar um registro ao lado de um quadro ou tabela e decidir sobre ele sem sair da página.
 
-## Files to copy
+## Arquivos a copiar
 
 - `Drawer.tsx`
-- `../modal/modalScroll.ts` (copy it to `src/components/modal/`)
+- `../modal/modalScroll.ts` (copie para `src/components/modal/`)
 - `@/lib/utils` (`cn`)
-- Base tokens (`src/tokens/base.css`) + Tailwind preset
+- Tokens base (`src/tokens/base.css`) + preset do Tailwind
 
-## Dependencies
+## Dependências
 
 `react`, `react-dom`, `lucide-react`, `clsx`, `tailwind-merge`.
 
-## Usage
+## Uso
 
 ```tsx
 import { Drawer } from "@/components/drawer/Drawer";
 
 {open && (
   <Drawer
-    title="Task details"
-    subtitle="Website redesign"
+    title="Detalhes da tarefa"
+    subtitle="Redesenho do site"
     width="wide"
     onClose={() => setOpen(false)}
-    footer={<button onClick={() => setOpen(false)}>Done</button>}
+    footer={<button onClick={() => setOpen(false)}>Concluir</button>}
   >
-    ...content...
+    ...conteúdo...
   </Drawer>
 )}
 ```
 
-A `Modal` opened on top of a `Drawer` (for example a confirmation) needs no
-extra wiring: the drawer sits below it (z-44 vs z-45) and only reacts to `Esc` /
-`Tab` when it is the topmost modal dialog.
+Um `Modal` aberto sobre um `Drawer` (por exemplo, uma confirmação) não precisa de fiação extra: a gaveta
+fica abaixo dele (z-44 contra z-45) e só reage a `Esc` / `Tab` quando é o diálogo modal do topo.
 
 ## Props
 
-| Prop | Type | Default | Notes |
+| Prop | Tipo | Padrão | Observação |
 |---|---|---|---|
-| `title` | `string` | - | Also the `aria-label` of the dialog. |
-| `subtitle` | `ReactNode` | - | Line under the title. |
+| `title` | `string` | - | Também é o `aria-label` do diálogo. |
+| `subtitle` | `ReactNode` | - | Linha abaixo do título. |
 | `onClose` | `() => void` | - | |
-| `width` | `"medium" \| "wide"` | `"medium"` | ~420px / ~560px; full width on phones. |
-| `footer` | `ReactNode` | - | Fixed actions; without it there is no footer. |
-| `closeOnBackdropClick` | `boolean` | `true` | Pass `false` during a sensitive action. |
-| `closeLabel` | `string` | `"Close"` | `aria-label` of the close button. |
-| `children` | `ReactNode` | - | Scrolling body. |
+| `width` | `"medium" \| "wide"` | `"medium"` | ~420px / ~560px; largura total no celular. |
+| `footer` | `ReactNode` | - | Ações fixas; sem ele não há rodapé. |
+| `closeOnBackdropClick` | `boolean` | `true` | Passe `false` durante uma ação sensível. |
+| `closeLabel` | `string` | `"Fechar"` | `aria-label` do botão fechar. |
+| `children` | `ReactNode` | - | Corpo que rola. |
 
-## Keyboard and accessibility
+## Teclado e acessibilidade
 
-- `role="dialog"`, `aria-modal="true"`, `aria-label` = title.
-- Focus enters the panel, is trapped, and returns to the opener on close.
-- `Esc` closes (unless a popover inside is open, or another modal is on top).
-- Page scroll is locked while open.
+- `role="dialog"`, `aria-modal="true"`, `aria-label` = título.
+- O foco entra no painel, fica preso e volta ao elemento que abriu ao fechar.
+- `Esc` fecha (a não ser que um popover interno esteja aberto, ou que outro modal esteja no topo).
+- A rolagem da página fica travada enquanto aberto.
 
-## Preview
+## Prévia
 
 ![desktop](./media/drawer-desktop.png)
-![mobile](./media/drawer-mobile.png)
-![animation](./media/drawer.gif)
+![celular](./media/drawer-mobile.png)
+![animação](./media/drawer.gif)

@@ -11,7 +11,7 @@ export interface UserMenuProps {
   onSignOut: () => void;
   /** Text of the sign-out item. */
   signOutLabel?: string;
-  /** Accessible name of the avatar button (default: "Account menu for <name>"). */
+  /** Accessible name of the avatar button (default: "Menu da conta de <name>"). */
   accountLabel?: string;
 }
 
@@ -25,7 +25,7 @@ function initials(name: string) {
 // Signed-in user at the right corner of the Topbar: avatar (+ name and role on
 // desktop) that opens a menu with the identity and the sign-out action, using
 // the pack's standard dropdown animation (dropdownAnimation.ts).
-export function UserMenu({ name, role, email, onSignOut, signOutLabel = "Sign out", accountLabel }: UserMenuProps) {
+export function UserMenu({ name, role, email, onSignOut, signOutLabel = "Sair", accountLabel }: UserMenuProps) {
   const [open, setOpen] = useState(false);
   const { box, option } = useDropdownAnimation();
 
@@ -42,7 +42,7 @@ export function UserMenu({ name, role, email, onSignOut, signOutLabel = "Sign ou
         type="button"
         aria-haspopup="menu"
         aria-expanded={open}
-        aria-label={accountLabel ?? `Account menu for ${name}`}
+        aria-label={accountLabel ?? `Menu da conta de ${name}`}
         onClick={() => setOpen((o) => !o)}
         className="flex items-center gap-2 rounded py-1 pl-1 pr-2 transition-colors duration-120 ease-ds hover:bg-[color:var(--line-1)] focus-visible:shadow-focus focus-visible:outline-none max-[949px]:p-1"
       >

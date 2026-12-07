@@ -8,7 +8,7 @@ export default function SidebarDemo() {
 
   return (
     <div className="flex flex-col gap-2">
-      <p className="helper">Left: desktop rail (hover to open). Right: phone drawer mode (onClose present).</p>
+      <p className="helper">Esquerda: barra lateral do desktop (passe o mouse para abrir). Direita: modo gaveta do celular (com onClose).</p>
       <div className="relative flex h-[460px] gap-8 overflow-hidden rounded-lg border border-[color:var(--line-1)] [transform:translateZ(0)]">
         <Background />
         <div className="w-14 shrink-0">
@@ -19,7 +19,7 @@ export default function SidebarDemo() {
             onSelect={setActive}
             version="v1.0.0"
             brandTitle="Acme"
-            brandSubtitle="Workspace"
+            brandSubtitle="Espaço de trabalho"
             className="absolute inset-y-0 left-0 z-10"
           />
         </div>
@@ -31,7 +31,7 @@ export default function SidebarDemo() {
             onSelect={setActive}
             onClose={() => {}}
             brandTitle="Acme"
-            brandSubtitle="Workspace"
+            brandSubtitle="Espaço de trabalho"
           />
         </div>
       </div>

@@ -1,54 +1,53 @@
 # Switch
 
-On/off switch with a sliding gradient track and a knob that travels with it.
-A plain `<button role="switch">`: no extra dependency.
+Interruptor liga/desliga com trilho em gradiente deslizante e um botão que se move junto com ele.
+É um `<button role="switch">` simples: sem dependência extra.
 
-## When to use
+## Quando usar
 
-Settings that apply immediately (notifications, availability). For a form
-choice that needs a Save button, a checkbox is usually clearer.
+Configurações que valem na hora (notificações, disponibilidade). Para uma escolha de formulário que
+depende de um botão Salvar, um checkbox costuma ser mais claro.
 
-## Files to copy
+## Arquivos a copiar
 
 - `Switch.tsx`, `switchColors.ts`
 - `@/lib/utils` (`src/lib/utils.ts`)
-- `src/theme/tailwind-preset.ts` and `src/tokens/base.css`
+- `src/theme/tailwind-preset.ts` e `src/tokens/base.css`
 
-## npm dependencies
+## Dependências npm
 
 `react`, `clsx`, `tailwind-merge`.
 
-## Usage
+## Uso
 
 ```tsx
 import { Switch } from "@/components/switch/Switch";
 
-<Switch checked={on} onChange={setOn} label="Email notifications" />
-<Switch checked label="Managed by admin" locked />
+<Switch checked={on} onChange={setOn} label="Notificações por e-mail" />
+<Switch checked label="Gerenciado pelo administrador" locked />
 ```
 
 ## Props
 
-| Prop | Type | Default | Notes |
+| Prop | Tipo | Padrão | Observação |
 |---|---|---|---|
-| `checked` | `boolean` | | Required. |
-| `onChange` | `(checked: boolean) => void` | | Without it the switch is read-only. |
-| `label` | `string` | | Required. Read by screen readers. |
-| `color` | `"accent" \| "green" \| "blue" \| "amber"` | `"accent"` | On-state track color. |
-| `disabled` | `boolean` | | Faded and not focusable. |
-| `locked` | `boolean` | | Shows the state in full color but cannot be changed (someone else owns it). |
+| `checked` | `boolean` | | Obrigatória. |
+| `onChange` | `(checked: boolean) => void` | | Sem ela, o interruptor é somente leitura. |
+| `label` | `string` | | Obrigatória. Lida pelos leitores de tela. |
+| `color` | `"accent" \| "green" \| "blue" \| "amber"` | `"accent"` | Cor do trilho no estado ligado. |
+| `disabled` | `boolean` | | Esmaecido e sem foco. |
+| `locked` | `boolean` | | Mostra o estado em cor cheia, mas não pode ser alterado (outra pessoa é dona dele). |
 
-`switchColors.ts` also exports `COLOR_VAR` (color as a CSS variable) and
-`COLOR_DOT` (color as a dot class) for legends and avatar rings.
+`switchColors.ts` também exporta `COLOR_VAR` (cor como variável CSS) e `COLOR_DOT` (cor como classe de
+ponto) para legendas e anéis de avatar.
 
-## Keyboard and accessibility
+## Teclado e acessibilidade
 
-`role="switch"` with `aria-checked`; Space/Enter toggles; visible focus ring.
-`locked` sets `aria-disabled` without fading. The touch area extends past 40px
-without changing the visible size. Transitions are removed with
-`prefers-reduced-motion`.
+`role="switch"` com `aria-checked`; Espaço/Enter alternam; anel de foco visível. `locked` define
+`aria-disabled` sem esmaecer. A área de toque ultrapassa 40px sem mudar o tamanho visível. As
+transições são removidas com `prefers-reduced-motion`.
 
-## Preview
+## Prévia
 
 ![desktop](./media/switch-desktop.png)
-![mobile](./media/switch-mobile.png)
+![celular](./media/switch-mobile.png)

@@ -1,30 +1,30 @@
 # Badges
 
-Small status and filter elements: `Pill` (status pill with a dot), `HeatPill`
-(colored value for ranking tables), `FilterChip` (removable active-filter
-chip) and `CounterChip` (toolbar chip with one or more live counters).
-`chipStyles.ts` holds the shared chip shapes and tones.
+Elementos pequenos de status e filtro: `Pill` (pílula de status com um ponto), `HeatPill` (valor colorido
+para tabelas de ranking), `FilterChip` (chip removível de filtro ativo) e `CounterChip` (chip de barra de
+ferramentas com um ou mais contadores ao vivo). `chipStyles.ts` guarda as formas e tons compartilhados
+dos chips.
 
-## When to use
+## Quando usar
 
-- `Pill`: a status or tag with an optional dot, icon and hint.
-- `HeatPill`: a value in a table that should read as good/bad at a glance.
-- `FilterChip`: show applied filters under a filter bar; click to remove.
-- `CounterChip`: compact numbers in a toolbar; optionally a button that opens a box.
+- `Pill`: um status ou tag com ponto, ícone e dica opcionais.
+- `HeatPill`: um valor em tabela que deve parecer bom/ruim de relance.
+- `FilterChip`: mostra os filtros aplicados sob uma barra de filtros; clique para remover.
+- `CounterChip`: números compactos em uma barra de ferramentas; opcionalmente um botão que abre uma caixa.
 
-## Files to copy
+## Arquivos a copiar
 
 - `Pill.tsx`, `HeatPill.tsx`, `FilterChip.tsx`, `CounterChip.tsx`, `chipStyles.ts`
-- `@/components/tooltip/Tooltip.tsx` (used by `Pill` and `FilterChip`; see the tooltip folder)
-- `src/theme/tailwind-preset.ts` and `src/tokens/base.css`
+- `@/components/tooltip/Tooltip.tsx` (usado por `Pill` e `FilterChip`; veja a pasta tooltip)
+- `src/theme/tailwind-preset.ts` e `src/tokens/base.css`
 
-`@/lib/utils` is not needed here. `ToggleButton` (buttons folder) also imports `chipStyles.ts`.
+`@/lib/utils` não é necessário aqui. `ToggleButton` (pasta buttons) também importa `chipStyles.ts`.
 
-## npm dependencies
+## Dependências npm
 
-`react`, `lucide-react`, `@radix-ui/react-tooltip` (through `Tooltip`).
+`react`, `lucide-react`, `@radix-ui/react-tooltip` (através do `Tooltip`).
 
-## Usage
+## Uso
 
 ```tsx
 import { Pill } from "@/components/badges/Pill";
@@ -32,64 +32,64 @@ import { HeatPill } from "@/components/badges/HeatPill";
 import { FilterChip } from "@/components/badges/FilterChip";
 import { CounterChip } from "@/components/badges/CounterChip";
 
-<Pill tone="up" dot>Active</Pill>
+<Pill tone="up" dot>Ativo</Pill>
 <HeatPill band="excellent">34%</HeatPill>
-<FilterChip label="Category" value="Books" onRemove={() => clear("category")} />
-<CounterChip items={[{ id: "open", label: "Open", value: 12, tone: "warn", live: true }]} />
+<FilterChip label="Categoria" value="Livros" onRemove={() => clear("category")} />
+<CounterChip items={[{ id: "open", label: "Abertas", value: 12, tone: "warn", live: true }]} />
 ```
 
 ## Props
 
 ### Pill
 
-| Prop | Type | Notes |
+| Prop | Tipo | Observação |
 |---|---|---|
-| `tone` | `"up" \| "info" \| "warn" \| "down" \| "neutral"` | Default `neutral`. |
-| `dot` | `boolean \| string` | `true` = tone color; a string = a data color. |
-| `icon` | `LucideIcon` | Replaces the dot (only when `dot` is set). |
-| `hint` | `string` | Tooltip text. |
-| `shrinks` | `boolean` | Truncates with an ellipsis instead of being cut. |
+| `tone` | `"up" \| "info" \| "warn" \| "down" \| "neutral"` | Padrão `neutral`. |
+| `dot` | `boolean \| string` | `true` = cor do tom; string = uma cor de dado. |
+| `icon` | `LucideIcon` | Substitui o ponto (só quando `dot` está definido). |
+| `hint` | `string` | Texto do tooltip. |
+| `shrinks` | `boolean` | Trunca com reticências em vez de cortar. |
 
 ### HeatPill
 
-| Prop | Type | Notes |
+| Prop | Tipo | Observação |
 |---|---|---|
-| `band` | `"excellent" \| "good" \| "warning" \| "low"` | You decide the band with your own rule. |
+| `band` | `"excellent" \| "good" \| "warning" \| "low"` | Você decide a faixa com a sua própria regra. |
 
 ### FilterChip
 
-| Prop | Type | Notes |
+| Prop | Tipo | Observação |
 |---|---|---|
-| `label` | `string` | Dimension name. |
-| `value` | `string` | Formatted value. |
+| `label` | `string` | Nome da dimensão. |
+| `value` | `string` | Valor formatado. |
 | `onRemove` | `() => void` | |
 
 ### CounterChip
 
-| Prop | Type | Notes |
+| Prop | Tipo | Observação |
 |---|---|---|
-| `items` | `CounterItem[]` | `{ id, label, shortLabel?, value, tone?, live? }`. `shortLabel` replaces the label below 950px (`null` = number only). |
-| `onPress` | `() => void` | Turns the chip into a button with a chevron. Not `onClick`, so a Tooltip can forward its own handler without changing the chip's role. |
-| `open` | `boolean` | Chevron rotation and `aria-expanded`. |
+| `items` | `CounterItem[]` | `{ id, label, shortLabel?, value, tone?, live? }`. `shortLabel` substitui o rótulo abaixo de 950px (`null` = só o número). |
+| `onPress` | `() => void` | Transforma o chip em um botão com chevron. Não é `onClick`, para que um Tooltip possa repassar o próprio handler sem mudar o papel do chip. |
+| `open` | `boolean` | Rotação do chevron e `aria-expanded`. |
 | `ariaLabel` | `string` | |
 
-`chipStyles.ts` exports `ChipTone`, `CHIP_SHAPE`, `CHIP_BASE`, `CHIP_SQUARE`,
-`CHIP_TONE`, `CHIP_DOT`, `CHIP_OUTLINE`, `TOUCHABLE`.
+`chipStyles.ts` exporta `ChipTone`, `CHIP_SHAPE`, `CHIP_BASE`, `CHIP_SQUARE`, `CHIP_TONE`, `CHIP_DOT`,
+`CHIP_OUTLINE`, `TOUCHABLE`.
 
-## Keyboard and accessibility
+## Teclado e acessibilidade
 
-`FilterChip` and a clickable `CounterChip` are native buttons with a visible
-focus ring. A read-only `CounterChip` is a `group` when `ariaLabel` is given.
-The pulsing dot respects `prefers-reduced-motion` (`motion-safe:`). Pill text
-colors pass 4.5:1 in the shipped themes.
+`FilterChip` e um `CounterChip` clicável são botões nativos com anel de foco visível. Um `CounterChip`
+somente leitura é um `group` quando `ariaLabel` é informado. O ponto pulsante respeita
+`prefers-reduced-motion` (`motion-safe:`). As cores de texto das pílulas passam de 4,5:1 nos temas
+entregues.
 
-## Preview
+## Prévia
 
-![pill desktop](./media/pill-desktop.png)
-![pill mobile](./media/pill-mobile.png)
+![pílula desktop](./media/pill-desktop.png)
+![pílula celular](./media/pill-mobile.png)
 ![heat-pill desktop](./media/heat-pill-desktop.png)
-![heat-pill mobile](./media/heat-pill-mobile.png)
+![heat-pill celular](./media/heat-pill-mobile.png)
 ![filter-chip desktop](./media/filter-chip-desktop.png)
-![filter-chip mobile](./media/filter-chip-mobile.png)
+![filter-chip celular](./media/filter-chip-mobile.png)
 ![counter-chip desktop](./media/counter-chip-desktop.png)
-![counter-chip mobile](./media/counter-chip-mobile.png)
+![counter-chip celular](./media/counter-chip-mobile.png)

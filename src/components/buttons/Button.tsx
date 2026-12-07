@@ -22,7 +22,7 @@ const VARIANT: Record<ButtonVariant, string> = {
   secondary: "border-[color:var(--line-2)] bg-surface-3 text-fg-1 hover:bg-surface-4",
   outline: "border-[color:var(--line-2)] bg-transparent text-fg-1 hover:bg-[color:var(--line-1)]",
   ghost: "border-transparent bg-transparent text-fg-2 hover:bg-[color:var(--line-1)] hover:text-fg-1",
-  destructive: "border-transparent bg-down text-acento-sobre hover:opacity-90",
+  destructive: "border-transparent bg-down text-white hover:opacity-90",
 };
 
 /**

@@ -7,10 +7,10 @@ export default function NumberInputDemo() {
   const [budget, setBudget] = useState(1250000);
   return (
     <div className="flex flex-wrap items-center gap-6">
-      <NumberInput label="Discount" value={discount} onChange={setDiscount} suffix="%" />
-      <NumberInput label="Quantity" value={qty} onChange={setQty} min={1} max={10} />
-      <NumberInput label="Budget" value={budget} onChange={setBudget} min={0} max={9999999} step={50000} width="long" />
-      <NumberInput label="Locked" value={40} onChange={() => {}} suffix="%" disabled />
+      <NumberInput label="Desconto" value={discount} onChange={setDiscount} suffix="%" />
+      <NumberInput label="Quantidade" value={qty} onChange={setQty} min={1} max={10} />
+      <NumberInput label="Orçamento" value={budget} onChange={setBudget} min={0} max={9999999} step={50000} width="long" />
+      <NumberInput label="Bloqueado" value={40} onChange={() => {}} suffix="%" disabled />
     </div>
   );
 }

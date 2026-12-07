@@ -3,17 +3,17 @@ import { StatsTable, type StatsTableSection } from "@/components/tables/StatsTab
 
 type Sale = { region: string; channel: string; orders: number };
 const sales: Sale[] = [
-  { region: "North", channel: "Web", orders: 120 },
-  { region: "North", channel: "Store", orders: 45 },
-  { region: "North", channel: "Phone", orders: 12 },
-  { region: "South", channel: "Web", orders: 80 },
-  { region: "South", channel: "Store", orders: 64 },
-  { region: "East", channel: "Web", orders: 95 },
-  { region: "East", channel: "Phone", orders: 0 },
-  { region: "West", channel: "Store", orders: 58 },
+  { region: "Norte", channel: "Site", orders: 120 },
+  { region: "Norte", channel: "Loja", orders: 45 },
+  { region: "Norte", channel: "Telefone", orders: 12 },
+  { region: "Sul", channel: "Site", orders: 80 },
+  { region: "Sul", channel: "Loja", orders: 64 },
+  { region: "Leste", channel: "Site", orders: 95 },
+  { region: "Leste", channel: "Telefone", orders: 0 },
+  { region: "Oeste", channel: "Loja", orders: 58 },
 ];
-const regions = ["North", "South", "East", "West"];
-const channels = ["Web", "Store", "Phone"];
+const regions = ["Norte", "Sul", "Leste", "Oeste"];
+const channels = ["Site", "Loja", "Telefone"];
 
 const sum = (rows: Sale[]) => rows.reduce((s, r) => s + r.orders, 0);
 
@@ -26,16 +26,16 @@ export default function StatsTableDemo() {
   const sections: [StatsTableSection, StatsTableSection] = [
     {
       id: "region",
-      title: "Region",
-      valueLabel: "Orders",
+      title: "Região",
+      valueLabel: "Pedidos",
       rows: regions.map((r) => ({ key: r, label: r, value: sum(byChannel.filter((x) => x.region === r)) })),
       total: sum(byChannel),
       selected: sel.region,
     },
     {
       id: "channel",
-      title: "Channel",
-      valueLabel: "Orders",
+      title: "Canal",
+      valueLabel: "Pedidos",
       rows: channels.map((c) => ({ key: c, label: c, value: sum(byRegion.filter((x) => x.channel === c)) })),
       total: sum(byRegion),
       selected: sel.channel,

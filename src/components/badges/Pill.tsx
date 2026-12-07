@@ -43,7 +43,7 @@ export function Pill({ tone = "neutral", dot, icon: Icon, hint, shrinks, childre
   const color = typeof dot === "string" ? dot : DOT[tone];
   const pill = (
     <span
-      className={`inline-flex h-5 items-center gap-1.5 whitespace-nowrap rounded-full border px-2 text-2xs font-medium ${shrinks ? "min-w-0" : "shrink-0"} ${TONE[tone]}`}
+      className={`inline-flex h-5 items-center gap-1.5 whitespace-nowrap rounded-full border px-2 text-2xs font-medium ${shrinks ? "min-w-0 max-w-full" : "shrink-0"} ${TONE[tone]}`}
     >
       {dot &&
         (Icon ? (

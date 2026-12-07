@@ -1,44 +1,44 @@
 # Dropdown
 
-Everything for dropdown-style controls: a `Popover` floating box, a single-choice
-`Select` field, a searchable single/multiple `FilterSelect` for filter bars, a
-`ScrollIntoView` helper and the shared animation and filter helpers.
+Tudo para controles no estilo dropdown: um `Popover` flutuante, um campo `Select` de escolha única, um
+`FilterSelect` pesquisável (única ou múltipla escolha) para barras de filtro, um helper `ScrollIntoView`
+e os auxiliares compartilhados de animação e filtro.
 
-## When to use
+## Quando usar
 
-- `Select`: a form field with one choice from a short list, name inside the box.
-- `FilterSelect`: a filter button with a list (single or multiple, search, counts).
-- `Popover`: your own floating content anchored to a trigger (menus, calendars).
-- `ScrollIntoView`: wrap popover content that may open cut off inside a scrolling container.
+- `Select`: um campo de formulário com uma escolha entre uma lista curta, com o nome dentro da caixa.
+- `FilterSelect`: um botão de filtro com uma lista (única ou múltipla, com busca, contagens).
+- `Popover`: seu próprio conteúdo flutuante ancorado a um gatilho (menus, calendários).
+- `ScrollIntoView`: envolva o conteúdo do popover que pode abrir cortado dentro de uma área com rolagem.
 
-## Files to copy
+## Arquivos a copiar
 
-- `Popover.tsx`, `dropdownAnimation.ts` (needed by everything below)
-- `Select.tsx`, `FilterSelect.tsx`, `filterList.ts` (`Select` needs `FilterSelect.tsx`, which exports `FilterSelectPanel`)
-- `ScrollIntoView.tsx` (optional)
-- `src/theme/tailwind-preset.ts` and `src/tokens/base.css`
+- `Popover.tsx`, `dropdownAnimation.ts` (necessários para tudo abaixo)
+- `Select.tsx`, `FilterSelect.tsx`, `filterList.ts` (o `Select` precisa do `FilterSelect.tsx`, que exporta `FilterSelectPanel`)
+- `ScrollIntoView.tsx` (opcional)
+- `src/theme/tailwind-preset.ts` e `src/tokens/base.css`
 
-No other folders and no `@/lib/utils` are required.
+Nenhuma outra pasta e nenhum `@/lib/utils` são necessários.
 
-## npm dependencies
+## Dependências npm
 
 `react`, `framer-motion`, `lucide-react`.
 
-## Usage
+## Uso
 
 ```tsx
 import { Select } from "@/components/dropdown/Select";
 import { FilterSelect } from "@/components/dropdown/FilterSelect";
 import { Popover } from "@/components/dropdown/Popover";
 
-<Select label="Status" value={status} empty="Pick a status"
-        options={["Backlog", "In progress", "Done"]} onSelect={setStatus} />
+<Select label="Status" value={status} empty="Escolha um status"
+        options={["Backlog", "Em andamento", "Concluído"]} onSelect={setStatus} />
 
-<FilterSelect multiple label="Category" options={[{ value: "Books", count: 42 }]}
+<FilterSelect multiple label="Categoria" options={[{ value: "Livros", count: 42 }]}
               value={cats} onChange={setCats} />
 
-<Popover open={open} onClose={() => setOpen(false)} align="left" trigger={<button onClick={() => setOpen(!open)}>Open</button>}>
-  <div className="w-60 p-3">Content</div>
+<Popover open={open} onClose={() => setOpen(false)} align="left" trigger={<button onClick={() => setOpen(!open)}>Abrir</button>}>
+  <div className="w-60 p-3">Conteúdo</div>
 </Popover>
 ```
 
@@ -46,66 +46,71 @@ import { Popover } from "@/components/dropdown/Popover";
 
 ### Popover
 
-| Prop | Type | Default | Notes |
+| Prop | Tipo | Padrão | Observação |
 |---|---|---|---|
-| `open` | `boolean` | | Controlled. |
-| `onClose` | `() => void` | | Called on outside click and Esc. |
-| `trigger` | `ReactNode` | | The box opens right below it. |
-| `align` | `"left" \| "right"` | `"right"` | Flips once to the other side if it would leave the screen. |
+| `open` | `boolean` | | Controlada. |
+| `onClose` | `() => void` | | Chamada no clique fora e no Esc. |
+| `trigger` | `ReactNode` | | A caixa abre logo abaixo dele. |
+| `align` | `"left" \| "right"` | `"right"` | Com `right`, a borda direita do popover alinha à borda direita do gatilho (o popover abraça o gatilho, a não ser com `fullWidth`). Inverte para o outro lado só se ele couber; se nenhum couber, desloca para dentro da tela. |
+| `fullWidth` | `boolean` | `false` | O wrapper ocupa a largura do pai, em vez de abraçar o gatilho. Usado por `Select`, `DatePicker` e `TimePicker`. |
 
-`LEFT_LIMIT` at the top of `Popover.tsx` is the smallest allowed distance from the left edge (raise it if you have a fixed side rail over the content).
+`LEFT_LIMIT` no topo de `Popover.tsx` é a menor distância permitida da borda esquerda (aumente se você
+tiver uma barra lateral fixa sobre o conteúdo). Esc fecha e devolve o foco ao gatilho.
 
 ### Select
 
-| Prop | Type | Notes |
+| Prop | Tipo | Observação |
 |---|---|---|
-| `label` | `string` | Field name, inside the box. |
+| `label` | `string` | Nome do campo, dentro da caixa. |
 | `value` | `string \| null` | |
-| `empty` | `string` | Text shown with no value. |
-| `icon` | `ReactNode` | Before the value. |
+| `empty` | `string` | Texto mostrado sem valor. |
+| `icon` | `ReactNode` | Antes do valor. |
 | `options` | `readonly string[]` | |
-| `onSelect` | `(v: string) => void` | Omit for a read-only field (no chevron). |
-| `noOptions` | `string` | Text for an empty list. |
+| `onSelect` | `(v: string) => void` | Omita para um campo somente leitura (sem chevron). |
+| `noOptions` | `string` | Texto para uma lista vazia. |
 
 ### FilterSelect
 
-`Selection & { icon?, width?: "w-56" | "w-64" | "w-72", align? }` where `Selection` is:
+`Selection & { icon?, width?: "w-56" | "w-64" | "w-72", align? }` em que `Selection` é:
 
-| Prop | Type | Notes |
+| Prop | Tipo | Observação |
 |---|---|---|
-| `label` | `string` | Button text and search placeholder. |
+| `label` | `string` | Texto do botão e placeholder da busca (ex.: "Buscar categoria"). |
 | `options` | `FilterOption[]` | `{ value, label?, count?, color? }`. |
-| `multiple` | `true` | Enables multi-select: `value: string[]`, `onChange(string[])`. Empty array = no filter = all checked; "Only" quick action; "Select all". |
-| `value` / `onChange` | `string \| null` | Single mode (default). Clicking the selected option clears it. |
-| `search` | `boolean` | Default: shown when more than 6 options. |
-| `empty` | `string` | Text when the search finds nothing. |
+| `multiple` | `true` | Ativa a múltipla escolha: `value: string[]`, `onChange(string[])`. Array vazio = sem filtro = tudo marcado; ação rápida "Somente" e "Selecionar tudo". |
+| `value` / `onChange` | `string \| null` | Modo única escolha (padrão). Clicar na opção selecionada limpa. |
+| `search` | `boolean` | Padrão: mostrada quando há mais de 6 opções. |
+| `empty` | `string` | Padrão `"Nada encontrado."`, mostrado quando a busca não acha nada. |
 
-Also exported: `FilterSelectPanel` (the list alone, for a drawer), `FilterTrigger`
-(the button), and from `filterList.ts`: `selectedCount(selection)` and `filterMaterial(active)`.
+Também exportados: `FilterSelectPanel` (só a lista, para uma gaveta), `FilterTrigger` (o botão) e, de
+`filterList.ts`: `selectedCount(selection)` e `filterMaterial(active)`.
 
 ### dropdownAnimation
 
-`useDropdownAnimation()` returns `{ box, option(i) }` motion props: the box slides
-down 6px and grows from its corner, options cascade (up to the 8th). With
-reduced motion it only fades.
+`useDropdownAnimation()` retorna as props de movimento `{ box, option(i) }`: a caixa desce 6px e cresce a
+partir do canto; as opções aparecem em cascata (até a 8ª). Com movimento reduzido, só aparece com fade.
 
-## Keyboard and accessibility
+## Teclado e acessibilidade
 
-Popovers close on Esc and outside click. The list is a `listbox` with
-`role="option"` and `aria-selected`; triggers expose `aria-expanded`. Native
-buttons give Tab/Enter/Space. Rows are 40px tall on mobile.
+Popovers fecham com Esc e com clique fora. A lista é um `listbox` com `role="option"` e
+`aria-selected`; os gatilhos expõem `aria-expanded`. Botões nativos dão Tab/Enter/Espaço. As linhas têm
+40px de altura no celular.
 
-## Preview
+No `Select` e no `FilterSelect`, ao abrir, o foco vai para a opção escolhida (ou para a busca, quando há
+busca). As setas ↑/↓ andam entre as opções, inclusive a partir da busca, e Home/End vão para a primeira e
+a última; Enter ou Espaço escolhe. Em telas de toque não há foco automático (o teclado não sobe sozinho).
+
+## Prévia
 
 ![select desktop](./media/select-desktop.png)
-![select mobile](./media/select-mobile.png)
-![select animation](./media/select.gif)
+![select celular](./media/select-mobile.png)
+![select animação](./media/select.gif)
 ![filter-select desktop](./media/filter-select-desktop.png)
-![filter-select mobile](./media/filter-select-mobile.png)
-![filter-select animation](./media/filter-select.gif)
+![filter-select celular](./media/filter-select-mobile.png)
+![filter-select animação](./media/filter-select.gif)
 ![popover desktop](./media/popover-desktop.png)
-![popover mobile](./media/popover-mobile.png)
-![popover animation](./media/popover.gif)
+![popover celular](./media/popover-mobile.png)
+![popover animação](./media/popover.gif)
 ![scroll-into-view desktop](./media/scroll-into-view-desktop.png)
-![scroll-into-view mobile](./media/scroll-into-view-mobile.png)
-![scroll-into-view animation](./media/scroll-into-view.gif)
+![scroll-into-view celular](./media/scroll-into-view-mobile.png)
+![scroll-into-view animação](./media/scroll-into-view.gif)
